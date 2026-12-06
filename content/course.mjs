@@ -221,9 +221,18 @@ export default [
     number: 9,
     title: "Email Marketing and Automation",
     icon: "💌",
-    status: "soon",
+    status: "live",
     summary:
       "The channel you own. Grow a list, write emails people open and set up automations that sell while you sleep.",
+    lessons: [
+      "why-email",
+      "growing-a-list",
+      "writing-emails",
+      "automations",
+      "segmentation",
+      "deliverability",
+      "welcome-series-project",
+    ],
     outline: [
       "Why email still has the best return of any channel",
       "Growing a list legally with consent",
@@ -239,9 +248,18 @@ export default [
     number: 10,
     title: "Media Planning and Campaign Coordination",
     icon: "🗓️",
-    status: "soon",
+    status: "live",
     summary:
       "Bring it all together. Plan budgets, choose the channel mix, write briefs and run a multi-channel campaign with a team.",
+    lessons: [
+      "goal-to-objective",
+      "reach-frequency-mix",
+      "budgeting-forecasting",
+      "campaign-brief",
+      "running-a-campaign",
+      "reporting-and-learnings",
+      "media-plan-project",
+    ],
     outline: [
       "From business goal to media objective",
       "Reach, frequency and the media mix",
@@ -257,9 +275,18 @@ export default [
     number: 11,
     title: "Programmatic Advertising",
     icon: "🤖",
-    status: "soon",
+    status: "live",
     summary:
       "How ads are bought by machines in milliseconds. DSPs, SSPs, real-time bidding, data and how to buy programmatic media well.",
+    lessons: [
+      "what-is-programmatic",
+      "ad-tech-stack",
+      "rtb-pmp-pg",
+      "data-and-targeting",
+      "brand-safety-viewability-fraud",
+      "ctv-audio-dooh",
+      "programmatic-plan-project",
+    ],
     outline: [
       "What programmatic means and why it exists",
       "The ad tech stack: DSPs, SSPs, ad exchanges and ad servers",
@@ -275,9 +302,17 @@ export default [
     number: 12,
     title: "Career Launch: Portfolio and First Job",
     icon: "🚀",
-    status: "soon",
+    status: "live",
     summary:
       "Turn your skills into a job. Build a portfolio, earn free certifications, write a strong CV and ace the interview.",
+    lessons: [
+      "digital-marketing-roles",
+      "free-certifications",
+      "building-a-portfolio",
+      "freelancing",
+      "cv-linkedin-job-search",
+      "interviews-and-case-tasks",
+    ],
     outline: [
       "Digital marketing roles and what each one does",
       "Free certifications worth getting",
