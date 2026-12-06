@@ -5,6 +5,9 @@ import { pathToFileURL } from "node:url";
 import site from "./site.config.mjs";
 import course from "./content/course.mjs";
 import tools from "./content/tools.mjs";
+import glossary from "./content/glossary.mjs";
+import cheatSheets from "./content/cheat-sheets.mjs";
+import examBank, { examConfig } from "./content/exam.mjs";
 import { page, esc, u, newsletterForm } from "./src/layout.mjs";
 
 const OUT = "_site";
@@ -45,6 +48,7 @@ const totalOutline = course.reduce((n, m) => n + (m.lessonData ? m.lessonData.le
 const courseData = {
   xpPerQuestion: XP_PER_QUESTION,
   xpLessonBonus: XP_LESSON_BONUS,
+  exam: { ...examConfig, name: site.exam.name, price: site.exam.price, access: site.exam.access, paymentLive: site.exam.paymentLive, siteName: site.name },
   modules: liveModules.map((m) => ({
     slug: m.slug,
     number: m.number,
@@ -90,9 +94,13 @@ function moduleCard(m) {
 </a>`;
 }
 
+// ---------- Glossary data (used on several pages) ----------
+const glossarySorted = [...glossary].sort((a, b) => a.t.localeCompare(b.t, "en", { sensitivity: "base" }));
+
 // ---------- Home ----------
 const faqs = [
-  ["Is this course really free?", "Yes. All lessons, quizzes and projects are free. Create a free account to save your progress across devices. We may add an optional premium track with extra projects and a certificate later, but the core course stays free."],
+  ["Is this course really free?", `Yes. All lessons, quizzes, projects, cheat sheets and the glossary are free (Module 1 is open to everyone, the rest opens when you join the free newsletter). The one paid part is the final certificate exam${site.exam.paymentLive ? ` (${site.exam.price})` : site.exam.access === "early-access" ? `, which is free during early access and will cost ${site.exam.price} later` : ` (${site.exam.price}, opening soon)`}.`],
+  ["Do I get a certificate?", `Yes. Pass the final exam and you receive the ${site.exam.name}: dated, numbered, printable and ready to add to LinkedIn. The exam is ${examConfig.questionsPerSitting} scenario questions across the whole course.`],
   ["Do I need any experience?", "No. The course starts from zero and builds up step by step to expert level. If you can use a web browser and a spreadsheet, you can start today."],
   ["How far does the course go?", "All the way to expert. After the beginner and intermediate levels, the expert level covers what senior marketers are paid for: attribution and incrementality testing, marketing mix modelling, advanced bidding and budgeting, technical and AI search, experimentation statistics and strategy."],
   ["How long does it take?", "Each lesson takes about 10 to 15 minutes. At a few lessons per week, you can finish the whole course in a few months while working or studying."],
@@ -177,6 +185,18 @@ ROAS          <span class="c-acc">5.2x</span>     <span class="c-ok">▲ 0.9</sp
 </section>
 
 <section class="section">
+  <div class="container">
+    <h2 class="section-title">Finish with proof</h2>
+    <div class="steps resources">
+      <a class="step" href="${u("/exam/")}"><span class="step-num">🏆</span><h3>Final exam &amp; certificate</h3><p>${examConfig.questionsPerSitting} scenario questions across the whole course. Pass and get the ${esc(site.exam.name)}.</p></a>
+      <a class="step" href="${u("/cheat-sheets/")}"><span class="step-num">📋</span><h3>${cheatSheets.length} cheat sheets</h3><p>Formulas, checklists, 2026 thresholds and 30 interview questions, printable.</p></a>
+      <a class="step" href="${u("/glossary/")}"><span class="step-num">📖</span><h3>Glossary</h3><p>${glossarySorted.length} terms in plain English, each linked to the module that teaches it.</p></a>
+      <a class="step" href="${u("/career/")}"><span class="step-num">💼</span><h3>Career path</h3><p>Roles, free certifications, portfolio ideas and how to apply.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
   <div class="container two-col">
     <div>
       <h2 class="section-title">Why digital marketing?</h2>
@@ -195,7 +215,7 @@ ROAS          <span class="c-acc">5.2x</span>     <span class="c-ok">▲ 0.9</sp
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
   <div class="container narrow">
     <h2 class="section-title">Questions</h2>
     ${faqs.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
@@ -205,6 +225,12 @@ ROAS          <span class="c-acc">5.2x</span>     <span class="c-ok">▲ 0.9</sp
 }));
 
 // ---------- Course map ----------
+const examCard = `<div class="exam-promo card">
+  <div class="module-card-top"><span class="module-icon">🏆</span><span class="tag tag-level tag-expert">Expert</span><span class="tag">${site.exam.paymentLive ? esc(site.exam.price) : site.exam.access === "early-access" ? "Free during early access" : `${esc(site.exam.price)} · coming soon`}</span></div>
+  <h2><a href="${u("/exam/")}">Final exam &amp; ${esc(site.exam.name)}</a></h2>
+  <p class="muted">${examConfig.questionsPerSitting} scenario questions across every module, ${examConfig.minutes} minutes, ${Math.round(examConfig.passRatio * 100)}% to pass. Pass and receive a dated, numbered certificate you can print and add to LinkedIn.</p>
+  <div class="hero-cta"><a class="btn btn-primary" href="${u("/exam/")}">About the exam</a><a class="btn btn-ghost" href="${u("/cheat-sheets/")}">Revise with cheat sheets</a></div>
+</div>`;
 write("/course/", page({
   title: "Digital Marketing Course: Full Curriculum",
   description: `The full digital marketing course from beginner to expert: ${course.length} modules from foundations to SEO, Google Ads, GA4 analytics, CRO, content, social, media planning, programmatic and your first job.`,
@@ -242,7 +268,8 @@ write("/course/", page({
         </div>
       </li>`;
       }).join("\n")}
-    </ol>`).join("\n")}
+    </ol>
+    ${g.key === "expert" ? examCard : ""}`).join("\n")}
   </div>
 </section>`,
 }));
@@ -550,6 +577,7 @@ write("/account/", page({
           <div class="stat"><span class="stat-num" data-level>1</span><span class="muted small">Level</span></div>
           <div class="stat"><span class="stat-num" data-lessons-done>0</span><span class="muted small">Lessons done</span></div>
         </div>
+        <div class="cert-status card" data-cert-status hidden></div>
         <h2>Your progress</h2>
         <div data-progress-list></div>
         <div class="account-actions">
@@ -559,6 +587,282 @@ write("/account/", page({
       </div>
 
       <p class="form-message" data-message role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>`,
+}), { sitemap: false });
+
+// ---------- Glossary ----------
+const glossaryGroups = {};
+for (const g of glossarySorted) {
+  const letter = /^[a-z]/i.test(g.t) ? g.t[0].toUpperCase() : "#";
+  (glossaryGroups[letter] ||= []).push(g);
+}
+const moduleBySlug = Object.fromEntries(course.map((m) => [m.slug, m]));
+write("/glossary/", page({
+  title: `Digital Marketing Glossary: ${glossarySorted.length} Terms in Plain English`,
+  description: `Every digital marketing term explained simply: from ROAS and attribution to Core Web Vitals, Smart Bidding, incrementality and marketing mix modelling. ${glossarySorted.length} definitions.`,
+  path: "/glossary/",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    name: `${site.name} digital marketing glossary`,
+    hasDefinedTerm: glossarySorted.map((g) => ({ "@type": "DefinedTerm", name: g.t, description: g.d })),
+  },
+  body: `
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Glossary</p>
+    <h1>Digital marketing terms, explained in plain English</h1>
+    <p class="lead">${glossarySorted.length} terms you will meet in lessons, job ads and client meetings. Each one links to the module that teaches it.</p>
+    <label class="glossary-search"><span class="sr-only">Search the glossary</span><input type="search" placeholder="Search terms, e.g. ROAS, attribution, INP…" data-glossary-filter autocomplete="off"></label>
+    <nav class="letter-nav" aria-label="Jump to letter">${Object.keys(glossaryGroups).map((l) => `<a href="#letter-${l === "#" ? "num" : l}">${l}</a>`).join("")}</nav>
+  </div>
+</section>
+<section class="section glossary-section">
+  <div class="container">
+    ${Object.entries(glossaryGroups).map(([letter, terms]) => `
+    <div class="glossary-group" data-glossary-group>
+      <h2 id="letter-${letter === "#" ? "num" : letter}" class="glossary-letter">${letter}</h2>
+      <dl class="glossary-list">
+        ${terms.map((g) => `<div class="glossary-item" data-glossary-item data-term="${esc(g.t.toLowerCase())}" id="${esc(g.t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""))}">
+          <dt>${esc(g.t)}</dt>
+          <dd>${esc(g.d)}${g.m && moduleBySlug[g.m] ? ` <a class="glossary-link" href="${u(moduleBySlug[g.m].url)}">Module ${moduleBySlug[g.m].number} →</a>` : ""}</dd>
+        </div>`).join("")}
+      </dl>
+    </div>`).join("")}
+    <p class="muted" data-glossary-empty hidden>No terms match that search.</p>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="container narrow">
+    <div class="card cta-card">
+      <h2>Learn the ideas behind the words</h2>
+      <p class="muted">The full course takes you from these definitions to expert-level judgement, with quizzes, calculators and a final certificate exam.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="${u("/course/")}">See the course</a><a class="btn btn-ghost" href="${u("/cheat-sheets/")}">Cheat sheets</a></div>
+    </div>
+  </div>
+</section>`,
+}));
+
+// ---------- Cheat sheets ----------
+const sheetsGated = !site.freeModules.includes("cheat-sheets");
+write("/cheat-sheets/", page({
+  title: "Digital Marketing Cheat Sheets: Checklists, Formulas and Interview Prep",
+  description: `${cheatSheets.length} printable cheat sheets: metrics and formulas, SEO, Google Ads, Meta Ads, measurement setup, CRO and testing, email, campaign launch, bidding and budgets, strategy, 2026 thresholds and interview questions.`,
+  path: "/cheat-sheets/",
+  body: `
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Cheat sheets</p>
+    <h1>The reference pages you will keep coming back to</h1>
+    <p class="lead">Short, printable summaries of the whole course. Use them at work, before a client meeting or the night before an interview.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="module-grid">
+      ${cheatSheets.map((s) => `<a class="module-card sheet-card" href="${u(`/cheat-sheets/${s.slug}/`)}">
+        <div class="module-card-top"><span class="module-icon">${s.icon}</span>${sheetsGated ? `<span class="tag">Newsletter</span>` : `<span class="tag tag-live">Free</span>`}</div>
+        <h2>${esc(s.title)}</h2>
+        <p>${esc(s.description)}</p>
+        <span class="link-arrow">Open sheet →</span>
+      </a>`).join("\n")}
+    </div>
+  </div>
+</section>`,
+}));
+
+for (const s of cheatSheets) {
+  const url = `/cheat-sheets/${s.slug}/`;
+  write(url, page({
+    title: `${s.title} (cheat sheet)`,
+    description: s.description,
+    path: url,
+    bodyClass: "sheet-page",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: s.title,
+      description: s.description,
+      learningResourceType: "Cheat sheet",
+      isAccessibleForFree: !sheetsGated,
+      ...(sheetsGated ? { hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".gated-content" } } : {}),
+      inLanguage: "en",
+      isPartOf: { "@type": "Course", name: site.name },
+    },
+    body: `
+<div class="container lesson-layout">
+  <aside class="lesson-sidebar" aria-label="All cheat sheets">
+    <a class="muted small" href="${u("/cheat-sheets/")}">← All cheat sheets</a>
+    <p class="sidebar-title">Cheat sheets</p>
+    <ol class="sidebar-lessons">
+      ${cheatSheets.map((x) => `<li class="${x.slug === s.slug ? "is-current" : ""}"><a href="${u(`/cheat-sheets/${x.slug}/`)}"><span class="check" aria-hidden="true">${x.icon}</span>${esc(x.title)}</a></li>`).join("")}
+    </ol>
+  </aside>
+  <article class="lesson sheet" data-sheet="${s.slug}"${sheetsGated ? " data-gated" : ""}>
+    <p class="eyebrow">Cheat sheet</p>
+    <div class="sheet-head">
+      <h1>${s.icon} ${esc(s.title)}</h1>
+      <button type="button" class="btn btn-ghost btn-small no-print" data-print>🖨 Print or save as PDF</button>
+    </div>
+    <p class="lead">${esc(s.description)}</p>
+    <div class="prose sheet-body${sheetsGated ? " gated-content" : ""}">${s.body}</div>
+    ${sheetsGated ? `<div class="gate card no-print" data-gate hidden>
+      <p class="gate-icon" aria-hidden="true">🔓</p>
+      <h2>Unlock every cheat sheet for free</h2>
+      <p class="muted">Join the free newsletter to read and print all ${cheatSheets.length} cheat sheets and every lesson beyond Module 1.</p>
+      ${newsletterForm(`gate-sheet-${s.slug}`)}
+      <p class="muted small">Already subscribed? Enter the same email to unlock again. Have an account? <a href="${u("/account/")}">Sign in</a>.</p>
+    </div>` : ""}
+    <p class="muted small sheet-foot">From the <a href="${u("/course/")}">${esc(site.name)} digital marketing course</a> · ${site.url}${site.basePath}${url}</p>
+  </article>
+</div>`,
+  }));
+}
+
+// ---------- Final exam ----------
+const examJson = JSON.stringify(examBank).replace(/</g, "\\u003c");
+const examTopics = [...new Set(examBank.map((q) => q.topic))];
+const passCount = Math.ceil(examConfig.questionsPerSitting * examConfig.passRatio);
+write("/exam/", page({
+  title: `Final Exam and ${site.exam.name}`,
+  description: `Prove what you learned. A ${examConfig.minutes}-minute, ${examConfig.questionsPerSitting}-question scenario exam across the whole course. Pass with ${Math.round(examConfig.passRatio * 100)}% and receive the ${site.exam.name}.`,
+  path: "/exam/",
+  bodyClass: "exam-page",
+  body: `
+<section class="page-head">
+  <div class="container narrow">
+    <p class="eyebrow">Final exam</p>
+    <h1>${esc(site.exam.name)}</h1>
+    <p class="lead">One exam across all ${liveModules.length} modules, from beginner foundations to expert judgement. Pass it and receive a dated, numbered certificate you can print and add to LinkedIn.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    <div class="exam-facts">
+      <div class="stat"><span class="stat-num">${examConfig.questionsPerSitting}</span><span class="muted small">scenario questions</span></div>
+      <div class="stat"><span class="stat-num">${examConfig.minutes}</span><span class="muted small">minutes</span></div>
+      <div class="stat"><span class="stat-num">${Math.round(examConfig.passRatio * 100)}%</span><span class="muted small">to pass (${passCount} of ${examConfig.questionsPerSitting})</span></div>
+      <div class="stat"><span class="stat-num">+${examConfig.xpForPass}</span><span class="muted small">XP for passing</span></div>
+    </div>
+
+    <div class="card exam-card" data-exam>
+      <script type="application/json" data-exam-json>${examJson}</script>
+
+      <div data-exam-view="loading"><p class="muted">Loading…</p></div>
+
+      <div data-exam-view="not-configured" hidden>
+        <h2>The exam is almost ready</h2>
+        <p class="muted">Accounts have not been connected yet, and the exam needs an account so your certificate can be saved. Site owner: see the README.</p>
+      </div>
+
+      <div data-exam-view="signin" hidden>
+        <h2>Sign in to take the exam</h2>
+        <p class="muted">Your result and certificate are tied to your account, so you can come back for the certificate on any device. Accounts are free.</p>
+        <a class="btn btn-primary" href="${u("/account/")}">Sign in or create a free account</a>
+      </div>
+
+      <div data-exam-view="locked" hidden>
+        <h2>Exam access: ${esc(site.exam.price)}</h2>
+        <p class="muted">The certificate exam is a paid add-on to the free course. Payments are not open yet. Join the newsletter and we will email you the moment it opens.</p>
+        ${newsletterForm("exam-waitlist")}
+      </div>
+
+      <div data-exam-view="passed" hidden>
+        <p class="gate-icon" aria-hidden="true">🏆</p>
+        <h2>You have passed the exam</h2>
+        <p class="muted">Best score: <strong data-exam-best></strong>. Your certificate is ready.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="${u("/certificate/")}">View your certificate</a><button type="button" class="btn btn-ghost" data-exam-start>Retake for a higher score</button></div>
+      </div>
+
+      <div data-exam-view="ready" hidden>
+        ${!site.exam.paymentLive ? (site.exam.access === "early-access" ? `<div class="notice notice-accent"><strong>Early access:</strong> the exam is free while the course is new. It will cost ${esc(site.exam.price)} once payments open, and certificates earned now stay valid.</div>` : "") : ""}
+        <h2>Before you start</h2>
+        <ul class="check-list">
+          <li><strong>${examConfig.questionsPerSitting} questions, ${examConfig.minutes} minutes.</strong> Questions are drawn at random from a larger bank and cover every module.</li>
+          <li><strong>Scenario based.</strong> Most questions describe a real situation and ask what an expert would do. Calculators are allowed.</li>
+          <li><strong>Pass mark ${Math.round(examConfig.passRatio * 100)}%.</strong> You can move back and forth between questions and change answers before you submit.</li>
+          <li><strong>Retakes.</strong> If you do not pass, review the modules shown in your result and try again with a fresh set of questions.</li>
+        </ul>
+        <p class="muted small" data-exam-previous hidden></p>
+        <button type="button" class="btn btn-primary btn-large" data-exam-start>Start the exam</button>
+      </div>
+
+      <div data-exam-view="running" hidden>
+        <div class="exam-bar">
+          <span data-exam-counter>Question 1 of ${examConfig.questionsPerSitting}</span>
+          <span class="exam-timer" data-exam-timer aria-live="off">${examConfig.minutes}:00</span>
+        </div>
+        <div class="progress"><div class="progress-fill" data-exam-progress style="width:0%"></div></div>
+        <div data-exam-question></div>
+        <div class="exam-nav">
+          <button type="button" class="btn btn-ghost" data-exam-prev>← Previous</button>
+          <button type="button" class="btn btn-primary" data-exam-next>Next →</button>
+          <button type="button" class="btn btn-primary" data-exam-submit hidden>Submit exam</button>
+        </div>
+        <p class="muted small">Answered <span data-exam-answered>0</span> of ${examConfig.questionsPerSitting}. Your progress is saved in this browser if you reload.</p>
+      </div>
+
+      <div data-exam-view="result" hidden></div>
+    </div>
+
+    <h2 class="exam-h2">What the exam covers</h2>
+    <ul class="topic-list">${examTopics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+
+    <h2 class="exam-h2">Questions</h2>
+    <details class="faq"><summary>Is the exam free?</summary><p>${site.exam.paymentLive ? `Exam access costs ${esc(site.exam.price)}. The course itself is free.` : `The full course is free. The certificate exam is designed as a paid add-on (${esc(site.exam.price)}). ${site.exam.access === "early-access" ? "While the course is new, learners with a free account can take it at no cost, and certificates earned now remain valid." : "Payments are not open yet; join the newsletter to be told when they are."}`}</p></details>
+    <details class="faq"><summary>What does the certificate show?</summary><p>Your name, the certificate title, the date, your score and a unique certificate number tied to your account. You can print it, save it as a PDF and add it to the Licenses &amp; certifications section of your LinkedIn profile.</p></details>
+    <details class="faq"><summary>Do I need to finish every lesson first?</summary><p>No, but the exam assumes you know the whole course, including the expert modules. Most people who pass have completed the lessons and the capstone cases.</p></details>
+    <details class="faq"><summary>Can I retake it?</summary><p>Yes. Each sitting draws a different set of questions. Your best result is kept.</p></details>
+  </div>
+</section>`,
+}));
+
+// ---------- Certificate ----------
+write("/certificate/", page({
+  title: `Your ${site.exam.name}`,
+  description: `View, print and share your ${site.exam.name} from ${site.name}.`,
+  path: "/certificate/",
+  bodyClass: "certificate-page",
+  body: `
+<section class="section">
+  <div class="container">
+    <div data-certificate>
+      <div data-cert-view="loading" class="narrow"><p class="muted">Loading…</p></div>
+      <div data-cert-view="signin" class="card narrow" hidden>
+        <h1>Sign in to see your certificate</h1>
+        <p class="muted">Certificates are tied to the account that passed the exam.</p>
+        <a class="btn btn-primary" href="${u("/account/")}">Sign in</a>
+      </div>
+      <div data-cert-view="none" class="card narrow" hidden>
+        <h1>No certificate yet</h1>
+        <p class="muted">Pass the final exam with ${Math.round(examConfig.passRatio * 100)}% or more and your certificate appears here.</p>
+        <a class="btn btn-primary" href="${u("/exam/")}">Go to the exam</a>
+      </div>
+      <div data-cert-view="cert" hidden>
+        <div class="cert-tools no-print">
+          <label>Name on certificate<input type="text" data-cert-name maxlength="60" autocomplete="name"></label>
+          <button type="button" class="btn btn-primary" data-print>🖨 Print or save as PDF</button>
+          <a class="btn btn-ghost" data-linkedin target="_blank" rel="noopener">Add to LinkedIn</a>
+        </div>
+        <div class="certificate" id="certificate">
+          <div class="cert-border">
+            <p class="cert-brand"><span class="logo-mark" aria-hidden="true">◆</span> ${esc(site.name)}</p>
+            <p class="cert-eyebrow">Certificate of achievement</p>
+            <h1 class="cert-title">${esc(site.exam.name)}</h1>
+            <p class="cert-presented">This certifies that</p>
+            <p class="cert-name" data-cert-display-name>Your name</p>
+            <p class="cert-text">has passed the ${esc(site.name)} final examination, demonstrating applied knowledge across the full curriculum from foundations to expert level: SEO, paid search and social, analytics and measurement, incrementality, bidding and budgeting, conversion optimisation and experimentation, media planning, programmatic advertising, and marketing strategy.</p>
+            <div class="cert-meta">
+              <div><span class="cert-label">Score</span><span data-cert-score>–</span></div>
+              <div><span class="cert-label">Date</span><span data-cert-date>–</span></div>
+              <div><span class="cert-label">Certificate no.</span><span data-cert-id>–</span></div>
+            </div>
+            <p class="cert-verify">Verify at ${site.url}${site.basePath}/certificate/ · issued to the account holder named above</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>`,
@@ -576,13 +880,13 @@ write("/about/", page({
 </div></section>
 <section class="section"><div class="container narrow prose">
   <p>${esc(site.name)} is a free online course for anyone who wants to become a digital marketer. The curriculum follows what professional digital marketing programmes teach: SEO, SEM and PPC, Google Ads and Analytics, digital advertising channels and buying models, conversion optimization and web analytics, content and influencer marketing, media planning and campaign coordination, and programmatic advertising.</p>
-  <p>Instead of internships, every module ends with a portfolio project, so you finish with proof of your skills, not just a certificate.</p>
+  <p>The course runs in one progression: beginner (Modules 1 to 5), intermediate (6 to 11) and expert (12 to 17), followed by a career launch module. The expert level goes deep on what senior marketers are paid for: measurement and incrementality, bidding and budgeting, technical and AI search, experimentation and strategy. Every module ends with a portfolio project, and the whole course ends with a <a href="${u("/exam/")}">final exam and certificate</a>.</p>
   <h2>Our approach</h2>
   <ul>
     <li><strong>Plain English.</strong> Every term is explained the first time it appears.</li>
     <li><strong>Learn by doing.</strong> Quizzes, calculators and real projects in every module.</li>
     <li><strong>Up to date.</strong> Lessons are reviewed as platforms and rules change.</li>
-    <li><strong>Free core course.</strong> The lessons stay free. Optional extras may come later.</li>
+    <li><strong>Free core course.</strong> The lessons, cheat sheets and glossary stay free. The certificate exam is the paid part that keeps the site running.</li>
   </ul>
   <p>Found a mistake or have an idea for a lesson? We would love to hear from you.</p>
 </div></section>`,

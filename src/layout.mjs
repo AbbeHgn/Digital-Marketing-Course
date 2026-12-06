@@ -53,8 +53,9 @@ function header() {
     <a class="logo" href="${u("/")}"><span class="logo-mark" aria-hidden="true">◆</span> ${esc(site.name)}</a>
     <nav class="main-nav" aria-label="Main">
       <a href="${u("/course/")}">Course</a>
+      <a href="${u("/exam/")}">Certificate</a>
+      <a href="${u("/cheat-sheets/")}">Cheat sheets</a>
       <a href="${u("/career/")}">Career path</a>
-      <a href="${u("/tools/")}">Tools</a>
     </nav>
     <div class="header-actions">
       <span class="xp-badge" data-xp-badge title="Your experience points">⚡ <span data-xp>0</span> XP</span>
@@ -70,17 +71,21 @@ function footer() {
     <div class="footer-grid">
       <div>
         <a class="logo" href="${u("/")}"><span class="logo-mark" aria-hidden="true">◆</span> ${esc(site.name)}</a>
-        <p class="muted">${esc(site.tagline)} Free lessons, quizzes and portfolio projects for complete beginners.</p>
+        <p class="muted">${esc(site.tagline)} Free lessons, quizzes and portfolio projects from beginner to expert.</p>
       </div>
       <div>
         <p class="footer-title">Learn</p>
         <a href="${u("/course/")}">Full course</a>
         <a href="${u("/course/foundations/")}">Start with Module 1</a>
+        <a href="${u("/exam/")}">Final exam &amp; certificate</a>
+        <a href="${u("/cheat-sheets/")}">Cheat sheets</a>
+        <a href="${u("/glossary/")}">Glossary</a>
         <a href="${u("/career/")}">Career path</a>
       </div>
       <div>
         <p class="footer-title">Site</p>
         <a href="${u("/tools/")}">Recommended tools</a>
+        <a href="${u("/certificate/")}">Verify a certificate</a>
         <a href="${u("/about/")}">About</a>
         <a href="${u("/privacy/")}">Privacy</a>
       </div>
