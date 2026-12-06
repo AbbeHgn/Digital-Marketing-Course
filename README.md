@@ -50,6 +50,10 @@ Without this step the site still works: quizzes, XP and progress are saved in ea
 That's it. Visitors can now create accounts, and their progress follows them across devices.
 Newsletter signups appear in **Table Editor → subscribers**. You can export them as CSV and import them into an email tool (MailerLite, Brevo) when you start sending.
 
+### Newsletter gate
+
+Module 1 is free for everyone. Lessons in every other module show a preview, then ask for a newsletter signup (or a sign-in) to keep reading. The full lesson text stays in the page, so Google can still index it, and the page tells Google it is gated content, as Google recommends. The gate switches on by itself once Supabase is connected (step 3), because emails need somewhere to be stored. To change which modules are free, edit `freeModules` in `site.config.mjs`.
+
 ## 4. Adding lessons and modules
 
 - Course structure lives in [`content/course.mjs`](content/course.mjs).

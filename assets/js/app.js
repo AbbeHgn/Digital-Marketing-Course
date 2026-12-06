@@ -144,6 +144,7 @@ function renderAll() {
     el.textContent = user ? displayName().split(" ")[0] || "Account" : "Sign in";
   });
   renderAccount();
+  renderGate();
 }
 
 function bumpXp() {
@@ -292,6 +293,21 @@ function initWidgets() {
   });
 }
 
+/* ======================= Newsletter gate ======================= */
+const SUB_KEY = "gp_subscribed";
+const isSubscribed = () => { try { return localStorage.getItem(SUB_KEY) === "1"; } catch { return false; } };
+const markSubscribed = () => { try { localStorage.setItem(SUB_KEY, "1"); } catch {} };
+
+// Lessons outside the free modules stay fully in the HTML (so search engines can
+// read them) but are faded out after a preview until the visitor subscribes or signs in.
+function renderGate() {
+  const article = $("[data-lesson-id][data-gated]");
+  if (!article) return;
+  const locked = !!sb && !user && !isSubscribed();
+  article.classList.toggle("is-locked", locked);
+  $("[data-gate]", article).hidden = !locked;
+}
+
 /* ======================= Newsletter ======================= */
 async function subscribe(email, source) {
   if (!sb) return { ok: false, msg: "Signups open very soon. Thanks for your interest!" };
@@ -312,7 +328,11 @@ function initNewsletter() {
       const r = await subscribe(form.email.value, form.dataset.source);
       note.textContent = r.msg;
       note.className = "form-note small " + (r.ok ? "ok" : "err");
-      if (r.ok) form.reset();
+      if (r.ok) {
+        form.reset();
+        markSubscribed();
+        renderGate();
+      }
       btn.disabled = false;
     });
   });
@@ -392,7 +412,7 @@ function initAccount() {
         options: { data: { name: signup.name.value.trim() }, emailRedirectTo: redirect },
       }));
     } catch (err) { error = { message: "Could not reach the server. Check your connection and try again." }; }
-    if (!error && signup.newsletter.checked) await subscribe(email, "signup");
+    if (!error && signup.newsletter.checked && (await subscribe(email, "signup")).ok) markSubscribed();
     busy(signup, false);
     if (error) return message(error.message);
     if (!data.session) message("Almost done! Check your email and click the confirmation link to activate your account.", true);

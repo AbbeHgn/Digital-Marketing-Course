@@ -10,4 +10,9 @@ export default {
   // Folder the site lives under, e.g. "/Digital-Marketing-Course". Empty for a custom domain.
   basePath: (process.env.BASE_PATH || "").replace(/\/$/, ""),
   year: new Date().getFullYear(),
+  // Modules anyone can read in full. Lessons in every other module show a
+  // preview, then ask for a newsletter signup (or an account) to keep reading.
+  // The gate only switches on once Supabase is connected in assets/js/config.js,
+  // because emails need somewhere to be stored.
+  freeModules: ["foundations"],
 };
