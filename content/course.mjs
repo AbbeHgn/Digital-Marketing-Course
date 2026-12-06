@@ -26,9 +26,19 @@ export default [
     number: 2,
     title: "Search Engine Optimization (SEO)",
     icon: "🔎",
-    status: "soon",
+    status: "live",
     summary:
       "Get found on Google for free. Learn how search engines work, keyword research, on-page SEO, technical SEO, links, local SEO and how AI answers change search.",
+    lessons: [
+      "how-search-engines-work",
+      "keyword-research",
+      "on-page-seo",
+      "technical-seo",
+      "links-and-authority",
+      "local-seo",
+      "seo-and-ai-search",
+      "seo-audit-project",
+    ],
     outline: [
       "How search engines crawl, index and rank pages",
       "Keyword research and search intent",
@@ -45,9 +55,19 @@ export default [
     number: 3,
     title: "SEM, PPC and Google Ads",
     icon: "🎯",
-    status: "soon",
+    status: "live",
     summary:
       "Pay to appear at the top of search results. Build, run and optimise Google Ads campaigns without wasting budget.",
+    lessons: [
+      "how-paid-search-works",
+      "account-structure",
+      "match-types-and-negatives",
+      "responsive-search-ads",
+      "bidding-strategies",
+      "pmax-shopping-demand-gen",
+      "optimising-campaigns",
+      "google-ads-plan-project",
+    ],
     outline: [
       "How paid search works: auctions, Quality Score and Ad Rank",
       "Account structure: campaigns, ad groups, keywords and ads",
@@ -64,9 +84,18 @@ export default [
     number: 4,
     title: "Web Analytics with Google Analytics 4",
     icon: "📊",
-    status: "soon",
+    status: "live",
     summary:
       "Turn website data into decisions. Set up GA4 and Google Tag Manager, track conversions and build reports people actually read.",
+    lessons: [
+      "why-analytics-matters",
+      "events-and-key-events",
+      "google-tag-manager",
+      "utm-and-attribution",
+      "reports-and-looker-studio",
+      "consent-mode-privacy",
+      "monthly-report-project",
+    ],
     outline: [
       "Why analytics matters and what GA4 measures",
       "Events, conversions (key events) and users in GA4",
@@ -82,9 +111,19 @@ export default [
     number: 5,
     title: "Digital Advertising: Channels and Buying Models",
     icon: "📣",
-    status: "soon",
+    status: "live",
     summary:
       "Search, social, display, video, retail media and audio. Learn where to advertise and how you pay: CPM, CPC, CPA, CPV and more.",
+    lessons: [
+      "digital-ad-landscape",
+      "buying-models",
+      "social-ads",
+      "display-and-youtube",
+      "retail-media",
+      "targeting",
+      "ad-creative",
+      "channel-budget-project",
+    ],
     outline: [
       "The digital ad landscape: walled gardens and the open web",
       "Buying models: CPM, CPC, CPA, CPV, CPL and flat fees",
@@ -101,9 +140,18 @@ export default [
     number: 6,
     title: "Conversion Rate Optimization (CRO)",
     icon: "⚡",
-    status: "soon",
+    status: "live",
     summary:
       "Get more customers from the visitors you already have. Landing pages, user research, A/B tests and the psychology of persuasion.",
+    lessons: [
+      "what-is-cro",
+      "finding-problems",
+      "landing-pages",
+      "persuasion-principles",
+      "ab-testing",
+      "forms-checkout-mobile",
+      "cro-audit-project",
+    ],
     outline: [
       "What conversion rate is and why small gains matter",
       "Finding problems: funnels, heatmaps and session recordings",
@@ -119,9 +167,18 @@ export default [
     number: 7,
     title: "Content Marketing",
     icon: "✍️",
-    status: "soon",
+    status: "live",
     summary:
       "Create content that attracts, teaches and sells. Strategy, formats, writing, distribution and using AI tools responsibly.",
+    lessons: [
+      "content-strategy",
+      "content-formats",
+      "writing-for-the-web",
+      "calendars-and-repurposing",
+      "distribution",
+      "ai-in-content",
+      "content-plan-project",
+    ],
     outline: [
       "Content strategy: audience, topics and the content funnel",
       "Blog posts, guides, video, podcasts and newsletters",
@@ -137,9 +194,18 @@ export default [
     number: 8,
     title: "Social Media and Influencer Marketing",
     icon: "🤝",
-    status: "soon",
+    status: "live",
     summary:
       "Build an audience on social platforms and work with creators. Organic strategy, community, influencer campaigns and the rules on disclosure.",
+    lessons: [
+      "platforms",
+      "organic-social-strategy",
+      "short-form-video",
+      "influencer-marketing",
+      "disclosure-and-brand-safety",
+      "measuring-social",
+      "influencer-brief-project",
+    ],
     outline: [
       "Platform by platform: who is there and what works",
       "Organic social strategy and community management",
@@ -155,9 +221,18 @@ export default [
     number: 9,
     title: "Email Marketing and Automation",
     icon: "💌",
-    status: "soon",
+    status: "live",
     summary:
       "The channel you own. Grow a list, write emails people open and set up automations that sell while you sleep.",
+    lessons: [
+      "why-email",
+      "growing-a-list",
+      "writing-emails",
+      "automations",
+      "segmentation",
+      "deliverability",
+      "welcome-series-project",
+    ],
     outline: [
       "Why email still has the best return of any channel",
       "Growing a list legally with consent",
@@ -173,9 +248,18 @@ export default [
     number: 10,
     title: "Media Planning and Campaign Coordination",
     icon: "🗓️",
-    status: "soon",
+    status: "live",
     summary:
       "Bring it all together. Plan budgets, choose the channel mix, write briefs and run a multi-channel campaign with a team.",
+    lessons: [
+      "goal-to-objective",
+      "reach-frequency-mix",
+      "budgeting-forecasting",
+      "campaign-brief",
+      "running-a-campaign",
+      "reporting-and-learnings",
+      "media-plan-project",
+    ],
     outline: [
       "From business goal to media objective",
       "Reach, frequency and the media mix",
@@ -191,9 +275,18 @@ export default [
     number: 11,
     title: "Programmatic Advertising",
     icon: "🤖",
-    status: "soon",
+    status: "live",
     summary:
       "How ads are bought by machines in milliseconds. DSPs, SSPs, real-time bidding, data and how to buy programmatic media well.",
+    lessons: [
+      "what-is-programmatic",
+      "ad-tech-stack",
+      "rtb-pmp-pg",
+      "data-and-targeting",
+      "brand-safety-viewability-fraud",
+      "ctv-audio-dooh",
+      "programmatic-plan-project",
+    ],
     outline: [
       "What programmatic means and why it exists",
       "The ad tech stack: DSPs, SSPs, ad exchanges and ad servers",
@@ -209,9 +302,17 @@ export default [
     number: 12,
     title: "Career Launch: Portfolio and First Job",
     icon: "🚀",
-    status: "soon",
+    status: "live",
     summary:
       "Turn your skills into a job. Build a portfolio, earn free certifications, write a strong CV and ace the interview.",
+    lessons: [
+      "digital-marketing-roles",
+      "free-certifications",
+      "building-a-portfolio",
+      "freelancing",
+      "cv-linkedin-job-search",
+      "interviews-and-case-tasks",
+    ],
     outline: [
       "Digital marketing roles and what each one does",
       "Free certifications worth getting",

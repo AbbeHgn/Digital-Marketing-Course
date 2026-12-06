@@ -275,6 +275,14 @@ td { color: var(--text-soft); }
 .utm-result { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; }
 .utm-result code { flex: 1; display: block; background: #0b0c10 !important; padding: 10px 12px !important; border-radius: 9px; word-break: break-all; color: var(--ok) !important; }
 
+.widget-grid-wide { grid-template-columns: 1fr; }
+.widget textarea { width: 100%; background: var(--bg-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 10px 12px; font: inherit; resize: vertical; }
+.serp-card { background: #fff; color: #202124; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; font-family: Arial, sans-serif; max-width: 640px; }
+.serp-url { font-size: 0.8rem; color: #4d5156; }
+.serp-title { font-size: 1.15rem; color: #1a0dab; line-height: 1.3; }
+.serp-desc { font-size: 0.88rem; color: #4d5156; line-height: 1.5; }
+.ab-verdict { margin: 12px 0 0 !important; }
+
 /* ----- Forms ----- */
 input[type="email"], input[type="text"], input[type="password"], input[type="number"], input[type="url"] {
   width: 100%; background: var(--bg-2); border: 1px solid var(--border); color: var(--text);

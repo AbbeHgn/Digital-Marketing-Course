@@ -3,8 +3,8 @@
 A dark, cozy course website that teaches complete beginners how to become a digital marketer.
 Short lessons, quizzes with XP, progress tracking, user accounts, portfolio projects and a career path.
 
-- **Module 1, Digital Marketing Foundations, is fully written**: 6 lessons, 27 quiz questions, a metrics calculator, a UTM link builder and a portfolio project.
-- **Modules 2 to 12 are outlined** and marked "coming soon": SEO, SEM/PPC and Google Ads, GA4 analytics, ad channels and buying models, CRO, content, social and influencer, email, media planning, programmatic and career launch.
+- **All 12 modules are written**: 85 lessons and 377 quiz questions covering foundations, SEO, SEM/PPC and Google Ads, GA4 analytics, ad channels and buying models, CRO, content, social and influencer, email, media planning, programmatic and career launch. Every module ends with a portfolio project.
+- **Interactive tools inside lessons**: a campaign metrics calculator, a UTM link builder, a Google result (title and meta description) preview and an A/B test significance calculator.
 - **Extra pages**: course map, career path (roles, free certifications, portfolio ideas), recommended tools (ready for affiliate links), account, about, privacy.
 
 The site name "Growth Path" is a placeholder. Change it in `site.config.mjs`.

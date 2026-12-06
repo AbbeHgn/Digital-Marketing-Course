@@ -9,6 +9,7 @@ export default [
       { name: "Google Tag Manager", free: "Free", url: "https://tagmanager.google.com/", text: "Install and manage tracking tags without touching website code." },
       { name: "Looker Studio", free: "Free", url: "https://lookerstudio.google.com/", text: "Turn GA4, Google Ads and spreadsheet data into shareable dashboards." },
       { name: "Microsoft Clarity", free: "Free", url: "https://clarity.microsoft.com/", text: "Heatmaps and session recordings that show how people use a page. Great for CRO." },
+      { name: "Hotjar", free: "Free plan, paid tiers", url: "https://www.hotjar.com/", text: "Heatmaps, recordings and on-site surveys to find out why visitors leave." },
     ],
   },
   {
@@ -34,6 +35,8 @@ export default [
       { name: "MailerLite", free: "Free plan", url: "https://www.mailerlite.com/", text: "Beginner-friendly email tool with automations and landing pages." },
       { name: "Brevo", free: "Free plan", url: "https://www.brevo.com/", text: "Email and SMS marketing with a generous free tier." },
       { name: "Mailchimp", free: "Free plan, paid tiers", url: "https://mailchimp.com/", text: "The best-known email platform, with lots of templates and tutorials." },
+      { name: "Klaviyo", free: "Free plan, paid tiers", url: "https://www.klaviyo.com/", text: "The e-commerce favourite for email and SMS flows, deeply connected to Shopify." },
+      { name: "Kit", free: "Free plan, paid tiers", url: "https://kit.com/", text: "Email and newsletter platform built for creators (formerly ConvertKit)." },
     ],
   },
   {
@@ -42,6 +45,7 @@ export default [
       { name: "Canva", free: "Free plan", url: "https://www.canva.com/", text: "Design social posts, ads and portfolio PDFs without design skills." },
       { name: "Buffer", free: "Free plan", url: "https://buffer.com/", text: "Plan and schedule social media posts across platforms." },
       { name: "CapCut", free: "Free plan", url: "https://www.capcut.com/", text: "Edit short-form videos for TikTok, Reels and Shorts." },
+      { name: "Later", free: "Free trial, paid tiers", url: "https://later.com/", text: "Plan, schedule and analyse Instagram, TikTok and other social posts." },
     ],
   },
   {
@@ -49,6 +53,7 @@ export default [
     items: [
       { name: "WordPress", free: "Free software, hosting costs extra", url: "https://wordpress.org/", text: "Powers a huge share of the web. Useful to know for any marketing job." },
       { name: "Shopify", free: "Free trial", url: "https://www.shopify.com/", text: "The easiest way to start an online store, great for practising e-commerce marketing." },
+      { name: "Unbounce", free: "Free trial", url: "https://unbounce.com/", text: "Build and A/B test landing pages without a developer." },
     ],
   },
 ];

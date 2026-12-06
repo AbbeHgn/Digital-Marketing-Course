@@ -373,6 +373,7 @@ write("/career/", page({
       <li><strong>Get real experience</strong>: help a local business, a non-profit, a friend's shop or your own side project.</li>
       <li><strong>Apply smartly</strong>: tailor your CV, show your portfolio, and prepare for case tasks.</li>
     </ol>
+    <p>Module 12 of the course, <a href="${u(course.find((m) => m.slug === "career").url)}">Career Launch: Portfolio and First Job</a>, walks through each step in depth.</p>
 
     <h2>Roles you can aim for</h2>
     <div class="grid-cards">
