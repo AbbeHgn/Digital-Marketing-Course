@@ -60,7 +60,7 @@ export default {
 
 <div class="callout tip">
   <p class="callout-title">Pro tip</p>
-  <p>Google's free <strong>Skillshop</strong> certifications (Search, Display, Video, Shopping, Apps and Measurement) cover each campaign type in detail. They take a few hours each and look great on a junior CV. Module 12 has the full list.</p>
+  <p>Google's free <strong>Skillshop</strong> certifications (Search, Display, Video, Shopping, Apps and Measurement) cover each campaign type in detail. They take a few hours each and look great on a junior CV. Module 18 (Career Launch) has the full list.</p>
 </div>
 
 <h2>Summary</h2>

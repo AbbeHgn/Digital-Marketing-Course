@@ -2,10 +2,15 @@
 // content/lessons/<module slug>/. Modules marked "soon" show their outline only.
 // To publish a new module: write its lesson files, list their slugs under `lessons`,
 // and change its status to "live".
+//
+// `level` groups modules on the course map: beginner, intermediate, expert, then
+// career (the finish line). Lesson ids are "<module slug>/<lesson slug>", so module
+// numbers can change without losing anyone's progress.
 
 export default [
   {
     slug: "foundations",
+    level: "beginner",
     number: 1,
     title: "Digital Marketing Foundations",
     icon: "🧭",
@@ -23,6 +28,7 @@ export default [
   },
   {
     slug: "seo",
+    level: "beginner",
     number: 2,
     title: "Search Engine Optimization (SEO)",
     icon: "🔎",
@@ -52,6 +58,7 @@ export default [
   },
   {
     slug: "sem-ppc",
+    level: "beginner",
     number: 3,
     title: "SEM, PPC and Google Ads",
     icon: "🎯",
@@ -81,6 +88,7 @@ export default [
   },
   {
     slug: "analytics",
+    level: "beginner",
     number: 4,
     title: "Web Analytics with Google Analytics 4",
     icon: "📊",
@@ -108,6 +116,7 @@ export default [
   },
   {
     slug: "ad-channels",
+    level: "beginner",
     number: 5,
     title: "Digital Advertising: Channels and Buying Models",
     icon: "📣",
@@ -137,6 +146,7 @@ export default [
   },
   {
     slug: "cro",
+    level: "intermediate",
     number: 6,
     title: "Conversion Rate Optimization (CRO)",
     icon: "⚡",
@@ -164,6 +174,7 @@ export default [
   },
   {
     slug: "content",
+    level: "intermediate",
     number: 7,
     title: "Content Marketing",
     icon: "✍️",
@@ -191,6 +202,7 @@ export default [
   },
   {
     slug: "social-influencer",
+    level: "intermediate",
     number: 8,
     title: "Social Media and Influencer Marketing",
     icon: "🤝",
@@ -218,6 +230,7 @@ export default [
   },
   {
     slug: "email",
+    level: "intermediate",
     number: 9,
     title: "Email Marketing and Automation",
     icon: "💌",
@@ -245,6 +258,7 @@ export default [
   },
   {
     slug: "media-planning",
+    level: "intermediate",
     number: 10,
     title: "Media Planning and Campaign Coordination",
     icon: "🗓️",
@@ -272,6 +286,7 @@ export default [
   },
   {
     slug: "programmatic",
+    level: "intermediate",
     number: 11,
     title: "Programmatic Advertising",
     icon: "🤖",
@@ -298,8 +313,142 @@ export default [
     ],
   },
   {
-    slug: "career",
+    slug: "measurement",
+    level: "expert",
     number: 12,
+    title: "Measurement, Attribution and Incrementality",
+    icon: "📐",
+    status: "live",
+    summary:
+      "The hardest and most valuable skill in marketing: knowing what actually works. Attribution models, tracking that survives privacy rules, incrementality tests, marketing mix modelling and customer lifetime value.",
+    lessons: [
+      "the-measurement-problem",
+      "attribution-models",
+      "durable-tracking",
+      "incrementality-testing",
+      "marketing-mix-modelling",
+      "ltv-cohorts-payback",
+      "unified-measurement",
+      "measurement-plan-project",
+    ],
+    outline: [
+      "The measurement problem: correlation, causation and over-counting",
+      "Attribution models in depth: last click, data-driven and platform windows",
+      "Tracking that survives privacy: consent mode, enhanced conversions, server-side and CAPI",
+      "Incrementality testing: holdouts, geo experiments and conversion lift",
+      "Marketing mix modelling (MMM): adstock, saturation and Meridian",
+      "Customer lifetime value, cohorts and CAC payback",
+      "Unified measurement: using attribution, experiments and MMM together",
+      "Project: write a measurement plan for a growing brand",
+    ],
+  },
+  {
+    slug: "paid-media-advanced",
+    level: "expert",
+    number: 13,
+    title: "Advanced Paid Media: Bidding, Budgets and Scaling",
+    icon: "💰",
+    status: "soon",
+    summary:
+      "Think like a senior media buyer. How auctions and Smart Bidding really work, profit-based targets, marginal returns, budget allocation, creative testing at scale and scaling without wasting money.",
+    lessons: [],
+    outline: [
+      "Auction theory: why you rarely pay your bid",
+      "How Smart Bidding and Meta's delivery system actually decide",
+      "From ROAS to profit: break-even, target and value-based bidding",
+      "Marginal returns: why the last 1,000 kr is the most expensive",
+      "Budget allocation and pacing across campaigns and channels",
+      "Creative testing at scale in the age of AI delivery",
+      "Scaling an account and diagnosing performance drops",
+      "Project: rescue a struggling ad account (simulation)",
+    ],
+  },
+  {
+    slug: "seo-advanced",
+    level: "expert",
+    number: 14,
+    title: "Advanced SEO: Technical, International and AI Search",
+    icon: "🛠️",
+    status: "soon",
+    summary:
+      "The SEO skills agencies charge the most for: crawling and rendering, log files, structured data, site migrations, international SEO and earning visibility in AI answers.",
+    lessons: [],
+    outline: [
+      "Crawling, rendering and JavaScript SEO",
+      "Indexing control: canonicals, duplicates and crawl budget",
+      "Log file analysis and large-site SEO",
+      "Structured data and entity SEO",
+      "Page experience and Core Web Vitals in depth",
+      "International SEO and hreflang",
+      "Site migrations without losing traffic",
+      "Visibility in AI Overviews, AI Mode and chat assistants",
+      "Project: technical SEO audit with a prioritised roadmap",
+    ],
+  },
+  {
+    slug: "experimentation",
+    level: "expert",
+    number: 15,
+    title: "Experimentation and Advanced CRO",
+    icon: "🔬",
+    status: "soon",
+    summary:
+      "Run tests you can trust. The statistics behind A/B tests explained plainly, research methods, prioritisation and how to build an experimentation programme.",
+    lessons: [],
+    outline: [
+      "Statistics for marketers: significance, power and sample size",
+      "The test mistakes that create fake winners",
+      "Research methods: analytics, surveys, interviews and usability tests",
+      "Prioritising ideas: frameworks that actually work",
+      "Pricing, offer and checkout experiments",
+      "Building an experimentation programme",
+      "Project: design and analyse an experiment (simulation)",
+    ],
+  },
+  {
+    slug: "strategy",
+    level: "expert",
+    number: 16,
+    title: "Marketing Strategy and Unit Economics",
+    icon: "♟️",
+    status: "soon",
+    summary:
+      "Lead the plan, not just the channels. Positioning, brand vs performance, unit economics, forecasting, budget setting and presenting to leadership.",
+    lessons: [],
+    outline: [
+      "Strategy vs tactics: diagnosis, positioning and choices",
+      "Segmentation, targeting and positioning in practice",
+      "Brand building vs performance marketing",
+      "Unit economics: margins, CAC, LTV and payback",
+      "Setting the marketing budget and forecasting results",
+      "Growth models: funnels, loops and retention",
+      "Marketing automation and CRM strategy",
+      "Presenting to leadership and managing stakeholders",
+    ],
+  },
+  {
+    slug: "capstone",
+    level: "expert",
+    number: 17,
+    title: "Capstone: Expert Case Studies and Growth Plan",
+    icon: "🏆",
+    status: "soon",
+    summary:
+      "Put everything together. Solve realistic case studies, then build a full growth plan for a mock business from research to measurement.",
+    lessons: [],
+    outline: [
+      "Case study: sales dropped 30%. Find out why",
+      "Case study: the CEO wants to cut the brand budget",
+      "Case study: scale a webshop from 50k to 500k kr a month",
+      "Capstone part 1: research and strategy",
+      "Capstone part 2: channel plan, budget and forecast",
+      "Capstone part 3: measurement plan and presentation",
+    ],
+  },
+  {
+    slug: "career",
+    level: "career",
+    number: 18,
     title: "Career Launch: Portfolio and First Job",
     icon: "🚀",
     status: "live",

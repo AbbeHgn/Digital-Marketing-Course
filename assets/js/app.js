@@ -368,6 +368,167 @@ function initWidgets() {
   });
 }
 
+
+/* ======================= Expert widgets ======================= */
+const fmt = (n, d = 2) => (isFinite(n) ? n.toLocaleString("en-US", { maximumFractionDigits: d }) : "–");
+const vals = (el) => Object.fromEntries($$("input, select", el).map((i) => [i.name, i.type === "number" || i.type === "range" ? parseFloat(i.value) || 0 : i.value]));
+const tiles = (rows) => rows.map(([k, val]) => `<div><strong>${val}</strong><span>${k}</span></div>`).join("");
+
+function initExpertWidgets() {
+  // Attribution model comparison: one customer path, five models.
+  $$('[data-widget="attribution-compare"]').forEach((el) => {
+    el.className = "widget";
+    const channels = ["Paid social", "Organic search", "Email", "Paid search", "Display", "Direct", "Affiliate", "Influencer"];
+    const defaults = ["Paid social", "Organic search", "Email", "Paid search"];
+    const select = (i) => `<label>Touch ${i + 1}${i === 0 ? " (first)" : i === 3 ? " (last)" : ""}<select name="t${i}">${channels.map((c) => `<option${c === defaults[i] ? " selected" : ""}>${c}</option>`).join("")}</select></label>`;
+    el.innerHTML = `
+      <h3>🧭 Try it: attribution model comparison</h3>
+      <p class="muted small">A customer touched four channels before buying for 1,000 kr. Change the path and see how much credit each model gives each channel.</p>
+      <div class="widget-grid">${[0, 1, 2, 3].map(select).join("")}<label>Days between touches<input type="number" name="gap" min="1" max="30" value="3"></label></div>
+      <div class="table-wrap"><table class="attr-table"><thead></thead><tbody></tbody></table></div>
+      <p class="muted small">Time decay uses a 7-day half-life, like Google's old model. Data-driven attribution is not shown because it needs thousands of real paths to learn from.</p>`;
+    const calc = () => {
+      const v = vals(el);
+      const path = [0, 1, 2, 3].map((i) => v[`t${i}`]);
+      const n = path.length;
+      const ageDays = path.map((_, i) => (n - 1 - i) * v.gap);
+      const tdRaw = ageDays.map((d) => Math.pow(2, -d / 7));
+      const tdSum = tdRaw.reduce((a, b) => a + b, 0);
+      const models = {
+        "Last click": path.map((_, i) => (i === n - 1 ? 1 : 0)),
+        "First click": path.map((_, i) => (i === 0 ? 1 : 0)),
+        Linear: path.map(() => 1 / n),
+        "Position-based": path.map((_, i) => (i === 0 || i === n - 1 ? 0.4 : 0.2 / (n - 2))),
+        "Time decay": tdRaw.map((x) => x / tdSum),
+      };
+      const uniq = [...new Set(path)];
+      const credit = (w) => Object.fromEntries(uniq.map((c) => [c, path.reduce((a, p, i) => a + (p === c ? w[i] : 0), 0)]));
+      $("thead", el).innerHTML = `<tr><th>Channel</th>${Object.keys(models).map((m) => `<th>${m}</th>`).join("")}</tr>`;
+      const cr = Object.fromEntries(Object.entries(models).map(([k, w]) => [k, credit(w)]));
+      $("tbody", el).innerHTML = uniq.map((c) => `<tr><td><strong>${c}</strong></td>${Object.keys(models).map((m) => `<td>${fmt(cr[m][c] * 1000, 0)} kr</td>`).join("")}</tr>`).join("");
+    };
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+    calc();
+  });
+
+  // Incrementality / lift test calculator.
+  $$('[data-widget="lift-test"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>🧪 Try it: incrementality test calculator</h3>
+      <p class="muted small">A geo test: ads ran in the test regions and were switched off in similar control regions. Control results are scaled to the same size as the test group.</p>
+      <div class="widget-grid">
+        <label>Test group conversions<input type="number" min="0" name="test" value="1300"></label>
+        <label>Control group conversions (scaled)<input type="number" min="0" name="ctrl" value="1000"></label>
+        <label>Ad spend in test (kr)<input type="number" min="0" name="spend" value="150000"></label>
+        <label>Avg. order value (kr)<input type="number" min="0" name="aov" value="800"></label>
+        <label>Conversions the platform reported<input type="number" min="0" name="reported" value="700"></label>
+      </div>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const calc = () => {
+      const v = vals(el);
+      const inc = v.test - v.ctrl;
+      const lift = inc / v.ctrl;
+      const iroas = (inc * v.aov) / v.spend;
+      const proas = (v.reported * v.aov) / v.spend;
+      $(".widget-out", el).innerHTML = tiles([
+        ["Lift", fmt(lift * 100, 1) + "%"],
+        ["Incremental conversions", fmt(inc, 0)],
+        ["Incremental CPA", inc > 0 ? fmt(v.spend / inc, 0) + " kr" : "–"],
+        ["iROAS", fmt(iroas) + "x"],
+        ["Platform-reported ROAS", fmt(proas) + "x"],
+        ["Incrementality factor", v.reported > 0 ? fmt(inc / v.reported) : "–"],
+      ]);
+      $(".ab-verdict", el).textContent = inc <= 0
+        ? "No measurable lift: these ads may not be causing extra sales. Check the test was big and long enough before cutting the channel."
+        : `The platform claims ${fmt(v.reported, 0)} conversions, the test shows ${fmt(inc, 0)} were truly caused by the ads. Multiply future platform numbers by ${fmt(inc / v.reported)} to estimate real impact.`;
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
+  // Diminishing returns (response curve) for MMM and budgeting.
+  $$('[data-widget="response-curve"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>📈 Try it: diminishing returns</h3>
+      <p class="muted small">This channel's revenue follows an S-shaped saturation curve, like the curves a marketing mix model estimates. Drag the monthly spend and compare average ROAS with marginal ROAS (the return on the next 1,000 kr).</p>
+      <label class="range-label">Monthly spend: <strong data-spend></strong><input type="range" name="spend" min="0" max="400000" step="5000" value="100000"></label>
+      <svg class="curve" viewBox="0 0 400 180" aria-hidden="true"><path class="curve-line"/><line class="curve-x"/><circle class="curve-dot" r="5"/></svg>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const MAX = 900000, HALF = 120000, SHAPE = 1.6;
+    const rev = (x) => (MAX * Math.pow(x, SHAPE)) / (Math.pow(x, SHAPE) + Math.pow(HALF, SHAPE));
+    const X = (x) => (x / 400000) * 400, Y = (y) => 175 - (y / MAX) * 165;
+    let d = "";
+    for (let x = 0; x <= 400000; x += 5000) d += `${x ? "L" : "M"}${X(x).toFixed(1)},${Y(rev(x)).toFixed(1)}`;
+    $(".curve-line", el).setAttribute("d", d);
+    const calc = () => {
+      const s = vals(el).spend;
+      const r = rev(s);
+      const marginal = (rev(s + 1000) - r) / 1000;
+      $("[data-spend]", el).textContent = fmt(s, 0) + " kr";
+      const dot = $(".curve-dot", el);
+      dot.setAttribute("cx", X(s)); dot.setAttribute("cy", Y(r));
+      const line = $(".curve-x", el);
+      line.setAttribute("x1", X(s)); line.setAttribute("x2", X(s)); line.setAttribute("y1", 0); line.setAttribute("y2", 180);
+      $(".widget-out", el).innerHTML = tiles([
+        ["Revenue from channel", fmt(r, 0) + " kr"],
+        ["Average ROAS", s ? fmt(r / s) + "x" : "–"],
+        ["Marginal ROAS", fmt(marginal) + "x"],
+      ]);
+      $(".ab-verdict", el).textContent = marginal < 1
+        ? "⚠️ The next 1,000 kr returns less than 1,000 kr in revenue. You are past the point where extra spend pays for itself, even though the average ROAS still looks fine."
+        : marginal > r / Math.max(s, 1)
+          ? "📈 Marginal ROAS is above average ROAS: the channel is still warming up, more spend is getting more efficient."
+          : "✅ Extra spend still returns more than it costs, but each extra krona works a little less hard than the last.";
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
+  // Customer lifetime value and payback.
+  $$('[data-widget="ltv-calculator"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>💎 Try it: lifetime value and payback</h3>
+      <p class="muted small">How much is a new customer worth, and how long until they pay back what it cost to win them?</p>
+      <div class="widget-grid">
+        <label>Avg. order value (kr)<input type="number" min="0" name="aov" value="600"></label>
+        <label>Gross margin (%)<input type="number" min="0" max="100" name="margin" value="45"></label>
+        <label>Orders per year<input type="number" min="0" step="0.1" name="freq" value="3"></label>
+        <label>Yearly retention (%)<input type="number" min="0" max="95" name="ret" value="55"></label>
+        <label>CAC: cost to acquire (kr)<input type="number" min="0" name="cac" value="450"></label>
+      </div>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const calc = () => {
+      const v = vals(el);
+      const yearProfit = v.aov * (v.margin / 100) * v.freq;
+      const r = Math.min(v.ret, 95) / 100;
+      const ltv = yearProfit / (1 - r); // simple geometric lifetime, no discounting
+      const ratio = ltv / v.cac;
+      const payback = yearProfit > 0 ? (v.cac / yearProfit) * 12 : Infinity;
+      $(".widget-out", el).innerHTML = tiles([
+        ["Gross profit per year", fmt(yearProfit, 0) + " kr"],
+        ["Expected lifetime", fmt(1 / (1 - r), 1) + " yrs"],
+        ["LTV (gross profit)", fmt(ltv, 0) + " kr"],
+        ["LTV : CAC", fmt(ratio, 1) + " : 1"],
+        ["CAC payback", isFinite(payback) ? fmt(payback, 1) + " months" : "never"],
+      ]);
+      $(".ab-verdict", el).textContent = ratio < 1
+        ? "🚨 Each new customer loses money over their whole lifetime. Fix margin, retention or acquisition cost before scaling."
+        : ratio < 3
+          ? "⚠️ Profitable, but thin. Many investors and CFOs look for roughly 3:1 or better, with payback inside 12 months."
+          : "✅ Healthy. You could likely afford to spend more to acquire customers, as long as payback fits your cash flow.";
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+}
+
 /* ======================= Newsletter gate ======================= */
 const SUB_KEY = "gp_subscribed";
 const isSubscribed = () => { try { return localStorage.getItem(SUB_KEY) === "1"; } catch { return false; } };
@@ -524,6 +685,7 @@ function initAccount() {
 /* ======================= Boot ======================= */
 initQuiz();
 initWidgets();
+initExpertWidgets();
 initNewsletter();
 initAccount();
 renderAll();
