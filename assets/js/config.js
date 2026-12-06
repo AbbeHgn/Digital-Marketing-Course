@@ -6,6 +6,6 @@
 // Leave them empty and the site still works: progress is saved in the browser.
 // ---------------------------------------------------------------------------
 export default {
-  supabaseUrl: "",        // e.g. "https://abcdefghijklm.supabase.co"
-  supabaseKey: "",        // the "publishable" key (sb_publishable_...) or legacy "anon" key
+  supabaseUrl: "https://aocwlzurdnqdxgyeskjt.supabase.co",      // e.g. "https://abcdefghijklm.supabase.co"
+  supabaseKey: "sb_publishable_whcaCYLEtC_cRIe3ZeMTLw_9koEl18e",      // the "publishable" key (sb_publishable_...) or legacy "anon" key
 };

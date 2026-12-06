@@ -281,6 +281,7 @@ for (const m of liveModules) {
     const next = m.lessonData[i + 1];
     const nextModule = course[course.indexOf(m) + 1];
     const quizJson = JSON.stringify(l.quiz).replace(/</g, "\\u003c");
+    const gated = !site.freeModules.includes(m.slug);
     write(l.url, page({
       title: l.title,
       description: l.description,
@@ -293,7 +294,8 @@ for (const m of liveModules) {
         description: l.description,
         learningResourceType: "Lesson",
         educationalLevel: "Beginner",
-        isAccessibleForFree: true,
+        isAccessibleForFree: !gated,
+        ...(gated ? { hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".gated-content" } } : {}),
         inLanguage: "en",
         timeRequired: `PT${l.minutes}M`,
         isPartOf: { "@type": "Course", name: `${site.name}: ${m.title}` },
@@ -308,11 +310,18 @@ for (const m of liveModules) {
       ${m.lessonData.map((x) => `<li data-lesson-item="${x.id}" class="${x.id === l.id ? "is-current" : ""}"><a href="${u(x.url)}"><span class="check" aria-hidden="true"></span>${esc(x.title)}</a></li>`).join("")}
     </ol>
   </aside>
-  <article class="lesson" data-lesson-id="${l.id}">
+  <article class="lesson" data-lesson-id="${l.id}"${gated ? " data-gated" : ""}>
     <p class="eyebrow">Module ${m.number} · Lesson ${i + 1} of ${m.lessonData.length} · ${l.minutes} min</p>
     <h1>${esc(l.title)}</h1>
     <div class="lesson-done-banner" data-done-banner hidden>✓ You have completed this lesson</div>
-    <div class="prose">${l.body}</div>
+    <div class="prose${gated ? " gated-content" : ""}">${l.body}</div>
+    ${gated ? `<div class="gate card" data-gate hidden>
+      <p class="gate-icon" aria-hidden="true">🔓</p>
+      <h2>Keep reading for free</h2>
+      <p class="muted">Module 1 is open to everyone. To unlock this lesson and all other modules, join the free newsletter. You will also get an email when new lessons come out.</p>
+      ${newsletterForm(`gate-${m.slug}`)}
+      <p class="muted small">Already subscribed? Enter the same email to unlock again. Have an account? <a href="${u("/account/")}">Sign in</a>.</p>
+    </div>` : ""}
 
     <section class="quiz card" data-quiz aria-labelledby="quiz-title">
       <div class="quiz-head">
