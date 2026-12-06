@@ -1,0 +1,11 @@
+{
+  "name": "digital-marketing-course",
+  "private": true,
+  "type": "module",
+  "description": "A free digital marketing course website for beginners.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
