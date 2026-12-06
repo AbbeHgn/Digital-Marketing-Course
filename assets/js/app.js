@@ -489,6 +489,118 @@ function initExpertWidgets() {
     calc();
   });
 
+
+  // Simplified search ad auction: Ad Rank = bid x quality, price = what you need to beat the next ad.
+  $$('[data-widget="ad-auction"]').forEach((el) => {
+    el.className = "widget";
+    const rivals = [
+      { name: "Rival A", bid: 18, q: 5 },
+      { name: "Rival B", bid: 12, q: 8 },
+      { name: "Rival C", bid: 25, q: 3 },
+      { name: "Rival D", bid: 9, q: 7 },
+    ];
+    el.innerHTML = `
+      <h3>🏷️ Try it: the ad auction</h3>
+      <p class="muted small">A simplified search auction for one keyword. Ad Rank = max bid × quality score. You pay just enough to beat the advertiser below you: (their Ad Rank ÷ your quality score) + 0.01 kr. Real auctions add more signals, thresholds and context, but the logic is the same.</p>
+      <div class="widget-grid">
+        <label>Your max CPC (kr)<input type="number" min="0" step="0.5" name="bid" value="14"></label>
+        <label>Your quality score (1–10)<input type="number" min="1" max="10" name="q" value="6"></label>
+      </div>
+      <div class="table-wrap"><table class="attr-table"><thead><tr><th>Position</th><th>Advertiser</th><th>Max CPC</th><th>Quality</th><th>Ad Rank</th><th>Actual CPC</th></tr></thead><tbody></tbody></table></div>
+      <p class="ab-verdict small"></p>`;
+    const calc = () => {
+      const v = vals(el);
+      const q = Math.min(10, Math.max(1, v.q));
+      const all = [...rivals, { name: "You", bid: v.bid, q, you: true }].map((a) => ({ ...a, rank: a.bid * a.q })).sort((a, b) => b.rank - a.rank);
+      const MIN_RANK = 40; // reserve: ads below this do not show
+      const shown = all.filter((a) => a.rank >= MIN_RANK).slice(0, 4);
+      shown.forEach((a, i) => {
+        const below = shown[i + 1] ? shown[i + 1].rank : MIN_RANK;
+        a.cpc = Math.min(a.bid, below / a.q + 0.01);
+      });
+      $("tbody", el).innerHTML = all.map((a) => {
+        const pos = shown.indexOf(a);
+        return `<tr${a.you ? ' class="is-you"' : ""}><td>${pos >= 0 ? pos + 1 : "not shown"}</td><td><strong>${a.name}</strong></td><td>${fmt(a.bid)} kr</td><td>${a.q}</td><td>${fmt(a.rank, 1)}</td><td>${pos >= 0 ? fmt(a.cpc) + " kr" : "–"}</td></tr>`;
+      }).join("");
+      const me = all.find((a) => a.you);
+      const pos = shown.indexOf(me);
+      $(".ab-verdict", el).textContent = pos < 0
+        ? "Your ad does not show. Raise your bid or, often cheaper, raise quality (relevance, expected CTR, landing page)."
+        : `You are in position ${pos + 1} and pay ${fmt(me.cpc)} kr per click, ${me.bid > 0 ? fmt((1 - me.cpc / me.bid) * 100, 0) : 0}% below your max bid. Try raising quality score by 2 and watch the price fall.`;
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
+  // Budget allocator across two channels with diminishing returns.
+  $$('[data-widget="budget-allocator"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>⚖️ Try it: split a budget between two channels</h3>
+      <p class="muted small">You have 200,000 kr a month for Search and Social. Each has its own diminishing-returns curve. Move the slider to find the split that brings the most gross profit (revenue × 45% margin − ad spend).</p>
+      <label class="range-label">Share to Search: <strong data-share></strong><input type="range" name="share" min="0" max="100" step="5" value="80"></label>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const TOTAL = 200000, MARGIN = 0.45;
+    const hill = (x, max, half, sh) => (x <= 0 ? 0 : (max * Math.pow(x, sh)) / (Math.pow(x, sh) + Math.pow(half, sh)));
+    const search = (x) => hill(x, 700000, 90000, 1.1);
+    const social = (x) => hill(x, 900000, 160000, 1.4);
+    const profit = (sh) => { const a = TOTAL * sh, b = TOTAL - a; return (search(a) + social(b)) * MARGIN - TOTAL; };
+    let best = 0, bestP = -Infinity;
+    for (let sh = 0; sh <= 1.0001; sh += 0.05) { const p = profit(sh); if (p > bestP) { bestP = p; best = sh; } }
+    const calc = () => {
+      const sh = vals(el).share / 100;
+      const a = TOTAL * sh, b = TOTAL - a;
+      const mS = (search(a + 1000) - search(a)) / 1000, mF = (social(b + 1000) - social(b)) / 1000;
+      $("[data-share]", el).textContent = `${Math.round(sh * 100)}% (${fmt(a, 0)} kr) · Social ${Math.round((1 - sh) * 100)}% (${fmt(b, 0)} kr)`;
+      $(".widget-out", el).innerHTML = tiles([
+        ["Search revenue", fmt(search(a), 0) + " kr"],
+        ["Social revenue", fmt(social(b), 0) + " kr"],
+        ["Blended ROAS", fmt((search(a) + social(b)) / TOTAL) + "x"],
+        ["Gross profit after ads", fmt(profit(sh), 0) + " kr"],
+        ["Marginal ROAS Search", fmt(mS) + "x"],
+        ["Marginal ROAS Social", fmt(mF) + "x"],
+      ]);
+      const gap = bestP - profit(sh);
+      $(".ab-verdict", el).textContent = gap < 1500
+        ? "✅ Close to the best split. Notice the two marginal ROAS numbers are now roughly equal: that is the signal you are near the optimum."
+        : `Profit could be about ${fmt(gap, 0)} kr higher. Move budget toward the channel with the higher marginal ROAS.`;
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
+
+  // Core Web Vitals grader (75th percentile field data).
+  $$('[data-widget="cwv-grader"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>🚦 Try it: Core Web Vitals grader</h3>
+      <p class="muted small">Enter 75th percentile field values (from Search Console or PageSpeed Insights) for a page group. A page passes only if all three are "good".</p>
+      <div class="widget-grid">
+        <label>LCP (seconds)<input type="number" min="0" step="0.1" name="lcp" value="3.1"></label>
+        <label>INP (milliseconds)<input type="number" min="0" step="10" name="inp" value="180"></label>
+        <label>CLS (score)<input type="number" min="0" step="0.01" name="cls" value="0.05"></label>
+      </div>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const grade = (v, good, poor) => (v <= good ? "✅ Good" : v <= poor ? "🟠 Needs improvement" : "🔴 Poor");
+    const tips = {
+      lcp: "LCP: speed up the server response, preload and compress the hero image, avoid lazy-loading the largest above-the-fold element, and cut render-blocking CSS and JavaScript.",
+      inp: "INP: break up long JavaScript tasks, remove or delay heavy third-party scripts (chat widgets, tag bloat), and keep event handlers light.",
+      cls: "CLS: set width and height on images, videos and ad slots, reserve space for banners and embeds, and avoid inserting content above what people are reading.",
+    };
+    const calc = () => {
+      const v = vals(el);
+      const g = { lcp: grade(v.lcp, 2.5, 4), inp: grade(v.inp, 200, 500), cls: grade(v.cls, 0.1, 0.25) };
+      $(".widget-out", el).innerHTML = tiles([["LCP " + fmt(v.lcp, 1) + " s", g.lcp], ["INP " + fmt(v.inp, 0) + " ms", g.inp], ["CLS " + fmt(v.cls), g.cls]]);
+      const bad = Object.keys(g).filter((k) => !g[k].startsWith("✅"));
+      $(".ab-verdict", el).textContent = bad.length ? "Fix first: " + bad.map((k) => tips[k]).join(" ") : "All three pass. Keep monitoring: new scripts and features often slowly undo good scores.";
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
   // Customer lifetime value and payback.
   $$('[data-widget="ltv-calculator"]').forEach((el) => {
     el.className = "widget";
