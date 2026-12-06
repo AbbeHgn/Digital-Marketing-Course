@@ -408,10 +408,18 @@ export default [
     number: 15,
     title: "Experimentation and Advanced CRO",
     icon: "🔬",
-    status: "soon",
+    status: "live",
     summary:
       "Run tests you can trust. The statistics behind A/B tests explained plainly, research methods, prioritisation and how to build an experimentation programme.",
-    lessons: [],
+    lessons: [
+      "statistics-for-marketers",
+      "test-mistakes",
+      "research-methods",
+      "prioritising-ideas",
+      "pricing-offer-checkout-tests",
+      "experimentation-programme",
+      "experiment-project",
+    ],
     outline: [
       "Statistics for marketers: significance, power and sample size",
       "The test mistakes that create fake winners",
@@ -419,7 +427,7 @@ export default [
       "Prioritising ideas: frameworks that actually work",
       "Pricing, offer and checkout experiments",
       "Building an experimentation programme",
-      "Project: design and analyse an experiment (simulation)",
+      "Project: design and analyse an experiment",
     ],
   },
   {
@@ -428,10 +436,19 @@ export default [
     number: 16,
     title: "Marketing Strategy and Unit Economics",
     icon: "♟️",
-    status: "soon",
+    status: "live",
     summary:
       "Lead the plan, not just the channels. Positioning, brand vs performance, unit economics, forecasting, budget setting and presenting to leadership.",
-    lessons: [],
+    lessons: [
+      "strategy-vs-tactics",
+      "segmentation-targeting-positioning",
+      "brand-vs-performance",
+      "unit-economics",
+      "budget-setting-forecasting",
+      "growth-models-retention",
+      "automation-crm-strategy",
+      "presenting-to-leadership",
+    ],
     outline: [
       "Strategy vs tactics: diagnosis, positioning and choices",
       "Segmentation, targeting and positioning in practice",
@@ -449,10 +466,17 @@ export default [
     number: 17,
     title: "Capstone: Expert Case Studies and Growth Plan",
     icon: "🏆",
-    status: "soon",
+    status: "live",
     summary:
       "Put everything together. Solve realistic case studies, then build a full growth plan for a mock business from research to measurement.",
-    lessons: [],
+    lessons: [
+      "case-sales-dropped",
+      "case-cut-brand-budget",
+      "case-scale-webshop",
+      "capstone-research-strategy",
+      "capstone-plan-budget-forecast",
+      "capstone-measurement-presentation",
+    ],
     outline: [
       "Case study: sales dropped 30%. Find out why",
       "Case study: the CEO wants to cut the brand budget",

@@ -601,6 +601,90 @@ function initExpertWidgets() {
     calc();
   });
 
+
+  // Sample size and test duration calculator (two-sided, 95% confidence, 80% power).
+  $$('[data-widget="sample-size"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>📏 Try it: how long must my test run?</h3>
+      <p class="muted small">Plan an A/B test before you start. Uses 95% confidence (two-sided) and 80% power, the most common standard.</p>
+      <div class="widget-grid">
+        <label>Baseline conversion rate (%)<input type="number" min="0.1" max="90" step="0.1" name="base" value="3"></label>
+        <label>Smallest lift worth detecting (% relative)<input type="number" min="1" max="200" step="1" name="mde" value="10"></label>
+        <label>Visitors per day (whole test)<input type="number" min="1" step="50" name="daily" value="2000"></label>
+        <label>Number of versions (incl. control)<input type="number" min="2" max="6" name="arms" value="2"></label>
+      </div>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const calc = () => {
+      const v = vals(el);
+      const p1 = v.base / 100, p2 = p1 * (1 + v.mde / 100);
+      const za = 1.959964, zb = 0.841621;
+      const n = Math.ceil(((za + zb) ** 2 * (p1 * (1 - p1) + p2 * (1 - p2))) / (p2 - p1) ** 2);
+      const arms = Math.max(2, Math.round(v.arms));
+      const total = n * arms;
+      const days = Math.ceil(total / Math.max(v.daily, 1));
+      const weeks = Math.max(1, Math.ceil(days / 7));
+      $(".widget-out", el).innerHTML = tiles([
+        ["Visitors per version", fmt(n, 0)],
+        ["Visitors in total", fmt(total, 0)],
+        ["Days at current traffic", isFinite(days) ? fmt(days, 0) : "–"],
+        ["Run for (full weeks)", isFinite(days) ? `${weeks} week${weeks > 1 ? "s" : ""}` : "–"],
+        ["Conversion rate to detect", fmt(p2 * 100) + "%"],
+      ]);
+      $(".ab-verdict", el).textContent = days > 56
+        ? "🐢 Over 8 weeks: too long. Test a bolder change (bigger expected lift), use a higher-traffic page, or measure an earlier step with more conversions."
+        : days < 7
+          ? "Run at least one full week (ideally two) anyway, so weekdays and weekends are both included."
+          : `Plan for ${weeks} full week${weeks > 1 ? "s" : ""}, decide the stopping date now, and do not stop early when the result looks exciting.`;
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
+  // Unit economics: contribution per order and break-even CAC.
+  $$('[data-widget="unit-economics"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>🧾 Try it: unit economics of one order</h3>
+      <p class="muted small">Prices include 25% VAT. Returned orders are refunded, 70% of returned items can be resold, and return shipping costs the same as outbound. See what one order really earns, and how much you can pay to get it.</p>
+      <div class="widget-grid">
+        <label>Price incl. VAT (kr)<input type="number" min="0" name="price" value="899"></label>
+        <label>Product cost (kr)<input type="number" min="0" name="cogs" value="260"></label>
+        <label>Shipping + packaging (kr)<input type="number" min="0" name="ship" value="69"></label>
+        <label>Payment fee (%)<input type="number" min="0" step="0.1" name="fee" value="2.5"></label>
+        <label>Return rate (%)<input type="number" min="0" max="90" name="ret" value="8"></label>
+        <label>Average discount (%)<input type="number" min="0" max="90" name="disc" value="5"></label>
+      </div>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const calc = () => {
+      const v = vals(el);
+      const paid = v.price * (1 - v.disc / 100);
+      const net = paid / 1.25;
+      const fee = paid * (v.fee / 100);
+      const r = v.ret / 100;
+      // Returned orders are refunded (fee not refunded), 70% of returned products can be resold, return shipping costs the same as outbound.
+      const contribution = (1 - r) * net - fee - v.cogs + r * v.cogs * 0.7 - v.ship * (1 + r);
+      const margin = contribution / net;
+      $(".widget-out", el).innerHTML = tiles([
+        ["Revenue ex VAT", fmt(net, 0) + " kr"],
+        ["Contribution per order", fmt(contribution, 0) + " kr"],
+        ["Contribution margin", fmt(margin * 100, 1) + "%"],
+        ["Break-even CPA", fmt(contribution, 0) + " kr"],
+        ["Break-even ROAS (ex VAT)", margin > 0 ? fmt(1 / margin) + "x" : "never"],
+        ["Break-even ROAS (incl VAT)", margin > 0 ? fmt(1.25 / margin) + "x" : "never"],
+      ]);
+      $(".ab-verdict", el).textContent = margin <= 0
+        ? "🚨 Every order loses money before marketing. Raise prices, cut costs or stop discounting."
+        : margin < 0.25
+          ? "⚠️ Thin margin: paid acquisition will be hard unless customers come back to buy again."
+          : "✅ Healthy contribution margin. You can afford to pay for growth, especially if customers return.";
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
+
   // Customer lifetime value and payback.
   $$('[data-widget="ltv-calculator"]').forEach((el) => {
     el.className = "widget";
