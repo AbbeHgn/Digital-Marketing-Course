@@ -418,3 +418,4 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 .scenario details { margin-top: 10px; }
 .scenario summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .big-quote { font-size: 1.25rem; font-weight: 650; color: var(--accent); border-left: 3px solid var(--accent); padding: 6px 0 6px 18px; margin: 1.2em 0; }
+.attr-table tr.is-you td { background: rgba(244, 184, 96, 0.1); color: var(--text); }

@@ -4,7 +4,7 @@ A dark, cozy course website that teaches complete beginners how to become a digi
 Short lessons, quizzes with XP, progress tracking, user accounts, portfolio projects and a career path.
 
 - **One path from beginner to expert** (18 modules, grouped by `level` in `content/course.mjs`): Beginner (modules 1-5: foundations, SEO, Google Ads, GA4, ad channels), Intermediate (6-11: CRO, content, social, email, media planning, programmatic), Expert (12-17: measurement and attribution, advanced paid media, advanced SEO, experimentation, strategy, capstone) and Career (18). Expert modules marked `soon` show their outline until written. Every module ends with a portfolio project.
-- Interactive lesson widgets live in `assets/js/app.js`: metrics-calculator, utm-builder, serp-preview, ab-test, attribution-compare, lift-test, response-curve, ltv-calculator. Use them in a lesson with `<div data-widget="..."></div>`. Practice scenarios use `<div class="scenario">` with a `<details>` answer.
+- Interactive lesson widgets live in `assets/js/app.js`: metrics-calculator, utm-builder, serp-preview, ab-test, attribution-compare, lift-test, response-curve, ltv-calculator, ad-auction, budget-allocator, cwv-grader. Use them in a lesson with `<div data-widget="..."></div>`. Practice scenarios use `<div class="scenario">` with a `<details>` answer.
 - **Interactive tools inside lessons**: a campaign metrics calculator, a UTM link builder, a Google result (title and meta description) preview and an A/B test significance calculator.
 - **Extra pages**: course map, career path (roles, free certifications, portfolio ideas), recommended tools (ready for affiliate links), account, about, privacy.
 
