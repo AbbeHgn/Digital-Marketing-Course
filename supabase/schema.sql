@@ -31,7 +31,7 @@ create policy "Users update own progress" on public.progress
 --    the list from the website. You see it in Table Editor and can export a CSV.
 create table if not exists public.subscribers (
   id         bigint generated always as identity primary key,
-  email      text not null unique check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and length(email) <= 254),
+  email      text not null unique check (position('@' in email) > 1 and length(email) <= 254),
   source     text check (length(source) <= 60),
   created_at timestamptz not null default now()
 );
