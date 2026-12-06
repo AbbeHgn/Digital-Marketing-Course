@@ -146,7 +146,10 @@ function renderAll() {
     el.textContent = user ? displayName().split(" ")[0] || "Account" : "Sign in";
   });
   renderAccount();
+  renderCertStatus();
   renderGate();
+  $("[data-exam]")?._render?.();
+  $("[data-certificate]")?._render?.();
 }
 
 function bumpXp() {
@@ -733,7 +736,7 @@ const markSubscribed = () => { try { localStorage.setItem(SUB_KEY, "1"); } catch
 // Lessons outside the free modules stay fully in the HTML (so search engines can
 // read them) but are faded out after a preview until the visitor subscribes or signs in.
 function renderGate() {
-  const article = $("[data-lesson-id][data-gated]");
+  const article = $("[data-gated]");
   if (!article) return;
   // Lock straight away (before Supabase finishes loading) so the lesson never
   // flashes open. A saved sign-in keeps it open while the session is restored.
@@ -878,12 +881,292 @@ function initAccount() {
   });
 }
 
+/* ======================= Glossary, cheat sheets ======================= */
+function initGlossary() {
+  const input = $("[data-glossary-filter]");
+  if (!input) return;
+  const items = $$("[data-glossary-item]");
+  const groups = $$("[data-glossary-group]");
+  const empty = $("[data-glossary-empty]");
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((el) => {
+      const hit = !q || el.dataset.term.includes(q) || el.textContent.toLowerCase().includes(q);
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    groups.forEach((g) => (g.hidden = !$$("[data-glossary-item]", g).some((el) => !el.hidden)));
+    if (empty) empty.hidden = shown > 0;
+  };
+  input.addEventListener("input", apply);
+  if (location.search.includes("q=")) { input.value = new URLSearchParams(location.search).get("q") || ""; apply(); }
+}
+
+function initPrint() {
+  $$("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
+}
+
+/* ======================= Final exam ======================= */
+const EXAM_ID = "exam/final";
+const SITTING_KEY = "gp_exam_sitting";
+const CERT_NAME_KEY = "gp_cert_name";
+const exam = course.exam;
+const examRecord = () => progress.lessons[EXAM_ID];
+const examPassed = () => !!examRecord()?.completedAt;
+const hasStoredSession = () => { try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { return false; } };
+
+// Certificate number: stable per account, derived from the user id and the pass date.
+function certId(rec) {
+  const src = (user?.id || "") + (rec?.completedAt || "");
+  let h = 2166136261;
+  for (let i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  const year = (rec?.completedAt || new Date().toISOString()).slice(0, 4);
+  return `GP-${year}-${h.toString(16).toUpperCase().padStart(8, "0")}`;
+}
+
+function recordExam(score, total) {
+  const passed = score >= Math.ceil(total * exam.passRatio);
+  const before = examRecord();
+  const rec = { score, total, xp: passed ? exam.xpForPass : 0, completedAt: passed ? new Date().toISOString() : null };
+  // Keep the first pass date (certificate date) but the best score.
+  let best = better(before, rec);
+  if (before?.completedAt && passed) best = { ...best, completedAt: before.completedAt, score: Math.max(before.score || 0, score), total };
+  const gained = Math.max(0, (best.xp || 0) - (before?.xp || 0));
+  progress.lessons[EXAM_ID] = best;
+  save();
+  renderAll();
+  if (gained) bumpXp();
+  pushLesson(EXAM_ID);
+  return { passed, gained };
+}
+
+function pickQuestions(bank, n) {
+  // Shuffle, then take questions round-robin by topic so every area is represented.
+  const byTopic = {};
+  const shuffled = [...bank.keys()].sort(() => Math.random() - 0.5);
+  for (const i of shuffled) (byTopic[bank[i].topic] ||= []).push(i);
+  const topics = Object.keys(byTopic).sort(() => Math.random() - 0.5);
+  const out = [];
+  while (out.length < n && topics.some((t) => byTopic[t].length)) {
+    for (const t of topics) { if (out.length < n && byTopic[t].length) out.push(byTopic[t].shift()); }
+  }
+  return out.sort(() => Math.random() - 0.5);
+}
+
+function initExam() {
+  const root = $("[data-exam]");
+  if (!root) return;
+  const bank = JSON.parse($("[data-exam-json]", root).textContent);
+  const n = Math.min(exam.questionsPerSitting, bank.length);
+  const views = $$("[data-exam-view]", root);
+  const show = (name) => views.forEach((v) => (v.hidden = v.dataset.examView !== name));
+  let sitting = null;
+  let timer = null;
+
+  const loadSitting = () => { try { const s = JSON.parse(localStorage.getItem(SITTING_KEY)); return s && s.ids && s.user === user?.id ? s : null; } catch { return null; } };
+  const saveSitting = () => { try { localStorage.setItem(SITTING_KEY, JSON.stringify(sitting)); } catch {} };
+  const clearSitting = () => { sitting = null; try { localStorage.removeItem(SITTING_KEY); } catch {} };
+  const timeLeft = () => Math.max(0, sitting.startedAt + exam.minutes * 60000 - Date.now());
+
+  function renderState() {
+    if (sitting) return; // an exam in progress keeps its view
+    if (!accountsOn) return show("not-configured");
+    if (!sb && !sbFailed && hasStoredSession()) return show("loading");
+    if (!user) return show("signin");
+    const locked = !exam.paymentLive && exam.access === "locked";
+    if (locked && !examPassed()) return show("locked");
+    if (examPassed()) {
+      const r = examRecord();
+      $("[data-exam-best]", root).textContent = `${r.score} of ${r.total} (${Math.round((r.score / r.total) * 100)}%)`;
+      return show("passed");
+    }
+    const prev = $("[data-exam-previous]", root);
+    const r = examRecord();
+    prev.hidden = !r;
+    if (r) prev.textContent = `Your last attempt: ${r.score} of ${r.total} (${Math.round((r.score / r.total) * 100)}%). You need ${Math.ceil(r.total * exam.passRatio)} to pass.`;
+    const resumable = loadSitting();
+    if (resumable && resumable.startedAt + exam.minutes * 60000 > Date.now()) { sitting = resumable; return run(); }
+    show("ready");
+  }
+
+  function start() {
+    sitting = { user: user?.id, ids: pickQuestions(bank, n), answers: {}, startedAt: Date.now(), i: 0 };
+    saveSitting();
+    run();
+  }
+
+  function run() {
+    show("running");
+    renderQuestion();
+    clearInterval(timer);
+    timer = setInterval(tick, 1000);
+    tick();
+    root.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function tick() {
+    const ms = timeLeft();
+    const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
+    const t = $("[data-exam-timer]", root);
+    t.textContent = `${m}:${String(s).padStart(2, "0")}`;
+    t.classList.toggle("is-low", ms < 5 * 60000);
+    if (ms <= 0) submit(true);
+  }
+
+  function renderQuestion() {
+    const i = sitting.i;
+    const q = bank[sitting.ids[i]];
+    $("[data-exam-counter]", root).textContent = `Question ${i + 1} of ${n} · ${q.topic}`;
+    $("[data-exam-progress]", root).style.width = `${((i + 1) / n) * 100}%`;
+    const wrap = $("[data-exam-question]", root);
+    wrap.innerHTML = `<p class="quiz-q-title"></p><div class="quiz-options" role="group"></div>`;
+    wrap.firstChild.textContent = q.q;
+    const opts = wrap.lastChild;
+    q.options.forEach((text, oi) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "quiz-option" + (sitting.answers[i] === oi ? " selected" : "");
+      b.innerHTML = `<span class="key">${"ABCD"[oi]}</span><span></span>`;
+      b.lastChild.textContent = text;
+      b.addEventListener("click", () => {
+        sitting.answers[i] = oi;
+        saveSitting();
+        $$(".quiz-option", opts).forEach((x, xi) => x.classList.toggle("selected", xi === oi));
+        updateCounts();
+        if (i < n - 1) setTimeout(() => { sitting.i = i + 1; saveSitting(); renderQuestion(); }, 250);
+      });
+      opts.appendChild(b);
+    });
+    $("[data-exam-prev]", root).disabled = i === 0;
+    $("[data-exam-next]", root).hidden = i === n - 1;
+    $("[data-exam-submit]", root).hidden = i !== n - 1;
+    updateCounts();
+  }
+
+  function updateCounts() {
+    $("[data-exam-answered]", root).textContent = Object.keys(sitting.answers).length;
+  }
+
+  async function submit(auto = false) {
+    const unanswered = n - Object.keys(sitting.answers).length;
+    if (!auto && unanswered > 0 && !confirm(`You have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Submit anyway?`)) return;
+    clearInterval(timer);
+    const ids = sitting.ids, answers = sitting.answers;
+    clearSitting();
+    let score = 0;
+    const perTopic = {};
+    const missed = [];
+    ids.forEach((qi, i) => {
+      const q = bank[qi];
+      const ok = answers[i] === q.answer;
+      perTopic[q.topic] ||= { ok: 0, n: 0 };
+      perTopic[q.topic].n++;
+      if (ok) { score++; perTopic[q.topic].ok++; } else missed.push({ q, chosen: answers[i] });
+    });
+    const { passed, gained } = recordExam(score, n);
+    const pct = Math.round((score / n) * 100);
+    const res = $("[data-exam-view='result']", root);
+    res.innerHTML = `
+      <div class="quiz-result ${passed ? "pass" : ""}">
+        <div class="score">${score} / ${n}</div>
+        <p><strong>${pct}%</strong> · ${passed ? "🏆 Passed. Congratulations, you have earned the certificate." : `Not passed this time. You need ${Math.ceil(n * exam.passRatio)} correct (${Math.round(exam.passRatio * 100)}%).`}${auto ? " Time ran out, so unanswered questions were counted as wrong." : ""}</p>
+        <p class="xp-gain">${gained ? `+${gained} XP` : passed ? "Your best result is kept" : ""}</p>
+        <div>${passed ? `<a class="btn btn-primary" href="${BASE}/certificate/">View your certificate</a>` : `<button type="button" class="btn btn-primary" data-exam-retry>Try again later with new questions</button>`}</div>
+      </div>
+      <h3>Your result by topic</h3>
+      <table class="attr-table exam-topics"><tbody>${Object.entries(perTopic).map(([t, v]) => `<tr class="${v.ok / v.n >= exam.passRatio ? "" : "is-weak"}"><td>${t}</td><td>${v.ok} / ${v.n}</td><td><div class="progress"><div class="progress-fill" style="width:${(v.ok / v.n) * 100}%"></div></div></td></tr>`).join("")}</tbody></table>
+      ${missed.length ? `<h3>Questions to review (${missed.length})</h3>
+      <ol class="exam-review">${missed.map(({ q, chosen }) => `<li><p class="quiz-q-title"></p><p class="muted small">Your answer: <span data-chosen></span></p><p class="quiz-explain err"><b>Correct: </b><span data-correct></span> <span data-explain></span></p></li>`).join("")}</ol>` : ""}`;
+    $$(".exam-review li", res).forEach((li, k) => {
+      const { q, chosen } = missed[k];
+      $(".quiz-q-title", li).textContent = q.q;
+      $("[data-chosen]", li).textContent = chosen == null ? "no answer" : q.options[chosen];
+      $("[data-correct]", li).textContent = q.options[q.answer] + ".";
+      $("[data-explain]", li).textContent = q.explain || "";
+    });
+    $("[data-exam-retry]", res)?.addEventListener("click", () => { renderState(); root.scrollIntoView({ behavior: "smooth" }); });
+    show("result");
+    root.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $$("[data-exam-start]", root).forEach((b) => b.addEventListener("click", start));
+  $("[data-exam-prev]", root).addEventListener("click", () => { if (sitting.i > 0) { sitting.i--; saveSitting(); renderQuestion(); } });
+  $("[data-exam-next]", root).addEventListener("click", () => { if (sitting.i < n - 1) { sitting.i++; saveSitting(); renderQuestion(); } });
+  $("[data-exam-submit]", root).addEventListener("click", () => submit(false));
+  window.addEventListener("beforeunload", (e) => { if (sitting) { e.preventDefault(); e.returnValue = ""; } });
+
+  root._render = renderState;
+  renderState();
+}
+
+/* ======================= Certificate ======================= */
+function initCertificate() {
+  const root = $("[data-certificate]");
+  if (!root) return;
+  const views = $$("[data-cert-view]", root);
+  const show = (name) => views.forEach((v) => (v.hidden = v.dataset.certView !== name));
+  const nameInput = $("[data-cert-name]", root);
+
+  function render() {
+    if (!accountsOn) return show("signin");
+    if (!sb && !sbFailed && hasStoredSession()) return show("loading");
+    if (!user) return show("signin");
+    const rec = examRecord();
+    if (!rec?.completedAt) return show("none");
+    show("cert");
+    let name = "";
+    try { name = localStorage.getItem(CERT_NAME_KEY) || ""; } catch {}
+    name = name || displayName();
+    if (!nameInput.value) nameInput.value = name;
+    $("[data-cert-display-name]", root).textContent = nameInput.value || name || "Your name";
+    $("[data-cert-score]", root).textContent = `${Math.round((rec.score / rec.total) * 100)}% (${rec.score} of ${rec.total})`;
+    const d = new Date(rec.completedAt);
+    $("[data-cert-date]", root).textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const id = certId(rec);
+    $("[data-cert-id]", root).textContent = id;
+    const li = new URL("https://www.linkedin.com/profile/add");
+    li.searchParams.set("startTask", "CERTIFICATION_NAME");
+    li.searchParams.set("name", exam.name);
+    li.searchParams.set("organizationName", exam.siteName);
+    li.searchParams.set("issueYear", d.getFullYear());
+    li.searchParams.set("issueMonth", d.getMonth() + 1);
+    li.searchParams.set("certUrl", location.origin + BASE + "/certificate/");
+    li.searchParams.set("certId", id);
+    $("[data-linkedin]", root).href = li.toString();
+  }
+
+  nameInput?.addEventListener("input", () => {
+    try { localStorage.setItem(CERT_NAME_KEY, nameInput.value); } catch {}
+    $("[data-cert-display-name]", root).textContent = nameInput.value || "Your name";
+  });
+  root._render = render;
+  render();
+}
+
+function renderCertStatus() {
+  const el = $("[data-cert-status]");
+  if (!el) return;
+  const rec = examRecord();
+  el.hidden = !user;
+  if (!user) return;
+  if (rec?.completedAt) {
+    el.innerHTML = `<div class="module-card-top"><span class="module-icon">🏆</span><strong>${exam.name}</strong></div><p class="muted small">Passed with ${Math.round((rec.score / rec.total) * 100)}% · certificate no. ${certId(rec)}</p><a class="btn btn-primary btn-small" href="${BASE}/certificate/">View certificate</a>`;
+  } else {
+    el.innerHTML = `<div class="module-card-top"><span class="module-icon">🎓</span><strong>Final exam</strong></div><p class="muted small">${rec ? `Last attempt ${rec.score} of ${rec.total}. ` : ""}Pass the final exam to earn the ${exam.name}.</p><a class="btn btn-ghost btn-small" href="${BASE}/exam/">Go to the exam</a>`;
+  }
+}
+
 /* ======================= Boot ======================= */
 initQuiz();
 initWidgets();
 initExpertWidgets();
 initNewsletter();
 initAccount();
+initGlossary();
+initPrint();
+initExam();
+initCertificate();
 renderAll();
 initSupabase().then(renderAll);
 window.addEventListener("storage", (e) => { if (e.key === STORE_KEY) { progress = load(); renderAll(); } });

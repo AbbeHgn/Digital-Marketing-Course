@@ -55,6 +55,21 @@ Newsletter signups appear in **Table Editor → subscribers**. You can export th
 
 Module 1 is free for everyone. Lessons in every other module show a preview, then ask for a newsletter signup (or a sign-in) to keep reading. The full lesson text stays in the page, so Google can still index it, and the page tells Google it is gated content, as Google recommends. The gate switches on by itself once Supabase is connected (step 3), because emails need somewhere to be stored. To change which modules are free, edit `freeModules` in `site.config.mjs`.
 
+### Glossary, cheat sheets, final exam and certificate
+
+- **Glossary** (`/glossary/`, from [`content/glossary.mjs`](content/glossary.mjs)) is free for everyone and good for search traffic.
+- **Cheat sheets** (`/cheat-sheets/`, from [`content/cheat-sheets.mjs`](content/cheat-sheets.mjs)) use the same newsletter gate as lessons. Add `"cheat-sheets"` to `freeModules` to open them to everyone.
+- **Final exam** (`/exam/`, from [`content/exam.mjs`](content/exam.mjs)): each sitting draws 40 random questions from the bank, 60 minutes, 80% to pass. Learners must be signed in; the result is saved in the `progress` table under the id `exam/final`, so no database change is needed. Passing gives 500 XP.
+- **Certificate** (`/certificate/`): drawn in the browser from the saved result, with the learner's name, date, score and a certificate number derived from their account. It can be printed or saved as PDF, and has an "Add to LinkedIn" button.
+
+### Charging for the exam (not set up yet)
+
+The exam is designed to be paid, but no payment provider is connected. The `exam` block in `site.config.mjs` controls what visitors see:
+
+- `access: "early-access"` (current): anyone with a free account can take the exam, with a notice that it will cost `price` later.
+- `access: "locked"`: shows the price and a "payments open soon" newsletter form; nobody can start the exam.
+- `paymentLive: true`: reserved for when a provider is connected. The simplest route later is Stripe Payment Links plus a small Supabase function that marks the account as paid; the exam page would then check that flag instead of showing the notices.
+
 ## 4. Adding lessons and modules
 
 - Course structure lives in [`content/course.mjs`](content/course.mjs).
@@ -69,7 +84,7 @@ The plan this version is built for:
 1. **Free lessons bring search traffic.** Every lesson is its own page with a clear title, description, structured data and a sitemap, so Google can index it. Publishing a new module regularly is the single biggest growth lever.
 2. **Email list from day one.** Signup forms are on the home page, every lesson, coming-soon modules and the footer. An email list is the audience you own.
 3. **Affiliate links.** The tools page ([`content/tools.mjs`](content/tools.mjs)) lists tools learners need. Join affiliate programmes (many SEO, email and website tools have them), swap in your links and set `affiliate: true`.
-4. **Later: a premium track.** Once you have steady traffic and subscribers, sell something extra on top of the free course, such as graded projects with feedback, a certificate of completion, templates, or live sessions. Accounts are already in place for this.
+4. **The paid certificate exam.** The exam and certificate are built; once traffic is steady, connect a payment provider (see "Charging for the exam" above) and switch it on. Later extras could be graded projects with feedback or live sessions.
 5. **Ads last, if at all.** Display ads pay little at low traffic and make a learning site feel cheap.
 
 Next steps that help growth: submit the sitemap in Google Search Console, set up privacy-friendly analytics, get a custom domain, write Module 2 (SEO), and share lessons on LinkedIn and Reddit communities for beginners.
