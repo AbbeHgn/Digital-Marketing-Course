@@ -111,9 +111,19 @@ export default [
     number: 5,
     title: "Digital Advertising: Channels and Buying Models",
     icon: "📣",
-    status: "soon",
+    status: "live",
     summary:
       "Search, social, display, video, retail media and audio. Learn where to advertise and how you pay: CPM, CPC, CPA, CPV and more.",
+    lessons: [
+      "digital-ad-landscape",
+      "buying-models",
+      "social-ads",
+      "display-and-youtube",
+      "retail-media",
+      "targeting",
+      "ad-creative",
+      "channel-budget-project",
+    ],
     outline: [
       "The digital ad landscape: walled gardens and the open web",
       "Buying models: CPM, CPC, CPA, CPV, CPL and flat fees",
@@ -130,9 +140,18 @@ export default [
     number: 6,
     title: "Conversion Rate Optimization (CRO)",
     icon: "⚡",
-    status: "soon",
+    status: "live",
     summary:
       "Get more customers from the visitors you already have. Landing pages, user research, A/B tests and the psychology of persuasion.",
+    lessons: [
+      "what-is-cro",
+      "finding-problems",
+      "landing-pages",
+      "persuasion-principles",
+      "ab-testing",
+      "forms-checkout-mobile",
+      "cro-audit-project",
+    ],
     outline: [
       "What conversion rate is and why small gains matter",
       "Finding problems: funnels, heatmaps and session recordings",
@@ -148,9 +167,18 @@ export default [
     number: 7,
     title: "Content Marketing",
     icon: "✍️",
-    status: "soon",
+    status: "live",
     summary:
       "Create content that attracts, teaches and sells. Strategy, formats, writing, distribution and using AI tools responsibly.",
+    lessons: [
+      "content-strategy",
+      "content-formats",
+      "writing-for-the-web",
+      "calendars-and-repurposing",
+      "distribution",
+      "ai-in-content",
+      "content-plan-project",
+    ],
     outline: [
       "Content strategy: audience, topics and the content funnel",
       "Blog posts, guides, video, podcasts and newsletters",
@@ -166,9 +194,18 @@ export default [
     number: 8,
     title: "Social Media and Influencer Marketing",
     icon: "🤝",
-    status: "soon",
+    status: "live",
     summary:
       "Build an audience on social platforms and work with creators. Organic strategy, community, influencer campaigns and the rules on disclosure.",
+    lessons: [
+      "platforms",
+      "organic-social-strategy",
+      "short-form-video",
+      "influencer-marketing",
+      "disclosure-and-brand-safety",
+      "measuring-social",
+      "influencer-brief-project",
+    ],
     outline: [
       "Platform by platform: who is there and what works",
       "Organic social strategy and community management",
