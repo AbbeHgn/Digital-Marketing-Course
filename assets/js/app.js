@@ -33,6 +33,7 @@ function better(a, b) {
 
 /* ======================= Supabase ======================= */
 let sb = null;
+let sbFailed = false;
 let user = null;
 const accountsOn = !!(config.supabaseUrl && config.supabaseKey);
 
@@ -50,6 +51,7 @@ async function initSupabase() {
     sb = window.supabase.createClient(config.supabaseUrl, config.supabaseKey);
   } catch (e) {
     console.warn("Could not load Supabase", e);
+    sbFailed = true;
     return;
   }
   const { data } = await sb.auth.getSession();
@@ -376,7 +378,12 @@ const markSubscribed = () => { try { localStorage.setItem(SUB_KEY, "1"); } catch
 function renderGate() {
   const article = $("[data-lesson-id][data-gated]");
   if (!article) return;
-  const locked = !!sb && !user && !isSubscribed();
+  // Lock straight away (before Supabase finishes loading) so the lesson never
+  // flashes open. A saved sign-in keeps it open while the session is restored.
+  let storedSession = false;
+  try { storedSession = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch {}
+  const pending = !sb && !sbFailed;
+  const locked = accountsOn && !sbFailed && !user && !isSubscribed() && !(pending && storedSession);
   article.classList.toggle("is-locked", locked);
   $("[data-gate]", article).hidden = !locked;
 }
