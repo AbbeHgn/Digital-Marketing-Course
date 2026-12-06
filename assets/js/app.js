@@ -290,6 +290,79 @@ function initWidgets() {
     });
     build();
   });
+
+  // Google result preview with length checks (SEO module).
+  $$('[data-widget="serp-preview"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>🔎 Try it: Google result preview</h3>
+      <p class="muted small">Write a title tag and meta description and see roughly how they would look in Google.</p>
+      <div class="widget-grid widget-grid-wide">
+        <label>Title tag <span data-count="title"></span><input type="text" name="title" value="Bike Service in Uppsala from 495 kr | Cykelverkstan"></label>
+        <label>Meta description <span data-count="desc"></span><textarea name="desc" rows="3">Fast, friendly bike repairs in central Uppsala. Full service from 495 kr, most bikes ready the same day. Book online in under a minute.</textarea></label>
+        <label>URL<input type="text" name="url" value="cykelverkstan.se › bike-service"></label>
+      </div>
+      <div class="serp-card"><span class="serp-url"></span><span class="serp-title"></span><span class="serp-desc"></span></div>`;
+    const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
+    const render = () => {
+      const v = Object.fromEntries($$("input, textarea", el).map((i) => [i.name, i.value.trim()]));
+      $(".serp-url", el).textContent = v.url;
+      $(".serp-title", el).textContent = cut(v.title, 60);
+      $(".serp-desc", el).textContent = cut(v.desc, 160);
+      const mark = (len, lo, hi) => `(${len} chars${len < lo ? ", a bit short" : len > hi ? ", may be cut off" : ", good length"})`;
+      $('[data-count="title"]', el).textContent = mark(v.title.length, 30, 60);
+      $('[data-count="desc"]', el).textContent = mark(v.desc.length, 70, 160);
+    };
+    el.addEventListener("input", render);
+    render();
+  });
+
+  // A/B test significance calculator (CRO module), two-proportion z-test.
+  $$('[data-widget="ab-test"]').forEach((el) => {
+    el.className = "widget";
+    el.innerHTML = `
+      <h3>🧪 Try it: A/B test calculator</h3>
+      <p class="muted small">Enter visitors and conversions for each version to see the lift and whether the result is likely real (95% confidence).</p>
+      <div class="widget-grid">
+        <label>Visitors A<input type="number" min="0" name="na" value="4000"></label>
+        <label>Conversions A<input type="number" min="0" name="ca" value="120"></label>
+        <label>Visitors B<input type="number" min="0" name="nb" value="4000"></label>
+        <label>Conversions B<input type="number" min="0" name="cb" value="152"></label>
+      </div>
+      <div class="widget-out" aria-live="polite"></div>
+      <p class="ab-verdict small"></p>`;
+    const out = $(".widget-out", el);
+    const verdict = $(".ab-verdict", el);
+    const f = (n, d = 2) => (isFinite(n) ? n.toLocaleString("en-US", { maximumFractionDigits: d }) : "–");
+    // Standard normal CDF (Abramowitz-Stegun approximation).
+    const phi = (z) => {
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp((-z * z) / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    };
+    const calc = () => {
+      const v = Object.fromEntries($$("input", el).map((i) => [i.name, parseFloat(i.value) || 0]));
+      const ra = v.ca / v.na, rb = v.cb / v.nb;
+      const pool = (v.ca + v.cb) / (v.na + v.nb);
+      const se = Math.sqrt(pool * (1 - pool) * (1 / v.na + 1 / v.nb));
+      const z = (rb - ra) / se;
+      const p = 2 * (1 - phi(Math.abs(z)));
+      out.innerHTML = [
+        ["Conv. rate A", f(ra * 100) + "%"],
+        ["Conv. rate B", f(rb * 100) + "%"],
+        ["Lift (B vs A)", f(((rb - ra) / ra) * 100, 1) + "%"],
+        ["Confidence", isFinite(p) ? f((1 - p) * 100, 1) + "%" : "–"],
+      ].map(([k, val]) => `<div><strong>${val}</strong><span>${k}</span></div>`).join("");
+      verdict.textContent = !isFinite(p)
+        ? "Enter visitors and conversions for both versions."
+        : p < 0.05
+          ? `✅ Likely a real difference: version ${rb > ra ? "B" : "A"} wins. Make sure the test also ran for full weeks.`
+          : "⏳ Not significant yet. The difference could be chance, so keep the test running or accept there is no clear winner.";
+    };
+    el.addEventListener("input", calc);
+    calc();
+  });
 }
 
 /* ======================= Newsletter ======================= */

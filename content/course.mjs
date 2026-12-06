@@ -26,9 +26,19 @@ export default [
     number: 2,
     title: "Search Engine Optimization (SEO)",
     icon: "🔎",
-    status: "soon",
+    status: "live",
     summary:
       "Get found on Google for free. Learn how search engines work, keyword research, on-page SEO, technical SEO, links, local SEO and how AI answers change search.",
+    lessons: [
+      "how-search-engines-work",
+      "keyword-research",
+      "on-page-seo",
+      "technical-seo",
+      "links-and-authority",
+      "local-seo",
+      "seo-and-ai-search",
+      "seo-audit-project",
+    ],
     outline: [
       "How search engines crawl, index and rank pages",
       "Keyword research and search intent",
@@ -45,9 +55,19 @@ export default [
     number: 3,
     title: "SEM, PPC and Google Ads",
     icon: "🎯",
-    status: "soon",
+    status: "live",
     summary:
       "Pay to appear at the top of search results. Build, run and optimise Google Ads campaigns without wasting budget.",
+    lessons: [
+      "how-paid-search-works",
+      "account-structure",
+      "match-types-and-negatives",
+      "responsive-search-ads",
+      "bidding-strategies",
+      "pmax-shopping-demand-gen",
+      "optimising-campaigns",
+      "google-ads-plan-project",
+    ],
     outline: [
       "How paid search works: auctions, Quality Score and Ad Rank",
       "Account structure: campaigns, ad groups, keywords and ads",
@@ -64,9 +84,18 @@ export default [
     number: 4,
     title: "Web Analytics with Google Analytics 4",
     icon: "📊",
-    status: "soon",
+    status: "live",
     summary:
       "Turn website data into decisions. Set up GA4 and Google Tag Manager, track conversions and build reports people actually read.",
+    lessons: [
+      "why-analytics-matters",
+      "events-and-key-events",
+      "google-tag-manager",
+      "utm-and-attribution",
+      "reports-and-looker-studio",
+      "consent-mode-privacy",
+      "monthly-report-project",
+    ],
     outline: [
       "Why analytics matters and what GA4 measures",
       "Events, conversions (key events) and users in GA4",
