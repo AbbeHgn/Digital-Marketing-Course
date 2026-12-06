@@ -54,6 +54,19 @@ const courseData = {
   })),
 };
 
+// ---------- Levels ----------
+// One continuous path: beginner -> intermediate -> expert, then the career finish line.
+const LEVELS = [
+  { key: "beginner", label: "Beginner", schema: "Beginner", blurb: "The foundations and the core channels every marketer uses: SEO, Google Ads, analytics and paid advertising." },
+  { key: "intermediate", label: "Intermediate", schema: "Intermediate", blurb: "Specialist skills: conversion optimization, content, social, email, media planning and programmatic buying." },
+  { key: "expert", label: "Expert", schema: "Advanced", blurb: "The hardest, highest-paid skills: measurement and attribution, advanced bidding and budgets, technical and AI search, experimentation and strategy." },
+  { key: "career", label: "Career", schema: "Advanced", blurb: "Turn what you know into a job or clients." },
+];
+const levelOf = (m) => LEVELS.find((l) => l.key === m.level) || LEVELS[0];
+const levelTag = (m) => `<span class="tag tag-level tag-${levelOf(m).key}">${levelOf(m).label}</span>`;
+const modulesByLevel = LEVELS.map((lvl) => ({ ...lvl, modules: course.filter((m) => levelOf(m).key === lvl.key) })).filter((g) => g.modules.length);
+const careerModule = course.find((m) => m.slug === "career");
+
 // ---------- Shared pieces ----------
 const progressBar = (attrs, label = "") =>
   `<div class="progress" ${attrs}><div class="progress-fill" style="width:0%"></div></div>${label}`;
@@ -65,6 +78,7 @@ function moduleCard(m) {
   <div class="module-card-top">
     <span class="module-icon" aria-hidden="true">${m.icon}</span>
     <span class="module-num">Module ${m.number}</span>
+    ${levelTag(m)}
     ${live ? `<span class="tag tag-live">Available</span>` : `<span class="tag">Coming soon</span>`}
   </div>
   <h3>${esc(m.title)}</h3>
@@ -79,7 +93,8 @@ function moduleCard(m) {
 // ---------- Home ----------
 const faqs = [
   ["Is this course really free?", "Yes. All lessons, quizzes and projects are free. Create a free account to save your progress across devices. We may add an optional premium track with extra projects and a certificate later, but the core course stays free."],
-  ["Do I need any experience?", "No. The course is written for complete beginners. If you can use a web browser and a spreadsheet, you can start today."],
+  ["Do I need any experience?", "No. The course starts from zero and builds up step by step to expert level. If you can use a web browser and a spreadsheet, you can start today."],
+  ["How far does the course go?", "All the way to expert. After the beginner and intermediate levels, the expert level covers what senior marketers are paid for: attribution and incrementality testing, marketing mix modelling, advanced bidding and budgeting, technical and AI search, experimentation statistics and strategy."],
   ["How long does it take?", "Each lesson takes about 10 to 15 minutes. At a few lessons per week, you can finish the whole course in a few months while working or studying."],
   ["Can this get me a job?", "Skills plus proof gets jobs. That is why every module ends with a portfolio project, and why the Career path page shows you which free certifications to earn and how to apply."],
   ["Do I need an account?", "No. You can read every lesson and take every quiz without one, and your progress is saved in your browser. An account keeps your progress safe and synced across devices."],
@@ -92,11 +107,11 @@ write("/", page({
     {
       "@context": "https://schema.org",
       "@type": "Course",
-      name: `${site.name}: Digital Marketing for Beginners`,
+      name: `${site.name}: Digital Marketing from Beginner to Expert`,
       description: site.description,
       provider: { "@type": "Organization", name: site.name, sameAs: site.url },
       isAccessibleForFree: true,
-      educationalLevel: "Beginner",
+      educationalLevel: "Beginner to Advanced",
       inLanguage: "en",
     },
     {
@@ -109,9 +124,9 @@ write("/", page({
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">Free digital marketing course for beginners</p>
-      <h1>Become a digital marketer.<br><span class="accent">Start from zero.</span></h1>
-      <p class="hero-sub">Learn SEO, Google Ads, analytics, conversion optimization, content, social and programmatic advertising through short lessons, quizzes and real portfolio projects. Earn XP as you go and finish job-ready.</p>
+      <p class="eyebrow">Digital marketing course · beginner to expert</p>
+      <h1>Become a digital marketer.<br><span class="accent">Start from zero. Finish as an expert.</span></h1>
+      <p class="hero-sub">One clear path from beginner to intermediate to expert. Learn SEO, Google Ads, analytics, CRO, content, social, programmatic, then the expert skills: attribution, incrementality, advanced bidding, technical SEO and strategy. Short lessons, quizzes, simulators and real portfolio projects.</p>
       <div class="hero-cta">
         <a class="btn btn-primary btn-large" href="${u(allLessons[0].url)}" data-continue-link>Start learning free</a>
         <a class="btn btn-ghost btn-large" href="${u("/course/")}">See the full course</a>
@@ -153,9 +168,11 @@ ROAS          <span class="c-acc">5.2x</span>     <span class="c-ok">▲ 0.9</sp
       <h2 class="section-title">The curriculum</h2>
       <a href="${u("/course/")}" class="link-arrow">Full course map →</a>
     </div>
+    ${modulesByLevel.map((g) => `
+    <div class="level-head"><h3><span class="tag tag-level tag-${g.key}">${g.label}</span></h3><p class="muted">${esc(g.blurb)}</p></div>
     <div class="module-grid">
-      ${course.map(moduleCard).join("\n")}
-    </div>
+      ${g.modules.map(moduleCard).join("\n")}
+    </div>`).join("\n")}
   </div>
 </section>
 
@@ -190,14 +207,14 @@ ROAS          <span class="c-acc">5.2x</span>     <span class="c-ok">▲ 0.9</sp
 // ---------- Course map ----------
 write("/course/", page({
   title: "Digital Marketing Course: Full Curriculum",
-  description: `The full free digital marketing course for beginners: ${course.length} modules from foundations to SEO, Google Ads, GA4 analytics, CRO, content, social, media planning, programmatic and your first job.`,
+  description: `The full digital marketing course from beginner to expert: ${course.length} modules from foundations to SEO, Google Ads, GA4 analytics, CRO, content, social, media planning, programmatic and your first job.`,
   path: "/course/",
   body: `
 <section class="page-head">
   <div class="container">
     <p class="eyebrow">Course map</p>
     <h1>Your path to becoming a digital marketer</h1>
-    <p class="lead">${course.length} modules that take you from complete beginner to job-ready. Work through them in order, or jump to what you need.</p>
+    <p class="lead">${course.length} modules in one path: beginner, then intermediate, then expert, then your career launch. Work through them in order, or jump to what you need.</p>
     <div class="overall-progress card">
       <div><strong data-overall-text>0 of ${allLessons.length} lessons complete</strong><span class="muted small"> · progress saves automatically</span></div>
       ${progressBar('data-overall-progress')}
@@ -206,8 +223,10 @@ write("/course/", page({
 </section>
 <section class="section">
   <div class="container">
+    ${modulesByLevel.map((g) => `
+    <div class="level-head level-head-map"><h2><span class="tag tag-level tag-${g.key}">${g.label}</span> ${g.key === "career" ? "Finish line" : `${g.label} level`}</h2><p class="muted">${esc(g.blurb)}</p></div>
     <ol class="roadmap">
-      ${course.map((m) => {
+      ${g.modules.map((m) => {
         const live = m.status === "live";
         const items = live
           ? m.lessonData.map((l) => `<li data-lesson-item="${l.id}"><a href="${u(l.url)}"><span class="check" aria-hidden="true"></span>${esc(l.title)}</a></li>`).join("")
@@ -215,7 +234,7 @@ write("/course/", page({
         return `<li class="roadmap-item${live ? "" : " is-soon"}">
         <div class="roadmap-marker">${m.icon}</div>
         <div class="roadmap-body card">
-          <div class="module-card-top"><span class="module-num">Module ${m.number}</span>${live ? `<span class="tag tag-live">Available</span>` : `<span class="tag">Coming soon</span>`}</div>
+          <div class="module-card-top"><span class="module-num">Module ${m.number}</span>${levelTag(m)}${live ? `<span class="tag tag-live">Available</span>` : `<span class="tag">Coming soon</span>`}</div>
           <h2><a href="${u(m.url)}">${esc(m.title)}</a></h2>
           <p class="muted">${esc(m.summary)}</p>
           ${live ? progressBar(`data-module-progress="${m.slug}"`) : ""}
@@ -223,7 +242,7 @@ write("/course/", page({
         </div>
       </li>`;
       }).join("\n")}
-    </ol>
+    </ol>`).join("\n")}
   </div>
 </section>`,
 }));
@@ -240,7 +259,7 @@ for (const m of course) {
     body: `
 <section class="page-head">
   <div class="container narrow">
-    <p class="eyebrow"><a href="${u("/course/")}">Course</a> / Module ${m.number}</p>
+    <p class="eyebrow"><a href="${u("/course/")}">Course</a> / Module ${m.number} · ${levelOf(m).label}</p>
     <h1><span aria-hidden="true">${m.icon}</span> ${esc(m.title)}</h1>
     <p class="lead">${esc(m.summary)}</p>
     ${live ? `<div class="overall-progress card"><div><strong data-module-text="${m.slug}">0 of ${m.lessonData.length} lessons complete</strong></div>${progressBar(`data-module-progress="${m.slug}"`)}</div>` : ""}
@@ -293,7 +312,7 @@ for (const m of liveModules) {
         name: l.title,
         description: l.description,
         learningResourceType: "Lesson",
-        educationalLevel: "Beginner",
+        educationalLevel: levelOf(m).schema,
         isAccessibleForFree: !gated,
         ...(gated ? { hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".gated-content" } } : {}),
         inLanguage: "en",
@@ -311,7 +330,7 @@ for (const m of liveModules) {
     </ol>
   </aside>
   <article class="lesson" data-lesson-id="${l.id}"${gated ? " data-gated" : ""}>
-    <p class="eyebrow">Module ${m.number} · Lesson ${i + 1} of ${m.lessonData.length} · ${l.minutes} min</p>
+    <p class="eyebrow">${levelOf(m).label} · Module ${m.number} · Lesson ${i + 1} of ${m.lessonData.length} · ${l.minutes} min</p>
     <h1>${esc(l.title)}</h1>
     <div class="lesson-done-banner" data-done-banner hidden>✓ You have completed this lesson</div>
     <div class="prose${gated ? " gated-content" : ""}">${l.body}</div>
@@ -373,7 +392,7 @@ write("/career/", page({
       <li><strong>Get real experience</strong>: help a local business, a non-profit, a friend's shop or your own side project.</li>
       <li><strong>Apply smartly</strong>: tailor your CV, show your portfolio, and prepare for case tasks.</li>
     </ol>
-    <p>Module 12 of the course, <a href="${u(course.find((m) => m.slug === "career").url)}">Career Launch: Portfolio and First Job</a>, walks through each step in depth.</p>
+    <p>Module ${careerModule.number} of the course, <a href="${u(course.find((m) => m.slug === "career").url)}">Career Launch: Portfolio and First Job</a>, walks through each step in depth.</p>
 
     <h2>Roles you can aim for</h2>
     <div class="grid-cards">

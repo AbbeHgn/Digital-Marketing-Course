@@ -389,3 +389,32 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* ----- Levels ----- */
+.tag-level { font-weight: 700; }
+.tag-beginner { color: var(--ok); border-color: rgba(111, 217, 154, 0.35); }
+.tag-intermediate { color: var(--info); border-color: rgba(124, 196, 245, 0.35); }
+.tag-expert { color: var(--accent-2); border-color: rgba(169, 139, 250, 0.45); background: rgba(169, 139, 250, 0.08); }
+.tag-career { color: var(--accent); border-color: rgba(244, 184, 96, 0.4); }
+.module-card-top .tag-level { margin-left: 0; }
+.module-card-top .tag-level + .tag { margin-left: auto; }
+.level-head { margin: 34px 0 16px; }
+.level-head:first-child { margin-top: 0; }
+.level-head h3, .level-head h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; }
+.level-head h3 .tag { font-size: 0.85rem; padding: 4px 12px; }
+.level-head p { margin: 0; max-width: 46em; }
+.level-head-map { margin: 40px 0 20px; }
+.level-head-map h2 { font-size: 1.5rem; }
+.widget select { width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 9px 10px; font: inherit; }
+.attr-table td, .attr-table th { font-size: 0.85rem; white-space: nowrap; }
+.range-label { display: grid; gap: 8px; margin: 12px 0; font-size: 0.9rem; color: var(--muted); }
+.range-label input { width: 100%; accent-color: var(--accent); }
+.curve { width: 100%; height: auto; max-height: 240px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+.curve-line { fill: none; stroke: var(--accent-2); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.curve-x { stroke: var(--border); stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.curve-dot { fill: var(--accent); }
+.scenario { border-left: 3px solid var(--accent-2); background: rgba(169, 139, 250, 0.06); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 1.5em 0; }
+.scenario-title { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); margin: 0 0 6px; }
+.scenario details { margin-top: 10px; }
+.scenario summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.big-quote { font-size: 1.25rem; font-weight: 650; color: var(--accent); border-left: 3px solid var(--accent); padding: 6px 0 6px 18px; margin: 1.2em 0; }
