@@ -59,8 +59,8 @@ export default {
 <h2>A worked example</h2>
 <p>Two shops bid on "running shoes for women".</p>
 <ul>
-  <li><strong>Shop A</strong> bids 15 kr, but its ad says "Sports equipment sale" and links to its homepage. Quality is low.</li>
-  <li><strong>Shop B</strong> bids 10 kr. Its ad says "Women's Running Shoes, Free Returns" and links straight to the women's running shoe page. Quality is high.</li>
+  <li><strong>Shop A</strong> bids €15, but its ad says "Sports equipment sale" and links to its homepage. Quality is low.</li>
+  <li><strong>Shop B</strong> bids €10. Its ad says "Women's Running Shoes, Free Returns" and links straight to the women's running shoe page. Quality is high.</li>
 </ul>
 <p>Shop B can win the higher position <em>and</em> pay less per click, because its ad is more useful to the searcher. Quality is the cheapest way to lower your costs.</p>
 
@@ -70,7 +70,7 @@ export default {
 </div>
 
 <h2>What does a click cost?</h2>
-<p>It depends on competition and how much a customer is worth. Clicks for "insurance" or "lawyer" can cost hundreds of kronor, because one customer is worth thousands. Clicks for a niche hobby product may cost a few kronor. Google's Keyword Planner shows estimated bid ranges for your keywords.</p>
+<p>It depends on competition and how much a customer is worth. Clicks for "insurance" or "lawyer" can cost hundreds of euros, because one customer is worth thousands. Clicks for a niche hobby product may cost a few euros. Google's Keyword Planner shows estimated bid ranges for your keywords.</p>
 
 <div class="callout warn">
   <p class="callout-title">Watch out</p>

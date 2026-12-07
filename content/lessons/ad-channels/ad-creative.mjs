@@ -16,7 +16,7 @@ export default {
 <h3>Hooks that work</h3>
 <ul>
   <li><strong>The problem:</strong> "Tired of plants dying after two weeks?"</li>
-  <li><strong>The surprising fact:</strong> "This 49 kr plant cleans the air in your bedroom."</li>
+  <li><strong>The surprising fact:</strong> "This €49 plant cleans the air in your bedroom."</li>
   <li><strong>The result first:</strong> show the before and after, then explain.</li>
   <li><strong>The person talking to camera:</strong> "I tested five robot vacuums so you don't have to."</li>
   <li><strong>Pattern interrupt:</strong> an unexpected movement, sound or visual that does not look like an ad.</li>

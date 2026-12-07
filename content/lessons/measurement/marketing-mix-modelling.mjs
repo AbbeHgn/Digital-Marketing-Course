@@ -7,7 +7,7 @@ export default {
 <p class="lead">Marketing mix modelling is how large brands decide how to split budgets worth millions. It used to be a slow, expensive service from consultants. Today free open-source tools like Google's Meridian and Meta's Robyn have made it available to much smaller companies, and understanding it is a real career advantage.</p>
 
 <h2>What MMM does, in one paragraph</h2>
-<p>MMM looks at your <strong>total sales over time</strong> (usually weekly, for two or more years) next to everything that could explain them: spend in each marketing channel, prices, promotions, seasons, holidays, the economy, competitor activity. Using statistics, it estimates how much of the sales each factor explains. The result answers questions like: "How many extra sales did each 100,000 kr in TV bring?" and "Where should the next 1 million kr go?"</p>
+<p>MMM looks at your <strong>total sales over time</strong> (usually weekly, for two or more years) next to everything that could explain them: spend in each marketing channel, prices, promotions, seasons, holidays, the economy, competitor activity. Using statistics, it estimates how much of the sales each factor explains. The result answers questions like: "How many extra sales did each €100,000 in TV bring?" and "Where should the next €1 million go?"</p>
 <p>Because it uses aggregated data, not individual clicks, MMM <strong>does not need cookies or user tracking</strong>. That makes it privacy-friendly and lets it measure offline channels like TV, radio, print and billboards next to digital ones.</p>
 
 <h2>The base and the uplift</h2>
@@ -23,17 +23,17 @@ export default {
 <p>A simple way to picture it: if a channel has a "decay" of 0.5, half of this week's effect carries into next week, a quarter into the week after, and so on. Without adstock, a model would think a TV campaign only worked in the weeks it aired, and would undervalue it.</p>
 
 <h2>Concept 2: saturation (diminishing returns)</h2>
-<p>The first 10,000 kr in a channel reaches your best prospects. The next 10,000 kr reaches people who are a little less interested, and you start showing ads to the same people again. At some point, extra money brings very little extra.</p>
+<p>The first €10,000 in a channel reaches your best prospects. The next €10,000 reaches people who are a little less interested, and you start showing ads to the same people again. At some point, extra money brings very little extra.</p>
 <p>MMM estimates a <strong>response curve</strong> for each channel. This is the single most useful idea for budgeting, so try it:</p>
 <div data-widget="response-curve"></div>
 <p>Notice two different ROAS numbers:</p>
 <ul>
   <li><strong>Average ROAS</strong> = total revenue from the channel ÷ total spend. This is what dashboards show.</li>
-  <li><strong>Marginal ROAS</strong> = the revenue from the <em>next</em> krona. This is what matters for deciding whether to spend more.</li>
+  <li><strong>Marginal ROAS</strong> = the revenue from the <em>next</em> euro. This is what matters for deciding whether to spend more.</li>
 </ul>
 <div class="callout key">
   <p class="callout-title">Key idea</p>
-  <p>A channel can have a great average ROAS and a terrible marginal ROAS at the same time. Budget should move until the marginal returns of all channels are roughly equal: put the next krona wherever it earns the most.</p>
+  <p>A channel can have a great average ROAS and a terrible marginal ROAS at the same time. Budget should move until the marginal returns of all channels are roughly equal: put the next euro wherever it earns the most.</p>
 </div>
 
 <h2>How the model is built, without the maths</h2>
@@ -77,7 +77,7 @@ export default {
   <p class="scenario-title">Practice scenario</p>
   <p>Your MMM shows: paid search average ROAS 6.0, marginal ROAS 0.9. Meta average ROAS 2.5, marginal ROAS 2.1. Your break-even ROAS is 1.8. The CFO wants to cut Meta and move money to search "because search is more than twice as efficient". What do you recommend?</p>
   <details><summary>Show an expert answer</summary>
-  <p>Search's high average comes from its first, cheapest clicks. At the current level, the next krona in search returns only 0.9 kr, below break-even, so search is already over-funded. The next krona in Meta returns 2.1 kr, above break-even. Recommend the opposite of the CFO's idea: trim search until its marginal ROAS rises toward break-even, and move that money to Meta, then re-check the curves. Show the CFO the response curves to explain average versus marginal returns.</p>
+  <p>Search's high average comes from its first, cheapest clicks. At the current level, the next euro in search returns only €0.9, below break-even, so search is already over-funded. The next euro in Meta returns €2.1, above break-even. Recommend the opposite of the CFO's idea: trim search until its marginal ROAS rises toward break-even, and move that money to Meta, then re-check the curves. Show the CFO the response curves to explain average versus marginal returns.</p>
   </details>
 </div>
 
@@ -117,7 +117,7 @@ export default {
       q: "A channel has an average ROAS of 5 and a marginal ROAS of 0.8. What does this mean?",
       options: [
         "The channel is underfunded",
-        "The channel is profitable overall, but the next krona returns only 0.8 kr, so extra spend loses money",
+        "The channel is profitable overall, but the next euro returns only €0.8, so extra spend loses money",
         "The model is broken",
         "You should double the budget",
       ],
@@ -133,7 +133,7 @@ export default {
         "Spend only on the cheapest channel",
       ],
       answer: 1,
-      explain: "Each next krona should go where it earns the most, which equalises marginal returns.",
+      explain: "Each next euro should go where it earns the most, which equalises marginal returns.",
     },
     {
       q: "What does 'calibrating' an MMM mean?",

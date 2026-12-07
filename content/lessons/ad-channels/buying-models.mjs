@@ -33,14 +33,14 @@ export default {
 <h2>Converting between models</h2>
 <p>Because all models describe the same chain (impressions → clicks → conversions), you can convert between them using CTR and conversion rate:</p>
 <ul>
-  <li><strong>CPC = CPM / (CTR × 1,000)</strong>. A 60 kr CPM with a 1% CTR: 60 / 10 = 6 kr per click.</li>
-  <li><strong>CPA = CPC / conversion rate</strong>. 6 kr per click with a 3% conversion rate: 6 / 0.03 = 200 kr per sale.</li>
+  <li><strong>CPC = CPM / (CTR × 1,000)</strong>. A €60 CPM with a 1% CTR: 60 / 10 = €6 per click.</li>
+  <li><strong>CPA = CPC / conversion rate</strong>. €6 per click with a 3% conversion rate: 6 / 0.03 = €200 per sale.</li>
 </ul>
-<p>This lets you compare offers. A news site offers banners at a 30 kr CPM. Cheap? If the CTR is only 0.1%, each click costs 30 kr, five times the social ad above. Always translate prices into the result you care about.</p>
+<p>This lets you compare offers. A news site offers banners at a €30 CPM. Cheap? If the CTR is only 0.1%, each click costs €30, five times the social ad above. Always translate prices into the result you care about.</p>
 
 <div class="callout try">
   <p class="callout-title">Try it</p>
-  <p>A podcast offers a sponsorship for 8,000 kr per episode with 20,000 listeners. What is the effective CPM? (8,000 / 20,000 × 1,000 = 400 kr.) Is that expensive? Compare with a social video CPM of 60 kr, then think about the extra trust a host's personal recommendation gives. Price is only half the answer.</p>
+  <p>A podcast offers a sponsorship for €8,000 per episode with 20,000 listeners. What is the effective CPM? (8,000 / 20,000 × 1,000 = €400.) Is that expensive? Compare with a social video CPM of €60, then think about the extra trust a host's personal recommendation gives. Price is only half the answer.</p>
 </div>
 
 <h2>Typical price levels</h2>
@@ -81,10 +81,10 @@ export default {
       explain: "M stands for mille, Latin for thousand.",
     },
     {
-      q: "A CPM of 50 kr and a CTR of 0.5%. What is the effective CPC?",
-      options: ["0.25 kr", "5 kr", "10 kr", "25 kr"],
+      q: "A CPM of €50 and a CTR of 0.5%. What is the effective CPC?",
+      options: ["€0.25", "€5", "€10", "€25"],
       answer: 2,
-      explain: "CPC = CPM / (CTR × 1,000) = 50 / 5 = 10 kr.",
+      explain: "CPC = CPM / (CTR × 1,000) = 50 / 5 = €10.",
     },
     {
       q: "In which buying model does the publisher carry most of the risk?",
@@ -93,10 +93,10 @@ export default {
       explain: "With CPA the advertiser pays only when a sale or action happens.",
     },
     {
-      q: "A podcast sponsorship costs 6,000 kr for 30,000 listeners. What is the effective CPM?",
-      options: ["20 kr", "200 kr", "2,000 kr", "5 kr"],
+      q: "A podcast sponsorship costs €6,000 for 30,000 listeners. What is the effective CPM?",
+      options: ["€20", "€200", "€2,000", "€5"],
       answer: 1,
-      explain: "6,000 / 30,000 × 1,000 = 200 kr.",
+      explain: "6,000 / 30,000 × 1,000 = €200.",
     },
     {
       q: "Why might an extremely cheap CPM be a warning sign?",

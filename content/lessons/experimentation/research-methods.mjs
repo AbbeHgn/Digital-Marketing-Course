@@ -44,7 +44,7 @@ export default {
 <p>Ask about past behaviour, not hypothetical future behaviour. "Would you use feature X?" gets polite yeses. "When did you last do X?" gets the truth.</p>
 
 <h2>5. Usability testing</h2>
-<p>Give real people a realistic task ("Find a waterproof jacket under 2,000 kr in your size and buy it") and watch them do it while thinking aloud. Usability research pioneer Jakob Nielsen's widely quoted rule of thumb is that around five users per round reveal most of the major usability problems. Remote tools (such as Maze, Lookback or UserTesting) or simply a video call with screen sharing work well. Do not help or explain: the confusion you see is the data.</p>
+<p>Give real people a realistic task ("Find a waterproof jacket under €2,000 in your size and buy it") and watch them do it while thinking aloud. Usability research pioneer Jakob Nielsen's widely quoted rule of thumb is that around five users per round reveal most of the major usability problems. Remote tools (such as Maze, Lookback or UserTesting) or simply a video call with screen sharing work well. Do not help or explain: the confusion you see is the data.</p>
 
 <h2>6. Competitor and heuristic review</h2>
 <p>Walk through your funnel and competitors' funnels with an expert checklist: clarity of value proposition, relevance to the traffic source, friction, distraction, anxiety (trust and risk) and motivation. This is fast but based on opinion, so treat findings as hypotheses to validate with the other methods.</p>

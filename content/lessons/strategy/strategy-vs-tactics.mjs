@@ -8,7 +8,7 @@ export default {
 
 <h2>Goals, strategy and tactics</h2>
 <ul>
-  <li><strong>Goal:</strong> what you want to achieve. "Grow online revenue from 40 to 55 million kr next year at a stable profit margin."</li>
+  <li><strong>Goal:</strong> what you want to achieve. "Grow online revenue from 40 to €55 million next year at a stable profit margin."</li>
   <li><strong>Strategy:</strong> the central choices about <em>how</em> you will win, given your situation. "Win more repeat purchases from our existing outdoor customers by becoming the go-to brand for Nordic winter gear, rather than competing on price for first-time buyers."</li>
   <li><strong>Tactics:</strong> the specific actions that carry out the strategy. Email flows, a loyalty programme, a winter content series, Meta campaigns to past buyers.</li>
 </ul>

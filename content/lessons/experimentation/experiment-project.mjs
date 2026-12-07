@@ -31,7 +31,7 @@ export default {
   </tbody>
 </table>
 </div>
-<p>Average order value was 812 kr in A and 806 kr in B.</p>
+<p>Average order value was €812 in A and €806 in B.</p>
 <p>Answer these in your write-up:</p>
 <ol>
   <li>Is there a sample ratio mismatch? (Check the total split.)</li>
@@ -70,10 +70,10 @@ export default {
       explain: "(3.08 − 2.90) ÷ 2.90 ≈ 0.062, about +6%.",
     },
     {
-      q: "Revenue per visitor in A is 2.90% × 812 kr. Roughly what is it?",
-      options: ["2.35 kr", "23.5 kr", "235 kr", "8.12 kr"],
+      q: "Revenue per visitor in A is 2.90% × €812. Roughly what is it?",
+      options: ["€2.35", "€23.5", "€235", "€8.12"],
       answer: 1,
-      explain: "0.029 × 812 ≈ 23.5 kr per visitor.",
+      explain: "0.029 × 812 ≈ €23.5 per visitor.",
     },
     {
       q: "Mobile shows a strong lift but desktop shows none. Segments were not planned in advance. How should you treat this?",

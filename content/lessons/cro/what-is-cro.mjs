@@ -20,9 +20,9 @@ export default {
     <tr><td>Sessions</td><td>20,000</td><td>20,000</td></tr>
     <tr><td>Conversion rate</td><td>2.0%</td><td>2.5%</td></tr>
     <tr><td>Orders</td><td>400</td><td>500</td></tr>
-    <tr><td>Revenue (avg. order 600 kr)</td><td>240,000 kr</td><td>300,000 kr</td></tr>
-    <tr><td>Ad spend</td><td>60,000 kr</td><td>60,000 kr</td></tr>
-    <tr><td>Cost per order</td><td>150 kr</td><td>120 kr</td></tr>
+    <tr><td>Revenue (avg. order €600)</td><td>€240,000</td><td>€300,000</td></tr>
+    <tr><td>Ad spend</td><td>€60,000</td><td>€60,000</td></tr>
+    <tr><td>Cost per order</td><td>€150</td><td>€120</td></tr>
   </tbody>
 </table>
 </div>

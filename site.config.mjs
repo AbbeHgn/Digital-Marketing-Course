@@ -24,7 +24,7 @@ export default {
   // and the exam will require a purchase instead of showing these notices.
   exam: {
     name: "Digital Marketing Professional Certificate",
-    price: "490 kr",
+    price: "€49",
     access: "early-access",
     paymentLive: false,
   },

@@ -44,7 +44,7 @@ export default {
   <li><strong>TACoS</strong> (total advertising cost of sales) = ad spend / <em>total</em> sales (ads and organic) × 100. It shows whether ads are helping the whole business grow.</li>
   <li><strong>New-to-brand</strong>: the share of ad-driven buyers who have not bought the brand in the past year.</li>
 </ul>
-<p>Example: a brand spends 20,000 kr and gets 80,000 kr in ad-attributed sales. ACoS = 25%. Total sales including organic were 200,000 kr, so TACoS = 10%.</p>
+<p>Example: a brand spends €20,000 and gets €80,000 in ad-attributed sales. ACoS = 25%. Total sales including organic were €200,000, so TACoS = 10%.</p>
 
 <h2>Why ads help organic rankings on marketplaces</h2>
 <p>On many marketplaces, sales help a product rank higher in normal (organic) results. Ads that bring sales for a new product can push it up organically, which then brings more sales without ads. That is why sellers often accept a high ACoS at launch and lower it later. Watching TACoS tells you whether this flywheel is working.</p>
@@ -80,7 +80,7 @@ export default {
       explain: "Timing and closed-loop measurement are retail media's strengths.",
     },
     {
-      q: "A brand spends 10,000 kr and gets 50,000 kr in ad-attributed sales. What is the ACoS?",
+      q: "A brand spends €10,000 and gets €50,000 in ad-attributed sales. What is the ACoS?",
       options: ["5%", "20%", "50%", "500%"],
       answer: 1,
       explain: "ACoS = 10,000 / 50,000 × 100 = 20% (the same as a ROAS of 5).",

@@ -40,7 +40,7 @@ export default {
 <h2>Typical case tasks</h2>
 <p>Many marketing interviews include a case: sometimes at home over a few days, sometimes live. Typical examples:</p>
 <ul>
-  <li>"How would you spend 100,000 kr to launch this product?" → Use the one-page plan (Module 1) and the channel plan (Module 5).</li>
+  <li>"How would you spend €100,000 to launch this product?" → Use the one-page plan (Module 1) and the channel plan (Module 5).</li>
   <li>"Here is our Google Ads/GA4 data. What would you change?" → Diagnose with the metric chain and prioritise by impact.</li>
   <li>"Audit our website's SEO or conversion." → Use your SEO and CRO audit frameworks.</li>
   <li>"Write three ads/emails/posts for this campaign." → Use the copywriting lessons.</li>
@@ -96,7 +96,7 @@ export default {
       explain: "STAR gives a clear, structured story with results.",
     },
     {
-      q: "A case task asks how to spend 100,000 kr on a launch. What should you do first?",
+      q: "A case task asks how to spend €100,000 on a launch. What should you do first?",
       options: [
         "Pick TikTok immediately",
         "Clarify the goal and state your assumptions",

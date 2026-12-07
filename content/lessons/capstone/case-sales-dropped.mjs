@@ -7,7 +7,7 @@ export default {
 <p class="lead">This is the first of three expert case studies. Each one gives you realistic data and asks you to think like a head of marketing. Work through the questions before opening the expert answers. The goal is not to guess the answer, it is to practise a method.</p>
 
 <h2>The situation</h2>
-<p><strong>Fjällbo</strong> is a Swedish online shop for home textiles and decor. Revenue normally runs at about 3.6 million kr a month. On Monday morning the CEO messages you: "Sales in October are down 30% compared to September. What is going on?"</p>
+<p><strong>Fjällbo</strong> is a Swedish online shop for home textiles and decor. Revenue normally runs at about €3.6 million a month. On Monday morning the CEO messages you: "Sales in October are down 30% compared to September. What is going on?"</p>
 
 <h3>Data you can see</h3>
 <div class="table-wrap">
@@ -20,7 +20,7 @@ export default {
     <tr><td>Paid social sessions</td><td>72,000</td><td>89,000</td><td>+24%</td></tr>
     <tr><td>Email sessions</td><td>38,000</td><td>39,000</td><td>+3%</td></tr>
     <tr><td>Conversion rate (all)</td><td>1.95%</td><td>1.42%</td><td>−27%</td></tr>
-    <tr><td>Average order value</td><td>448 kr</td><td>452 kr</td><td>+1%</td></tr>
+    <tr><td>Average order value</td><td>€448</td><td>€452</td><td>+1%</td></tr>
     <tr><td>Orders</td><td>8,034</td><td>5,623</td><td>−30%</td></tr>
   </tbody>
 </table>

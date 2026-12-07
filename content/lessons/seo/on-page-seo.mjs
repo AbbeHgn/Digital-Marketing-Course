@@ -27,7 +27,7 @@ export default {
   <li>Make it a reason to click: a benefit, a number, the year for time-sensitive topics.</li>
   <li>Every page needs a unique title.</li>
 </ul>
-<p>Weak: <em>"Home | Cykelverkstan"</em><br>Strong: <em>"Bike Service in Uppsala from 495 kr | Cykelverkstan"</em></p>
+<p>Weak: <em>"Home | Cykelverkstan"</em><br>Strong: <em>"Bike Service in Uppsala from €495 | Cykelverkstan"</em></p>
 
 <h2>The meta description</h2>
 <p>The <strong>meta description</strong> is the short text under the title in results. It does not directly affect rankings, but it affects whether people click. Aim for about <strong>140 to 160 characters</strong>, include the keyword (Google bolds matching words) and end with a reason to act. Google sometimes rewrites it, which is normal.</p>

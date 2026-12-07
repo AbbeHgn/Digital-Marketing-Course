@@ -365,7 +365,7 @@ export default [
       "Auction theory: why you rarely pay your bid",
       "How Smart Bidding and Meta's delivery system actually decide",
       "From ROAS to profit: break-even, target and value-based bidding",
-      "Marginal returns: why the last 1,000 kr is the most expensive",
+      "Marginal returns: why the last €1,000 is the most expensive",
       "Budget allocation and pacing across campaigns and channels",
       "Creative testing at scale in the age of AI delivery",
       "Scaling an account and diagnosing performance drops",
@@ -480,7 +480,7 @@ export default [
     outline: [
       "Case study: sales dropped 30%. Find out why",
       "Case study: the CEO wants to cut the brand budget",
-      "Case study: scale a webshop from 50k to 500k kr a month",
+      "Case study: scale a webshop from €50k to €500k a month",
       "Capstone part 1: research and strategy",
       "Capstone part 2: channel plan, budget and forecast",
       "Capstone part 3: measurement plan and presentation",

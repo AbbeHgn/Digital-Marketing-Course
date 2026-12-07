@@ -20,7 +20,7 @@ export default {
 <ul>
   <li><strong>Drive traffic</strong>: bring the right visitors to a website or store.</li>
   <li><strong>Drive conversions</strong>: turn those visitors into leads, sign-ups or sales.</li>
-  <li><strong>Prove results</strong>: show what each krona, dollar or euro spent brought back.</li>
+  <li><strong>Prove results</strong>: show what each euro, dollar or euro spent brought back.</li>
 </ul>
 <p>If you can do those three things, you are valuable to almost any company, in almost any industry.</p>
 

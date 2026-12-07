@@ -7,7 +7,7 @@ export default {
 <p class="lead">This case is about one of the most common conflicts in marketing: short-term efficiency versus long-term growth. Your job is not to win an argument, it is to help the company make a good decision with evidence.</p>
 
 <h2>The situation</h2>
-<p><strong>Klarvatten</strong> sells water filters and bottles online and through retailers in Sweden and Norway. Annual revenue is about 95 million kr, growing 6% a year, with 18 million kr in marketing. The split is roughly 40% brand (YouTube, CTV, podcasts, a sponsorship with a trail-running series) and 60% performance (search, Shopping, paid social retargeting and prospecting, affiliates).</p>
+<p><strong>Klarvatten</strong> sells water filters and bottles online and through retailers in Sweden and Norway. Annual revenue is about €95 million, growing 6% a year, with €18 million in marketing. The split is roughly 40% brand (YouTube, CTV, podcasts, a sponsorship with a trail-running series) and 60% performance (search, Shopping, paid social retargeting and prospecting, affiliates).</p>
 <p>The new CEO, previously CFO, writes: "Our performance channels show ROAS 4 to 6. Brand shows almost nothing in GA4. I want to move the brand budget into performance next year. Prepare a recommendation for the board in two weeks."</p>
 
 <h3>What you can find out</h3>
@@ -29,7 +29,7 @@ export default {
 
 <h2>Question 2: What would likely happen if the brand budget were moved into performance?</h2>
 <details class="faq"><summary>Expert answer</summary>
-<p>Performance channels are close to saturation: non-brand search impression share is already 85% with little lost to budget, and prospecting on Meta returns only 2.4, right at break-even. The extra 7 million kr would buy expensive marginal conversions at returns below break-even. Meanwhile branded search, share of search, retail sell-through and shelf space would likely erode over 6 to 18 months, not immediately, so the first quarters might look fine while the foundation weakens. By the time the drop is visible, rebuilding costs more than maintaining would have.</p>
+<p>Performance channels are close to saturation: non-brand search impression share is already 85% with little lost to budget, and prospecting on Meta returns only 2.4, right at break-even. The extra €7 million would buy expensive marginal conversions at returns below break-even. Meanwhile branded search, share of search, retail sell-through and shelf space would likely erode over 6 to 18 months, not immediately, so the first quarters might look fine while the foundation weakens. By the time the drop is visible, rebuilding costs more than maintaining would have.</p>
 </details>
 
 <h2>Question 3: What do you recommend to the board?</h2>
@@ -73,7 +73,7 @@ export default {
       explain: "The holdout measures what the ads actually caused.",
     },
     {
-      q: "Non-brand search impression share is 85% with 4% lost to budget. What does this mean for moving 7 million kr into search?",
+      q: "Non-brand search impression share is 85% with 4% lost to budget. What does this mean for moving €7 million into search?",
       options: [
         "Search can easily absorb it at the same ROAS",
         "Search is near saturation, so extra spend would buy expensive marginal conversions",

@@ -11,7 +11,7 @@ export default {
 <p>Use this example or choose your own product:</p>
 <div class="persona">
   <p class="persona-name">Launch brief: "Morgonro" oat-based iced coffee</p>
-  <p>A new ready-to-drink iced coffee sold in its own webshop (subscription boxes) and in selected Swedish grocery stores. Target audience: 20 to 40-year-olds in big cities who care about sustainability. Budget: 300,000 kr over 8 weeks. Goals: 1) awareness in Stockholm, Gothenburg and Malmö, 2) 2,000 webshop subscriptions, 3) support store sales.</p>
+  <p>A new ready-to-drink iced coffee sold in its own webshop (subscription boxes) and in selected Swedish grocery stores. Target audience: 20 to 40-year-olds in big cities who care about sustainability. Budget: €300,000 over 8 weeks. Goals: 1) awareness in Stockholm, Gothenburg and Malmö, 2) 2,000 webshop subscriptions, 3) support store sales.</p>
 </div>
 
 <h2>Step 2: Map the funnel</h2>
@@ -32,7 +32,7 @@ export default {
 <p>There is no perfect formula, but use these principles:</p>
 <ul>
   <li><strong>New brands need awareness</strong>: nobody searches for a product they have never heard of, so search alone will be small at launch.</li>
-  <li><strong>Each channel needs enough budget to work.</strong> Ten channels with 30,000 kr each is usually worse than four channels done properly.</li>
+  <li><strong>Each channel needs enough budget to work.</strong> Ten channels with €30,000 each is usually worse than four channels done properly.</li>
   <li><strong>Keep 10 to 15% for testing</strong> and moving money to what works.</li>
   <li><strong>Phase it:</strong> heavier awareness in weeks 1 to 3, shift towards conversion and retargeting later.</li>
 </ul>
@@ -41,23 +41,23 @@ export default {
 <table>
   <thead><tr><th>Channel</th><th>Budget</th><th>Share</th><th>Main job</th></tr></thead>
   <tbody>
-    <tr><td>TikTok (incl. creator Spark Ads)</td><td>75,000 kr</td><td>25%</td><td>Awareness, consideration</td></tr>
-    <tr><td>Meta (Instagram, Facebook)</td><td>105,000 kr</td><td>35%</td><td>Consideration, conversion, retargeting</td></tr>
-    <tr><td>Google Search and YouTube</td><td>45,000 kr</td><td>15%</td><td>Capture searches, Shorts reach</td></tr>
-    <tr><td>Grocery retail media</td><td>45,000 kr</td><td>15%</td><td>In-store sales</td></tr>
-    <tr><td>Testing reserve</td><td>30,000 kr</td><td>10%</td><td>Scale winners</td></tr>
+    <tr><td>TikTok (incl. creator Spark Ads)</td><td>€75,000</td><td>25%</td><td>Awareness, consideration</td></tr>
+    <tr><td>Meta (Instagram, Facebook)</td><td>€105,000</td><td>35%</td><td>Consideration, conversion, retargeting</td></tr>
+    <tr><td>Google Search and YouTube</td><td>€45,000</td><td>15%</td><td>Capture searches, Shorts reach</td></tr>
+    <tr><td>Grocery retail media</td><td>€45,000</td><td>15%</td><td>In-store sales</td></tr>
+    <tr><td>Testing reserve</td><td>€30,000</td><td>10%</td><td>Scale winners</td></tr>
   </tbody>
 </table>
 </div>
 
 <h2>Step 4: Estimate results</h2>
-<p>Use realistic assumptions and the formulas you know. Example for the Meta conversion budget of 70,000 kr: CPM 70 kr gives 1,000,000 impressions. With a 1% CTR that is 10,000 clicks. With a 3% conversion rate, 300 subscriptions at about 233 kr each.</p>
+<p>Use realistic assumptions and the formulas you know. Example for the Meta conversion budget of €70,000: CPM €70 gives 1,000,000 impressions. With a 1% CTR that is 10,000 clicks. With a 3% conversion rate, 300 subscriptions at about €233 each.</p>
 
 <div data-widget="metrics-calculator"></div>
 
 <div class="callout key">
   <p class="callout-title">Key idea</p>
-  <p>Your estimates will reveal problems early. If the maths says 2,000 subscriptions would cost 450,000 kr, you must tell the client now: either raise the budget, lower the goal, improve the conversion rate (offer, landing page) or extend the timeline. That honesty is what clients pay for.</p>
+  <p>Your estimates will reveal problems early. If the maths says 2,000 subscriptions would cost €450,000, you must tell the client now: either raise the budget, lower the goal, improve the conversion rate (offer, landing page) or extend the timeline. That honesty is what clients pay for.</p>
 </div>
 
 <h2>Step 5: Creative and measurement plan</h2>
@@ -98,7 +98,7 @@ export default {
       explain: "New brands need awareness channels to create demand first.",
     },
     {
-      q: "What is wrong with splitting 300,000 kr evenly across ten channels?",
+      q: "What is wrong with splitting €300,000 evenly across ten channels?",
       options: [
         "Nothing",
         "Each channel may get too little budget to work and learn",

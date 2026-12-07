@@ -37,7 +37,7 @@ export default {
 <h2>Expected value thinking</h2>
 <p>Experts sometimes go one step further and estimate the money:</p>
 <p><code>Expected value = chance of success × size of win × value of the metric − cost of the test</code></p>
-<p>Example: a new checkout flow has a 30% chance of a 5% lift on 20 million kr of annual online revenue: 0.30 × 0.05 × 20,000,000 = 300,000 kr expected value. A button colour test with a 10% chance of a 0.5% lift is worth 0.10 × 0.005 × 20,000,000 = 10,000 kr. Rough numbers are fine. The comparison is what matters.</p>
+<p>Example: a new checkout flow has a 30% chance of a 5% lift on €20 million of annual online revenue: 0.30 × 0.05 × 20,000,000 = €300,000 expected value. A button colour test with a 10% chance of a 0.5% lift is worth 0.10 × 0.005 × 20,000,000 = €10,000. Rough numbers are fine. The comparison is what matters.</p>
 
 <div class="table-wrap">
 <table>
@@ -99,10 +99,10 @@ export default {
       explain: "PXL gives points for evidence like user tests, analytics and heatmaps.",
     },
     {
-      q: "A test has a 20% chance of a 10% lift on a page driving 5 million kr per year. What is the rough expected value (before costs)?",
-      options: ["10,000 kr", "100,000 kr", "500,000 kr", "1,000,000 kr"],
+      q: "A test has a 20% chance of a 10% lift on a page driving €5 million per year. What is the rough expected value (before costs)?",
+      options: ["€10,000", "€100,000", "€500,000", "€1,000,000"],
       answer: 1,
-      explain: "0.20 × 0.10 × 5,000,000 = 100,000 kr.",
+      explain: "0.20 × 0.10 × 5,000,000 = €100,000.",
     },
     {
       q: "Which change usually does not need an A/B test?",

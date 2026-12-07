@@ -86,7 +86,7 @@ export default {
   <p class="scenario-title">Practice scenario</p>
   <p>A B2B software company gets 400 demo requests a month from Google Ads at a great cost per lead, but sales says most are students and tiny companies. Bidding is set to Maximize Conversions on "demo request". What do you change?</p>
   <details><summary>Show an expert answer</summary>
-  <p>The algorithm is doing exactly what it was told: find cheap demo requests. Capture the gclid and hashed email with each lead, set up enhanced conversions for leads, and import CRM stages back into Google Ads, for example "sales-qualified lead" (value 2,000 kr) and "closed deal" (actual contract value). Make the qualified stages the primary conversions and move to value-based bidding. Lead volume will likely drop, but the number of real customers and revenue per krona spent should rise. Also add qualifying questions (company size, role) to the form.</p>
+  <p>The algorithm is doing exactly what it was told: find cheap demo requests. Capture the gclid and hashed email with each lead, set up enhanced conversions for leads, and import CRM stages back into Google Ads, for example "sales-qualified lead" (value €2,000) and "closed deal" (actual contract value). Make the qualified stages the primary conversions and move to value-based bidding. Lead volume will likely drop, but the number of real customers and revenue per euro spent should rise. Also add qualifying questions (company size, role) to the form.</p>
   </details>
 </div>
 

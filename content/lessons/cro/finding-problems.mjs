@@ -65,7 +65,7 @@ export default {
 <p>Customer service emails, chat logs and reviews (yours and competitors') are also gold mines of real objections and the words customers use.</p>
 
 <h2>5. User testing</h2>
-<p>Give five people a task ("Find a gift under 300 kr and buy it") and watch them try, asking them to think aloud. Research by usability experts has shown that testing with about five users finds most of the major usability problems. Friends can help in a pinch, but people matching the target audience are better. Remote testing platforms make this easy.</p>
+<p>Give five people a task ("Find a gift under €300 and buy it") and watch them try, asking them to think aloud. Research by usability experts has shown that testing with about five users finds most of the major usability problems. Friends can help in a pinch, but people matching the target audience are better. Remote testing platforms make this easy.</p>
 
 <h2>6. Technical and speed checks</h2>
 <p>Test the site on different devices and browsers, check page speed (Module 2) and try every form. Broken things are the fastest wins in CRO.</p>

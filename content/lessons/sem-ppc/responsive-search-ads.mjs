@@ -25,7 +25,7 @@ export default {
 <ol>
   <li><strong>The keyword:</strong> "Bike Service in Uppsala". Matching the search makes the ad feel relevant, and Google bolds matching words.</li>
   <li><strong>The main benefit:</strong> "Ready the Same Day".</li>
-  <li><strong>The price or offer:</strong> "Full Service from 495 kr".</li>
+  <li><strong>The price or offer:</strong> "Full Service from €495".</li>
   <li><strong>Proof:</strong> "4.9★ from 600+ Reviews".</li>
   <li><strong>Differentiator:</strong> "Free Pickup in Central Uppsala".</li>
   <li><strong>Call to action:</strong> "Book Online in 60 Seconds".</li>
@@ -73,7 +73,7 @@ export default {
 
 <div class="callout tip">
   <p class="callout-title">Pro tip</p>
-  <p>The ad and the landing page are one experience. If the ad says "from 495 kr", that price must be easy to find on the page. Broken promises kill conversion rates and Quality Score.</p>
+  <p>The ad and the landing page are one experience. If the ad says "from €495", that price must be easy to find on the page. Broken promises kill conversion rates and Quality Score.</p>
 </div>
 
 <h2>Summary</h2>

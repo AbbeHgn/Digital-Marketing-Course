@@ -39,11 +39,11 @@ export default {
 </div>
 
 <h2>Calculating cost per result</h2>
-<p>Example: a campaign with five micro creators costs 40,000 kr in total. Results: 380,000 views, 4,200 link clicks, 310 sales (via UTMs and codes) worth 186,000 kr.</p>
+<p>Example: a campaign with five micro creators costs €40,000 in total. Results: 380,000 views, 4,200 link clicks, 310 sales (via UTMs and codes) worth €186,000.</p>
 <ul>
-  <li>Cost per 1,000 views (CPM): 40,000 / 380,000 × 1,000 ≈ <strong>105 kr</strong></li>
-  <li>Cost per click: 40,000 / 4,200 ≈ <strong>9.5 kr</strong></li>
-  <li>CPA: 40,000 / 310 ≈ <strong>129 kr</strong></li>
+  <li>Cost per 1,000 views (CPM): 40,000 / 380,000 × 1,000 ≈ <strong>€105</strong></li>
+  <li>Cost per click: 40,000 / 4,200 ≈ <strong>€9.5</strong></li>
+  <li>CPA: 40,000 / 310 ≈ <strong>€129</strong></li>
   <li>ROAS: 186,000 / 40,000 ≈ <strong>4.7</strong></li>
 </ul>
 <p>Compare each creator against the others and against your paid social ads. Rebook the winners.</p>
@@ -85,10 +85,10 @@ export default {
       explain: "Codes capture buyers who remembered the code instead of clicking.",
     },
     {
-      q: "A campaign cost 20,000 kr and drove 160 tracked sales. What is the CPA?",
-      options: ["8 kr", "125 kr", "160 kr", "1,250 kr"],
+      q: "A campaign cost €20,000 and drove 160 tracked sales. What is the CPA?",
+      options: ["€8", "€125", "€160", "€1,250"],
       answer: 1,
-      explain: "20,000 / 160 = 125 kr.",
+      explain: "20,000 / 160 = €125.",
     },
     {
       q: "Why are tracked sales the minimum effect of influencer marketing?",

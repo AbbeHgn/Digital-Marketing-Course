@@ -10,7 +10,7 @@ export default {
 <p>Recruiters often spend well under a minute on the first look at a CV. Make it easy:</p>
 <ul>
   <li><strong>One to two pages</strong>, clean layout, easy to scan.</li>
-  <li><strong>A short profile at the top</strong> (two to three lines): who you are, what role you want, your strongest skills and proof. "Junior paid media marketer, Google Ads and GA4 certified, with a portfolio of 5 campaign projects including a local Google Ads campaign that delivered 84 bookings at 96 kr each."</li>
+  <li><strong>A short profile at the top</strong> (two to three lines): who you are, what role you want, your strongest skills and proof. "Junior paid media marketer, Google Ads and GA4 certified, with a portfolio of 5 campaign projects including a local Google Ads campaign that delivered 84 bookings at €96 each."</li>
   <li><strong>Skills and tools</strong> matching the job ad (only true ones): Google Ads, Meta Ads Manager, GA4, Google Tag Manager, Looker Studio, Search Console, Semrush, MailerLite, Canva, Excel/Sheets, WordPress, AI tools.</li>
   <li><strong>Experience and projects</strong> with results. Include course projects, freelance work and your own projects under "Projects" if you lack work experience.</li>
   <li><strong>Certifications and education.</strong></li>
@@ -42,7 +42,7 @@ export default {
 </ul>
 
 <h2>Learning in public</h2>
-<p>Posting on LinkedIn about what you learn and build ("I ran my first Google Ads test with 500 kr. Here are 3 things I learned") shows skills, curiosity and communication, all at once. Recruiters and hiring managers notice consistent, genuine posts. Engage with others' posts thoughtfully too.</p>
+<p>Posting on LinkedIn about what you learn and build ("I ran my first Google Ads test with €500. Here are 3 things I learned") shows skills, curiosity and communication, all at once. Recruiters and hiring managers notice consistent, genuine posts. Engage with others' posts thoughtfully too.</p>
 
 <h2>Where to find jobs</h2>
 <ul>

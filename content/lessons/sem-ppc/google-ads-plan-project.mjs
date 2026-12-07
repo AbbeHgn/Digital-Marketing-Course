@@ -23,8 +23,8 @@ export default {
   <li>Goal: 20 new students per month from Google Ads.</li>
   <li>About 1 in 3 enquiries becomes a student, so we need 60 enquiries.</li>
   <li>The website converts about 6% of visitors into enquiries, so we need 60 / 0.06 = 1,000 clicks.</li>
-  <li>Keyword Planner suggests clicks cost about 12 kr. Budget: 1,000 × 12 = 12,000 kr per month, roughly 400 kr per day.</li>
-  <li>Cost per student: 12,000 / 20 = 600 kr. A student package is worth about 8,000 kr, so this is very profitable.</li>
+  <li>Keyword Planner suggests clicks cost about €12. Budget: 1,000 × 12 = €12,000 per month, roughly €400 per day.</li>
+  <li>Cost per student: 12,000 / 20 = €600. A student package is worth about €8,000, so this is very profitable.</li>
 </ul>
 
 <div data-widget="metrics-calculator"></div>
@@ -41,7 +41,7 @@ export default {
 <p>Draw the structure (campaigns and ad groups), then list the key settings:</p>
 <ul>
   <li>Campaign type, networks (Search only, no Display), locations and location option.</li>
-  <li>Daily budget and bidding strategy, with your reason (for example "Maximize Conversions, then add Target CPA of 200 kr per enquiry after 30 conversions").</li>
+  <li>Daily budget and bidding strategy, with your reason (for example "Maximize Conversions, then add Target CPA of €200 per enquiry after 30 conversions").</li>
   <li>Ad schedule and language.</li>
   <li>Match types for each keyword group.</li>
 </ul>
@@ -75,7 +75,7 @@ export default {
     <li>Landing page choice and one suggested improvement per page.</li>
     <li>Conversion tracking plan and a first-month optimisation plan.</li>
   </ol>
-  <p><strong>Make it portfolio-ready:</strong> present it as a short slide deck or a clean spreadsheet plus a one-page summary. If the business lets you run it, even with a small budget like 1,500 kr, report the real results after a month. That turns a plan into a case study.</p>
+  <p><strong>Make it portfolio-ready:</strong> present it as a short slide deck or a clean spreadsheet plus a one-page summary. If the business lets you run it, even with a small budget like €1,500, report the real results after a month. That turns a plan into a case study.</p>
 </div>
 
 <h2>Module complete</h2>

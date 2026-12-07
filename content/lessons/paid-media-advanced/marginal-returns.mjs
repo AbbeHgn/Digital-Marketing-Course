@@ -1,5 +1,5 @@
 export default {
-  title: "Marginal returns: why the last 1,000 kr is the most expensive",
+  title: "Marginal returns: why the last €1,000 is the most expensive",
   description:
     "Marginal CPA and marginal ROAS explained: how to find the profitable spend level for a campaign, read impression share and bid simulators, and avoid scaling into losses.",
   minutes: 14,
@@ -12,13 +12,13 @@ export default {
 <table>
   <thead><tr><th>Monthly spend</th><th>Conversions</th><th>Average CPA</th><th>Extra spend</th><th>Extra conversions</th><th>Marginal CPA</th></tr></thead>
   <tbody>
-    <tr><td>50,000 kr</td><td>250</td><td>200 kr</td><td>–</td><td>–</td><td>–</td></tr>
-    <tr><td>100,000 kr</td><td>400</td><td>250 kr</td><td>50,000 kr</td><td>150</td><td>333 kr</td></tr>
-    <tr><td>150,000 kr</td><td>480</td><td>313 kr</td><td>50,000 kr</td><td>80</td><td>625 kr</td></tr>
+    <tr><td>€50,000</td><td>250</td><td>€200</td><td>–</td><td>–</td><td>–</td></tr>
+    <tr><td>€100,000</td><td>400</td><td>€250</td><td>€50,000</td><td>150</td><td>€333</td></tr>
+    <tr><td>€150,000</td><td>480</td><td>€313</td><td>€50,000</td><td>80</td><td>€625</td></tr>
   </tbody>
 </table>
 </div>
-<p>If a customer is worth 400 kr in profit, the jump from 50k to 100k is profitable (each extra customer costs 333 kr). The jump to 150k is not: the extra 80 customers cost 625 kr each. Yet the <em>average</em> CPA at 150k is 313 kr, below 400 kr, so a manager who only looks at averages will think everything is fine.</p>
+<p>If a customer is worth €400 in profit, the jump from 50k to 100k is profitable (each extra customer costs €333). The jump to 150k is not: the extra 80 customers cost €625 each. Yet the <em>average</em> CPA at 150k is €313, below €400, so a manager who only looks at averages will think everything is fine.</p>
 <div class="callout key">
   <p class="callout-title">Key idea</p>
   <p>Scale spend until the <strong>marginal</strong> CPA reaches what a conversion is worth to you (or marginal ROAS reaches break-even), not until the average does. Averages hide the unprofitable last slice of spend.</p>
@@ -44,9 +44,9 @@ export default {
 </ol>
 
 <h2>The marginal ROAS from a target change</h2>
-<p>Example: at Target ROAS 500% a campaign spends 40,000 kr for 200,000 kr revenue. At 400% it spends 70,000 kr for 280,000 kr revenue.</p>
+<p>Example: at Target ROAS 500% a campaign spends €40,000 for €200,000 revenue. At 400% it spends €70,000 for €280,000 revenue.</p>
 <ul>
-  <li>Extra spend: 30,000 kr. Extra revenue: 80,000 kr.</li>
+  <li>Extra spend: €30,000. Extra revenue: €80,000.</li>
   <li>Marginal ROAS = 80,000 ÷ 30,000 = <strong>2.67</strong>, even though the campaign's average ROAS is 4.0.</li>
   <li>If break-even ROAS is 2.5, the extra spend is barely profitable. If it is 3.0, the extra spend loses money.</li>
 </ul>
@@ -62,9 +62,9 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>The CEO says: "Our Google Ads CPA is 280 kr and a customer is worth 450 kr. Let's triple the budget." The campaign has 92% search impression share and 3% lost to budget. What do you say?</p>
+  <p>The CEO says: "Our Google Ads CPA is €280 and a customer is worth €450. Let's triple the budget." The campaign has 92% search impression share and 3% lost to budget. What do you say?</p>
   <details><summary>Show an expert answer</summary>
-  <p>With 92% impression share and only 3% lost to budget, the campaign already shows for almost every relevant search. Tripling the budget can only buy the remaining few percent of impressions and higher positions at higher CPCs, or push broad match and AI Max into less relevant searches. The marginal CPA of the extra spend would likely be far above 450 kr. Instead: test a modest budget increase and measure marginal CPA, expand to new keyword themes or AI Max with controls, improve conversion rate, and put the rest of the growth budget into channels that create new demand.</p>
+  <p>With 92% impression share and only 3% lost to budget, the campaign already shows for almost every relevant search. Tripling the budget can only buy the remaining few percent of impressions and higher positions at higher CPCs, or push broad match and AI Max into less relevant searches. The marginal CPA of the extra spend would likely be far above €450. Instead: test a modest budget increase and measure marginal CPA, expand to new keyword themes or AI Max with controls, improve conversion rate, and put the rest of the growth budget into channels that create new demand.</p>
   </details>
 </div>
 
@@ -78,16 +78,16 @@ export default {
 `,
   quiz: [
     {
-      q: "Spend rises from 60,000 to 90,000 kr and conversions from 300 to 360. What is the marginal CPA?",
-      options: ["200 kr", "250 kr", "300 kr", "500 kr"],
+      q: "Spend rises from 60,000 to €90,000 and conversions from 300 to 360. What is the marginal CPA?",
+      options: ["€200", "€250", "€300", "€500"],
       answer: 3,
-      explain: "Extra spend 30,000 kr ÷ 60 extra conversions = 500 kr.",
+      explain: "Extra spend €30,000 ÷ 60 extra conversions = €500.",
     },
     {
-      q: "A conversion is worth 400 kr. Average CPA is 320 kr, but the marginal CPA of the last budget increase is 610 kr. What should you do?",
+      q: "A conversion is worth €400. Average CPA is €320, but the marginal CPA of the last budget increase is €610. What should you do?",
       options: [
         "Increase the budget further, the average is fine",
-        "Reduce spend toward the level where marginal CPA is at or below 400 kr",
+        "Reduce spend toward the level where marginal CPA is at or below €400",
         "Nothing, only averages matter",
         "Pause the campaign",
       ],
@@ -106,7 +106,7 @@ export default {
       explain: "Lost IS (rank) is about Ad Rank (bid and quality), not budget.",
     },
     {
-      q: "Lowering Target ROAS from 600% to 450% added 20,000 kr spend and 50,000 kr revenue. What is the marginal ROAS?",
+      q: "Lowering Target ROAS from 600% to 450% added €20,000 spend and €50,000 revenue. What is the marginal ROAS?",
       options: ["2.5", "4.5", "6.0", "1.0"],
       answer: 0,
       explain: "50,000 ÷ 20,000 = 2.5.",
@@ -120,7 +120,7 @@ export default {
         "Increasing bids",
       ],
       answer: 1,
-      explain: "Better conversion rates and new creative make every krona work harder.",
+      explain: "Better conversion rates and new creative make every euro work harder.",
     },
   ],
 };

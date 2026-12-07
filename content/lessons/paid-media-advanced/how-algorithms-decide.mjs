@@ -12,7 +12,7 @@ export default {
   <li><strong>Predict:</strong> how likely is this person, right now, to convert, and how much will the conversion be worth?</li>
   <li><strong>Decide:</strong> given your goal and target, what is the best bid? If the predicted value is high, bid high. If it is low, bid low or not at all.</li>
 </ol>
-<p>In simple terms, with a Target CPA of 300 kr, if the system predicts a 2% chance of conversion, it can bid up to about 300 × 0.02 = 6 kr for that click. If it predicts 10%, it can bid up to 30 kr. That is the whole logic: <strong>bid = predicted conversion rate × value you are willing to pay</strong>, adjusted for competition.</p>
+<p>In simple terms, with a Target CPA of €300, if the system predicts a 2% chance of conversion, it can bid up to about 300 × 0.02 = €6 for that click. If it predicts 10%, it can bid up to €30. That is the whole logic: <strong>bid = predicted conversion rate × value you are willing to pay</strong>, adjusted for competition.</p>
 <p>The prediction uses signals you could never handle manually: device, location, time, language, browser, the exact search, audience membership, past behaviour, the ad and landing page, and many more combined per auction.</p>
 
 <h2>Google: Smart Bidding, Performance Max and AI Max</h2>
@@ -83,10 +83,10 @@ export default {
 `,
   quiz: [
     {
-      q: "With a Target CPA of 400 kr and a predicted conversion rate of 5% for a click, roughly what is the most the system should bid?",
-      options: ["5 kr", "20 kr", "80 kr", "400 kr"],
+      q: "With a Target CPA of €400 and a predicted conversion rate of 5% for a click, roughly what is the most the system should bid?",
+      options: ["€5", "€20", "€80", "€400"],
       answer: 1,
-      explain: "400 × 0.05 = 20 kr, before adjusting for competition.",
+      explain: "400 × 0.05 = €20, before adjusting for competition.",
     },
     {
       q: "What does Meta's Andromeda system do?",

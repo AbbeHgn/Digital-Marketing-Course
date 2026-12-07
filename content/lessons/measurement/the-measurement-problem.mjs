@@ -7,7 +7,7 @@ export default {
 <p class="lead">Welcome to the expert level. Up to now you have learned how to run channels. From here on you learn what senior marketers are really paid for: deciding where the money should go. That starts with one uncomfortable truth. <strong>Most of the numbers you see in ad platforms and analytics tools are estimates, and many of them are biased in the platform's favour.</strong></p>
 
 <h2>A story that happens every week</h2>
-<p>A webshop spends 100,000 kr a month on ads. At the end of the month the team adds up what each platform reports:</p>
+<p>A webshop spends €100,000 a month on ads. At the end of the month the team adds up what each platform reports:</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Source</th><th>Sales it claims</th></tr></thead>

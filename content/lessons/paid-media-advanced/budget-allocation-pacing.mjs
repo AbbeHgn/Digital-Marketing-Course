@@ -7,7 +7,7 @@ export default {
 <p class="lead">Given a fixed budget, how do you split it between channels, campaigns and weeks? This is the question managers and clients ask most often, and the answer separates senior media buyers from juniors.</p>
 
 <h2>The principle: equalise marginal returns</h2>
-<p>From the last lesson: every channel has diminishing returns. So the best split is the one where the <strong>next krona earns about the same in every channel</strong>. If Search's next krona earns 1.2 kr and Social's earns 2.8 kr, move money from Search to Social until they meet. Try it:</p>
+<p>From the last lesson: every channel has diminishing returns. So the best split is the one where the <strong>next euro earns about the same in every channel</strong>. If Search's next euro earns €1.2 and Social's earns €2.8, move money from Search to Social until they meet. Try it:</p>
 <div data-widget="budget-allocator"></div>
 <p>Notice that the best split is far from "give the most to the channel with the best ROAS". Search starts with a fantastic return, but saturates quickly. Social starts slower but keeps scaling.</p>
 
@@ -50,7 +50,7 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>A client has 300,000 kr for Q4. Last year 45% of Q4 sales came in the two weeks around Black Friday. They want to split the budget evenly across the 13 weeks. What do you propose?</p>
+  <p>A client has €300,000 for Q4. Last year 45% of Q4 sales came in the two weeks around Black Friday. They want to split the budget evenly across the 13 weeks. What do you propose?</p>
   <details><summary>Show an expert answer</summary>
   <p>Weight the budget to demand: for example about 15% in October for testing creative and building audiences, 45 to 50% in the Black Friday window, and the rest across the pre-Christmas weeks until shipping cut-off. Raise targets slightly during the peak if conversion rates rise, use seasonality adjustments for the key days, and keep a reserve to move into whichever channel shows the best marginal returns. After cut-off, shift to gift cards or post-Christmas sale messaging, or reduce spend.</p>
   </details>
@@ -58,7 +58,7 @@ export default {
 
 <h2>Summary</h2>
 <ul>
-  <li>Allocate so the marginal return of the next krona is similar in every channel.</li>
+  <li>Allocate so the marginal return of the next euro is similar in every channel.</li>
   <li>Fund demand capture to its efficient limit, then demand creation, plus a test budget.</li>
   <li>Use shared budgets, portfolio strategies and Advantage+ campaign budget inside platforms, but own the cross-platform split yourself.</li>
   <li>Know the pacing rules: up to 2x the daily budget on a day, at most 30.4x per month on Google.</li>
@@ -67,7 +67,7 @@ export default {
 `,
   quiz: [
     {
-      q: "Search's next krona earns 1.1 kr, Social's next krona earns 2.6 kr. What should you do?",
+      q: "Search's next euro earns €1.1, Social's next euro earns €2.6. What should you do?",
       options: [
         "Move budget from Social to Search",
         "Move budget from Search to Social until the marginal returns are closer",
@@ -75,17 +75,17 @@ export default {
         "Pause both",
       ],
       answer: 1,
-      explain: "Money should flow to where the next krona earns the most until marginal returns equalise.",
+      explain: "Money should flow to where the next euro earns the most until marginal returns equalise.",
     },
     {
-      q: "Your Google Ads daily budget is 1,000 kr. What is the most you can be charged in a month?",
-      options: ["1,000 kr", "2,000 kr", "30,400 kr", "60,000 kr"],
+      q: "Your Google Ads daily budget is €1,000. What is the most you can be charged in a month?",
+      options: ["€1,000", "€2,000", "€30,400", "€60,000"],
       answer: 2,
       explain: "The monthly charge is capped at 30.4 × the average daily budget.",
     },
     {
-      q: "With a daily budget of 500 kr, what is the most Google may spend on a single busy day?",
-      options: ["500 kr", "750 kr", "1,000 kr", "15,200 kr"],
+      q: "With a daily budget of €500, what is the most Google may spend on a single busy day?",
+      options: ["€500", "€750", "€1,000", "€15,200"],
       answer: 2,
       explain: "Google can spend up to 2 × the daily budget on a day, balanced over the month.",
     },

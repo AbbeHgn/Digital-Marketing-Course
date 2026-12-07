@@ -82,8 +82,8 @@ export default {
 <h2>Choosing windows sensibly</h2>
 <p>Match the lookback window to how long people take to decide:</p>
 <ul>
-  <li>Impulse products (a 199 kr T-shirt): short windows, like 7 days, are usually enough.</li>
-  <li>Considered purchases (a 15,000 kr sofa, a B2B software subscription): people research for weeks. Short windows will undervalue the ads that started the journey.</li>
+  <li>Impulse products (a €199 T-shirt): short windows, like 7 days, are usually enough.</li>
+  <li>Considered purchases (a €15,000 sofa, a B2B software subscription): people research for weeks. Short windows will undervalue the ads that started the journey.</li>
 </ul>
 <p>Check <em>time to conversion</em> data in GA4 explorations or Google Ads' "days to conversion" segment to see how long your customers really take.</p>
 
@@ -156,7 +156,7 @@ export default {
       explain: "It learns from real paths, using game-theory ideas (Shapley values) to share credit.",
     },
     {
-      q: "You sell 20,000 kr sofas and customers typically research for 3 to 5 weeks. Which lookback window fits best?",
+      q: "You sell €20,000 sofas and customers typically research for 3 to 5 weeks. Which lookback window fits best?",
       options: ["1 day", "7 days", "30 days or longer", "No window"],
       answer: 2,
       explain: "Windows shorter than the real decision time undervalue the ads that started the journey.",

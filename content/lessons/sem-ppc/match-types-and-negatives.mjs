@@ -54,7 +54,7 @@ export default {
 </div>
 
 <h2>Real example of wasted spend</h2>
-<p>A wedding photographer bid on broad match "wedding photography". After a month the search terms report showed 40% of the budget went on searches like "wedding photography poses", "wedding photography jobs" and "wedding photography course". Adding negatives (poses, jobs, course, ideas, tips) cut wasted clicks, and cost per enquiry fell from 900 kr to 520 kr in the next month.</p>
+<p>A wedding photographer bid on broad match "wedding photography". After a month the search terms report showed 40% of the budget went on searches like "wedding photography poses", "wedding photography jobs" and "wedding photography course". Adding negatives (poses, jobs, course, ideas, tips) cut wasted clicks, and cost per enquiry fell from €900 to €520 in the next month.</p>
 
 <div class="callout warn">
   <p class="callout-title">Watch out</p>

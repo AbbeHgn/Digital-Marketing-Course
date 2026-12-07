@@ -75,7 +75,7 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>Monday morning: Google Ads CPA for a webshop rose from 210 kr to 390 kr last week. CPC is unchanged, CTR is unchanged, clicks are unchanged. Shopify shows sales down 35% across all channels, including organic and email. What happened, and what do you check first?</p>
+  <p>Monday morning: Google Ads CPA for a webshop rose from €210 to €390 last week. CPC is unchanged, CTR is unchanged, clicks are unchanged. Shopify shows sales down 35% across all channels, including organic and email. What happened, and what do you check first?</p>
   <details><summary>Show an expert answer</summary>
   <p>CPC, CTR and clicks are stable, so the auction and ads are not the problem. Conversion rate collapsed, and sales fell in every channel, including unpaid ones. That points to the website or offer, not the ads: check for a broken checkout or payment method (especially on one device or browser), slow pages after a release, stock-outs on bestsellers, a price increase, shipping changes, or a competitor sale. Check the site on mobile yourself, look at GA4 funnel steps by device and browser, and ask the developers what was released. Reduce spend temporarily if the site is broken, then restore it once fixed.</p>
   </details>
