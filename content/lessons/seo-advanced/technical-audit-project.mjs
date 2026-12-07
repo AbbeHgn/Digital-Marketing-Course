@@ -5,7 +5,7 @@ export default {
   minutes: 35,
   project: true,
   body: /* html */ `
-<p class="lead">In Module 2 you did a beginner SEO audit. Now you do the version agencies charge tens of thousands of kronor for: a technical audit that finds the problems holding a site back and ranks the fixes by business impact.</p>
+<p class="lead">In Module 2 you did a beginner SEO audit. Now you do the version agencies charge tens of thousands of euros for: a technical audit that finds the problems holding a site back and ranks the fixes by business impact.</p>
 
 <h2>Choose a site</h2>
 <p>Pick a real website with at least a few hundred pages, ideally a webshop or a multi-language company site. If you have access to its Search Console (your employer, a client, a friend's business), even better. If not, you can still do most of the audit with public tools.</p>

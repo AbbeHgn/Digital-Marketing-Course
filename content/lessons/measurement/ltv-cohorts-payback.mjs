@@ -4,13 +4,13 @@ export default {
     "Customer lifetime value (LTV/CLV), customer acquisition cost (CAC), LTV:CAC ratio, payback period and cohort analysis, explained with examples and an interactive calculator.",
   minutes: 15,
   body: /* html */ `
-<p class="lead">Beginners judge marketing by the first sale. Experts judge it by the whole customer relationship. A customer who costs 500 kr to win and buys once is a loss. The same customer who comes back five times is very profitable. This lesson gives you the numbers that connect marketing to the company's finances.</p>
+<p class="lead">Beginners judge marketing by the first sale. Experts judge it by the whole customer relationship. A customer who costs €500 to win and buys once is a loss. The same customer who comes back five times is very profitable. This lesson gives you the numbers that connect marketing to the company's finances.</p>
 
 <h2>The core vocabulary</h2>
 <ul>
   <li><strong>CAC (customer acquisition cost):</strong> marketing (and often sales) cost to win one new customer. <em>Blended CAC</em> divides all acquisition spend by all new customers. <em>Paid CAC</em> uses only paid media and the customers it brought.</li>
   <li><strong>LTV or CLV (customer lifetime value):</strong> how much a customer is worth over the whole relationship. Experts calculate it on <strong>gross profit</strong> (revenue minus cost of goods, shipping and payment fees), not revenue.</li>
-  <li><strong>LTV:CAC ratio:</strong> how many kronor of lifetime profit you get per krona spent acquiring. Around 3:1 is a widely used healthy benchmark, though the right level depends on the business.</li>
+  <li><strong>LTV:CAC ratio:</strong> how many euros of lifetime profit you get per euro spent acquiring. Around 3:1 is a widely used healthy benchmark, though the right level depends on the business.</li>
   <li><strong>CAC payback period:</strong> how many months of gross profit from a customer it takes to earn back their CAC. Shorter is safer, because cash comes back faster.</li>
 </ul>
 
@@ -48,7 +48,7 @@ export default {
   <li>Decide the maximum payback period the business's cash flow allows (for example 6 or 12 months).</li>
   <li>Your target CAC is the lower of those two limits.</li>
 </ol>
-<p>Example: LTV is 1,800 kr gross profit. A third is 600 kr. Monthly gross profit per customer is 90 kr, and the CFO wants payback within 6 months, which allows 540 kr. So the target CAC is 540 kr. If first-order gross profit is 250 kr, you can accept a loss of almost 300 kr on the first order and still meet the target. Competitors who insist on profit on the first order cannot bid that high, so you win more customers.</p>
+<p>Example: LTV is €1,800 gross profit. A third is €600. Monthly gross profit per customer is €90, and the CFO wants payback within 6 months, which allows €540. So the target CAC is €540. If first-order gross profit is €250, you can accept a loss of almost €300 on the first order and still meet the target. Competitors who insist on profit on the first order cannot bid that high, so you win more customers.</p>
 
 <h2>Feeding LTV into the algorithms</h2>
 <p>Advanced advertisers tell ad platforms which customers are worth more:</p>
@@ -67,9 +67,9 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>A coffee subscription has monthly gross profit of 120 kr per subscriber and 8% monthly churn. Paid social brings subscribers at a CAC of 900 kr. Influencer codes bring them at 1,300 kr, but influencer subscribers churn only 4% a month. Which channel is better?</p>
+  <p>A coffee subscription has monthly gross profit of €120 per subscriber and 8% monthly churn. Paid social brings subscribers at a CAC of €900. Influencer codes bring them at €1,300, but influencer subscribers churn only 4% a month. Which channel is better?</p>
   <details><summary>Show an expert answer</summary>
-  <p>Paid social: LTV = 120 ÷ 0.08 = 1,500 kr, LTV:CAC = 1.7, payback 7.5 months. Influencer: LTV = 120 ÷ 0.04 = 3,000 kr, LTV:CAC = 2.3, payback about 11 months. Influencer customers are more valuable even though they cost more to win, as long as the business can wait about 11 months for payback. Recommend shifting some budget to influencers, verifying the churn difference holds in larger cohorts, and capping LTV at a 24 or 36-month horizon to be safe.</p>
+  <p>Paid social: LTV = 120 ÷ 0.08 = €1,500, LTV:CAC = 1.7, payback 7.5 months. Influencer: LTV = 120 ÷ 0.04 = €3,000, LTV:CAC = 2.3, payback about 11 months. Influencer customers are more valuable even though they cost more to win, as long as the business can wait about 11 months for payback. Recommend shifting some budget to influencers, verifying the churn difference holds in larger cohorts, and capping LTV at a 24 or 36-month horizon to be safe.</p>
   </details>
 </div>
 
@@ -83,10 +83,10 @@ export default {
 `,
   quiz: [
     {
-      q: "Average order 500 kr, gross margin 40%, 2 orders a year, yearly retention 50%. What is the simple LTV?",
-      options: ["400 kr", "800 kr", "1,000 kr", "2,000 kr"],
+      q: "Average order €500, gross margin 40%, 2 orders a year, yearly retention 50%. What is the simple LTV?",
+      options: ["€400", "€800", "€1,000", "€2,000"],
       answer: 1,
-      explain: "Yearly gross profit = 500 × 0.4 × 2 = 400 kr. Lifetime = 1 ÷ (1 − 0.5) = 2 years. LTV = 800 kr.",
+      explain: "Yearly gross profit = 500 × 0.4 × 2 = €400. Lifetime = 1 ÷ (1 − 0.5) = 2 years. LTV = €800.",
     },
     {
       q: "Why should LTV be calculated on gross profit rather than revenue?",
@@ -111,16 +111,16 @@ export default {
       explain: "Cohort analysis reveals quality, not just quantity, of the customers a campaign brings.",
     },
     {
-      q: "Monthly gross profit per customer is 100 kr and CAC is 700 kr. What is the CAC payback period?",
+      q: "Monthly gross profit per customer is €100 and CAC is €700. What is the CAC payback period?",
       options: ["0.7 months", "7 months", "70 months", "1 month"],
       answer: 1,
       explain: "700 ÷ 100 = 7 months to earn back the acquisition cost.",
     },
     {
-      q: "A subscription has 5% monthly churn and 150 kr monthly gross profit per subscriber. What is the simple LTV?",
-      options: ["750 kr", "1,500 kr", "3,000 kr", "7,500 kr"],
+      q: "A subscription has 5% monthly churn and €150 monthly gross profit per subscriber. What is the simple LTV?",
+      options: ["€750", "€1,500", "€3,000", "€7,500"],
       answer: 2,
-      explain: "LTV = 150 ÷ 0.05 = 3,000 kr.",
+      explain: "LTV = 150 ÷ 0.05 = €3,000.",
     },
     {
       q: "How can you tell Google Ads that new customers matter more than returning ones?",

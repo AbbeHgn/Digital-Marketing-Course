@@ -9,7 +9,7 @@ export default {
 <h2>Why email works</h2>
 <ul>
   <li><strong>You own it.</strong> No algorithm decides whether your subscribers see your message (as long as you stay out of spam). If a social platform changes, your email list stays.</li>
-  <li><strong>It is cheap per message.</strong> Sending to 10,000 people might cost a few hundred kronor a month in tool fees.</li>
+  <li><strong>It is cheap per message.</strong> Sending to 10,000 people might cost a few hundred euros a month in tool fees.</li>
   <li><strong>It is personal and direct.</strong> The inbox is a private space people check every day.</li>
   <li><strong>It converts.</strong> Subscribers already know you, so email often has one of the highest conversion rates of all channels.</li>
   <li><strong>It automates.</strong> Once set up, welcome series and cart reminders run by themselves.</li>

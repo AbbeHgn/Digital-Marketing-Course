@@ -11,11 +11,11 @@ export default {
 <div class="card">
   <p><strong>Company:</strong> Nordvik Outdoor, a Swedish webshop selling outdoor clothing and gear. Founded 2019.</p>
   <ul>
-    <li>Revenue: about 3 million kr a month. Average order value 1,100 kr. Gross margin 48% after shipping and fees.</li>
-    <li>Marketing budget: 450,000 kr a month. Google Ads (search, Shopping, Performance Max) 200,000 kr. Meta 150,000 kr. TikTok 40,000 kr. Influencers 40,000 kr. Email tool 20,000 kr.</li>
+    <li>Revenue: about €3 million a month. Average order value €1,100. Gross margin 48% after shipping and fees.</li>
+    <li>Marketing budget: €450,000 a month. Google Ads (search, Shopping, Performance Max) €200,000. Meta €150,000. TikTok €40,000. Influencers €40,000. Email tool €20,000.</li>
     <li>Customers: 55% of orders from returning customers. Strong seasonality: autumn and pre-Christmas peaks.</li>
     <li>Tracking: GA4 and the Meta pixel installed via the Shopify apps. Basic consent mode. No enhanced conversions, no Conversions API, no server-side tagging.</li>
-    <li>The problem: platforms together claim 1.6 times more sales than Shopify records. The CEO wants to know "which channels actually work" and whether to raise the budget to 600,000 kr for the autumn season.</li>
+    <li>The problem: platforms together claim 1.6 times more sales than Shopify records. The CEO wants to know "which channels actually work" and whether to raise the budget to €600,000 for the autumn season.</li>
   </ul>
 </div>
 
@@ -27,7 +27,7 @@ export default {
   <li><strong>Attribution approach.</strong> Which attribution model and windows to use for daily work, and how you will explain the gap between platform numbers and Shopify.</li>
   <li><strong>One incrementality test design.</strong> Choose the channel to test first and justify it. Describe: the question, method (lift study or geo test), test and control groups, duration, primary metric, minimum effect you want to detect, and what you will do with each possible result.</li>
   <li><strong>MMM roadmap.</strong> When and how Nordvik could start with marketing mix modelling, what data to collect now, and which tool or partner.</li>
-  <li><strong>The budget question.</strong> Your recommendation on raising spend to 600,000 kr, and how you will measure whether the extra 150,000 kr pays off (hint: marginal returns, and a holdout or geo split for the increase).</li>
+  <li><strong>The budget question.</strong> Your recommendation on raising spend to €600,000, and how you will measure whether the extra €150,000 pays off (hint: marginal returns, and a holdout or geo split for the increase).</li>
   <li><strong>Reporting.</strong> Sketch a monthly report with the three layers: business results, channel contribution, operational metrics.</li>
 </ol>
 
@@ -73,7 +73,7 @@ export default {
       explain: "Server-side events with good match quality recover lost conversions and improve delivery.",
     },
     {
-      q: "How should you measure whether raising the budget from 450,000 to 600,000 kr pays off?",
+      q: "How should you measure whether raising the budget from 450,000 to €600,000 pays off?",
       options: [
         "Check whether platform ROAS stays the same",
         "Look at the marginal return of the extra spend, ideally with a geo split or holdout on the increase, against total sales",
@@ -81,7 +81,7 @@ export default {
         "Count impressions",
       ],
       answer: 1,
-      explain: "The question is what the extra 150,000 kr adds, which needs marginal and incremental measurement.",
+      explain: "The question is what the extra €150,000 adds, which needs marginal and incremental measurement.",
     },
     {
       q: "Why is MER a good north-star efficiency metric for Nordvik?",

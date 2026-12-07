@@ -22,11 +22,11 @@ export default {
 <p>A useful finding from effectiveness research (also from Binet and Field): brands whose <strong>share of voice</strong> (share of category advertising) is above their <strong>share of market</strong> tend to grow, and those below tend to shrink. "Excess share of voice" is a classic argument for brand investment.</p>
 
 <h2>Objective and task: a worked example</h2>
-<p>Goal: 12,000 new customers next year. Last year new-customer CAC was 520 kr, but you expect it to rise as you scale (marginal returns). Plan:</p>
+<p>Goal: 12,000 new customers next year. Last year new-customer CAC was €520, but you expect it to rise as you scale (marginal returns). Plan:</p>
 <ol>
-  <li>Split the goal by channel based on capacity: search can likely deliver 5,000 at about 400 kr, paid social 5,000 at about 600 kr, creators and other channels 2,000 at about 750 kr.</li>
-  <li>Budget = 5,000 × 400 + 5,000 × 600 + 2,000 × 750 = 2.0 + 3.0 + 1.5 = <strong>6.5 million kr</strong>.</li>
-  <li>Check against unit economics: average CAC 542 kr vs LTV on contribution of 1,800 kr: about 3.3:1, payback within the CFO's limit? If not, adjust the goal or the plan.</li>
+  <li>Split the goal by channel based on capacity: search can likely deliver 5,000 at about €400, paid social 5,000 at about €600, creators and other channels 2,000 at about €750.</li>
+  <li>Budget = 5,000 × 400 + 5,000 × 600 + 2,000 × 750 = 2.0 + 3.0 + 1.5 = <strong>€6.5 million</strong>.</li>
+  <li>Check against unit economics: average CAC €542 vs LTV on contribution of €1,800: about 3.3:1, payback within the CFO's limit? If not, adjust the goal or the plan.</li>
   <li>Add brand-building budget and a test budget on top, with their own goals (share of search, brand lift).</li>
 </ol>
 
@@ -46,13 +46,13 @@ export default {
 <table>
   <thead><tr><th>Scenario</th><th>Assumption</th><th>New customers</th><th>Revenue</th></tr></thead>
   <tbody>
-    <tr><td>Conservative</td><td>CAC +20% above plan, conversion flat</td><td>10,000</td><td>48 M kr</td></tr>
-    <tr><td>Expected</td><td>Plan assumptions</td><td>12,000</td><td>53 M kr</td></tr>
-    <tr><td>Ambitious</td><td>CRO wins and strong creative, CAC −10%</td><td>13,500</td><td>57 M kr</td></tr>
+    <tr><td>Conservative</td><td>CAC +20% above plan, conversion flat</td><td>10,000</td><td>€48M</td></tr>
+    <tr><td>Expected</td><td>Plan assumptions</td><td>12,000</td><td>€53M</td></tr>
+    <tr><td>Ambitious</td><td>CRO wins and strong creative, CAC −10%</td><td>13,500</td><td>€57M</td></tr>
   </tbody>
 </table>
 </div>
-<p>Then agree <strong>triggers</strong>: "If CAC is above 650 kr for two consecutive months, we cut social spend by 20% and review." This builds trust because leadership knows what you will do if things go off plan.</p>
+<p>Then agree <strong>triggers</strong>: "If CAC is above €650 for two consecutive months, we cut social spend by 20% and review." This builds trust because leadership knows what you will do if things go off plan.</p>
 
 <div class="callout key">
   <p class="callout-title">Key idea</p>
@@ -61,9 +61,9 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>The CEO asks: "If we double the marketing budget from 4 to 8 million kr, will we double sales from marketing?" How do you answer?</p>
+  <p>The CEO asks: "If we double the marketing budget from 4 to €8 million, will we double sales from marketing?" How do you answer?</p>
   <details><summary>Show an expert answer</summary>
-  <p>Almost certainly not. Because of diminishing returns, the extra 4 million kr will bring fewer customers per krona than the first 4 million. Use response curves (from step tests, platform planners or an MMM) to estimate the marginal CAC of the extra spend, and check it against LTV and payback. A realistic answer might be "about 50 to 70% more marketing-driven sales, with new-customer CAC rising from 520 to about 700 kr", plus scenarios. Suggest increasing in stages, with geo tests on the increase, and investing part of it in brand building and CRO, which raise the curve itself.</p>
+  <p>Almost certainly not. Because of diminishing returns, the extra €4 million will bring fewer customers per euro than the first 4 million. Use response curves (from step tests, platform planners or an MMM) to estimate the marginal CAC of the extra spend, and check it against LTV and payback. A realistic answer might be "about 50 to 70% more marketing-driven sales, with new-customer CAC rising from 520 to about €700", plus scenarios. Suggest increasing in stages, with geo tests on the increase, and investing part of it in brand building and CRO, which raise the curve itself.</p>
   </details>
 </div>
 
@@ -88,10 +88,10 @@ export default {
       explain: "It ties spend to past results rather than future opportunities.",
     },
     {
-      q: "You need 4,000 new customers at an expected CAC of 500 kr. What is the acquisition budget?",
-      options: ["200,000 kr", "2,000,000 kr", "4,500 kr", "20,000,000 kr"],
+      q: "You need 4,000 new customers at an expected CAC of €500. What is the acquisition budget?",
+      options: ["€200,000", "€2,000,000", "€4,500", "€20,000,000"],
       answer: 1,
-      explain: "4,000 × 500 = 2,000,000 kr.",
+      explain: "4,000 × 500 = €2,000,000.",
     },
     {
       q: "What does 'excess share of voice' mean?",
@@ -124,7 +124,7 @@ export default {
         "Have no effect",
       ],
       answer: 1,
-      explain: "Each extra krona reaches less responsive audiences at higher prices.",
+      explain: "Each extra euro reaches less responsive audiences at higher prices.",
     },
   ],
 };

@@ -9,11 +9,11 @@ export default {
 
 <h2>The account</h2>
 <div class="card">
-  <p><strong>Company:</strong> Hemma Ljus, a Swedish webshop selling lamps and home lighting. Average order value 1,450 kr incl. VAT. Contribution margin (after product, shipping, fees and returns) 35% of revenue excluding VAT.</p>
-  <p><strong>Monthly ad spend:</strong> 260,000 kr. Revenue from all channels has been flat for six months while spend has risen 40%.</p>
+  <p><strong>Company:</strong> Hemma Ljus, a Swedish webshop selling lamps and home lighting. Average order value €1,450 incl. VAT. Contribution margin (after product, shipping, fees and returns) 35% of revenue excluding VAT.</p>
+  <p><strong>Monthly ad spend:</strong> €260,000. Revenue from all channels has been flat for six months while spend has risen 40%.</p>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Campaign</th><th>Spend (kr)</th><th>Platform revenue incl. VAT (kr)</th><th>Platform ROAS</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Campaign</th><th>Spend (€)</th><th>Platform revenue incl. VAT (€)</th><th>Platform ROAS</th><th>Notes</th></tr></thead>
     <tbody>
       <tr><td>Google: Brand search</td><td>18,000</td><td>410,000</td><td>22.8</td><td>Few competitors bid on the brand</td></tr>
       <tr><td>Google: Performance Max (all products)</td><td>120,000</td><td>720,000</td><td>6.0</td><td>No brand exclusions. 60% of conversions from returning customers</td></tr>
@@ -33,7 +33,7 @@ export default {
   <li><strong>Plan the first 30 days:</strong> quick wins and fixes (for example brand exclusions in PMax, new customer goals, retargeting frequency, Meta consolidation, CAPI).</li>
   <li><strong>Plan days 31 to 60:</strong> creative pipeline, budget reallocation using marginal-return thinking, profit-based values.</li>
   <li><strong>Plan days 61 to 90:</strong> incrementality tests (which campaigns, what design) and how you will report MER and new-customer CAC.</li>
-  <li><strong>Budget table:</strong> show your proposed split of the 260,000 kr after 60 days, with reasons.</li>
+  <li><strong>Budget table:</strong> show your proposed split of the €260,000 after 60 days, with reasons.</li>
   <li><strong>Risks:</strong> what could go wrong, and how you will tell the client early.</li>
 </ol>
 

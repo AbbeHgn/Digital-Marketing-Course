@@ -12,7 +12,7 @@ export default {
 <table>
   <thead><tr><th>Weak (chronological)</th><th>Strong (answer first)</th></tr></thead>
   <tbody>
-    <tr><td>"We looked at the data from Q3, then ran some tests, and found several things..."</td><td>"I recommend moving 300,000 kr from retargeting to YouTube next quarter. Three reasons: retargeting's incremental ROAS is only 0.8, YouTube's geo test showed 1.9, and our share of search has fallen two quarters in a row."</td></tr>
+    <tr><td>"We looked at the data from Q3, then ran some tests, and found several things..."</td><td>"I recommend moving €300,000 from retargeting to YouTube next quarter. Three reasons: retargeting's incremental ROAS is only 0.8, YouTube's geo test showed 1.9, and our share of search has fallen two quarters in a row."</td></tr>
   </tbody>
 </table>
 </div>
@@ -34,7 +34,7 @@ export default {
 <ul>
   <li><strong>One message per chart.</strong> Write the takeaway as the chart title: "Retargeting drives far fewer extra sales than reported" beats "Retargeting performance Q3".</li>
   <li><strong>Remove clutter:</strong> fewer colours, no 3D, label directly instead of legends where possible. Highlight the one series that matters.</li>
-  <li><strong>Use business units:</strong> kronor of profit and number of customers, not CTR and CPM, for leadership.</li>
+  <li><strong>Use business units:</strong> euros of profit and number of customers, not CTR and CPM, for leadership.</li>
   <li><strong>Show uncertainty honestly:</strong> ranges, confidence and assumptions. It builds credibility.</li>
   <li><strong>Compare to something:</strong> target, last year, a control group or a benchmark.</li>
 </ul>
@@ -69,9 +69,9 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>You have 10 minutes with the CFO to ask for 1.2 million kr more for next year's marketing. Outline how you would structure the conversation.</p>
+  <p>You have 10 minutes with the CFO to ask for €1.2 million more for next year's marketing. Outline how you would structure the conversation.</p>
   <details><summary>Show an expert answer</summary>
-  <p>Open with the ask and the return: "I'm asking for 1.2 million kr more, expected to bring 2,000 to 2,600 extra new customers and 1.4 to 2.1 million kr in contribution over 18 months, with payback within 9 months." Then the why now: rising CAC on current channels, evidence from tests on the new channel, competitor share of voice. Then the plan to limit risk: release the money in two stages, with a geo test on the first 400,000 kr and a clear decision point after one quarter. Show the unit economics behind the numbers on one page, and finish with what happens if you do nothing. Pre-wire the CFO's team with the model beforehand.</p>
+  <p>Open with the ask and the return: "I'm asking for €1.2 million more, expected to bring 2,000 to 2,600 extra new customers and 1.4 to €2.1 million in contribution over 18 months, with payback within 9 months." Then the why now: rising CAC on current channels, evidence from tests on the new channel, competitor share of voice. Then the plan to limit risk: release the money in two stages, with a geo test on the first €400,000 and a clear decision point after one quarter. Show the unit economics behind the numbers on one page, and finish with what happens if you do nothing. Pre-wire the CFO's team with the model beforehand.</p>
   </details>
 </div>
 

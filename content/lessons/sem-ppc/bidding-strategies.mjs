@@ -43,16 +43,16 @@ export default {
 <h2>Setting a sensible target</h2>
 <p>Work backwards from the business numbers you learned in Module 1:</p>
 <ul>
-  <li>A plumber earns on average 2,000 kr profit per job. One in two leads becomes a job. So a lead is worth 1,000 kr, and a target CPA of 400 to 600 kr leaves healthy profit.</li>
+  <li>A plumber earns on average €2,000 profit per job. One in two leads becomes a job. So a lead is worth €1,000, and a target CPA of 400 to €600 leaves healthy profit.</li>
   <li>A webshop has a 40% gross margin. To break even on ads, ROAS must be at least 1 / 0.40 = 2.5 (250%). A target ROAS of 400% leaves room for profit.</li>
 </ul>
-<p>When you switch strategy or target, start close to your current actual results, then move gradually (10 to 20% at a time). An unrealistic target ("CPA 50 kr when you are paying 300 kr today") makes Google stop showing your ads.</p>
+<p>When you switch strategy or target, start close to your current actual results, then move gradually (10 to 20% at a time). An unrealistic target ("CPA €50 when you are paying €300 today") makes Google stop showing your ads.</p>
 
 <h2>The learning period</h2>
 <p>After a new Smart Bidding strategy starts, or after a big change, the campaign enters a <strong>learning</strong> phase while the algorithm gathers data. Results can wobble for about a week. Avoid many changes in a row: each one makes it harder to see what worked.</p>
 
 <h2>Value-based bidding</h2>
-<p>Not every conversion is worth the same. A lead for a 50,000 kr kitchen renovation is worth more than one for a 2,000 kr tap repair. Advanced advertisers give conversions different <strong>values</strong> (or import the real sales value from their CRM) so Google bids more for the valuable ones. Google is pushing hard in this direction, and it is a great topic to understand for job interviews.</p>
+<p>Not every conversion is worth the same. A lead for a €50,000 kitchen renovation is worth more than one for a €2,000 tap repair. Advanced advertisers give conversions different <strong>values</strong> (or import the real sales value from their CRM) so Google bids more for the valuable ones. Google is pushing hard in this direction, and it is a great topic to understand for job interviews.</p>
 
 <div class="callout warn">
   <p class="callout-title">Watch out</p>

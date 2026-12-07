@@ -35,7 +35,7 @@ export default {
 </ul>
 
 <h2>Marketing mix modelling (MMM)</h2>
-<p><strong>Marketing mix modelling</strong> uses statistics on two to three years of weekly data (spend per channel, sales, prices, seasonality, competitors, weather and more) to estimate how much each channel contributed and where the next kronor should go. It needs no cookies or user tracking. Open-source tools like Google's <strong>Meridian</strong> and Meta's <strong>Robyn</strong> have made it accessible to more companies, though it still needs analytical skill and good data.</p>
+<p><strong>Marketing mix modelling</strong> uses statistics on two to three years of weekly data (spend per channel, sales, prices, seasonality, competitors, weather and more) to estimate how much each channel contributed and where the next euros should go. It needs no cookies or user tracking. Open-source tools like Google's <strong>Meridian</strong> and Meta's <strong>Robyn</strong> have made it accessible to more companies, though it still needs analytical skill and good data.</p>
 
 <div class="callout tip">
   <p class="callout-title">Pro tip</p>

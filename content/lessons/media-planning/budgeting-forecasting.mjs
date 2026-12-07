@@ -27,7 +27,7 @@ export default {
 <h2>Working backwards: the forecast</h2>
 <p>You did this in earlier projects. A media forecast chains assumptions per channel:</p>
 <p><strong>Budget → impressions (via CPM) → clicks (via CTR) → conversions (via conversion rate) → revenue (via order value)</strong></p>
-<p>Example for a 100,000 kr social campaign: CPM 80 kr → 1,250,000 impressions; CTR 0.9% → 11,250 clicks; conversion rate 2.5% → about 281 sales; average order 650 kr → about 183,000 kr revenue; ROAS ≈ 1.8.</p>
+<p>Example for a €100,000 social campaign: CPM €80 → 1,250,000 impressions; CTR 0.9% → 11,250 clicks; conversion rate 2.5% → about 281 sales; average order €650 → about €183,000 revenue; ROAS ≈ 1.8.</p>
 
 <div data-widget="metrics-calculator"></div>
 
@@ -37,9 +37,9 @@ export default {
 <table>
   <thead><tr><th>Scenario</th><th>CTR</th><th>Conv. rate</th><th>Sales</th><th>CPA</th></tr></thead>
   <tbody>
-    <tr><td>Conservative</td><td>0.7%</td><td>2.0%</td><td>175</td><td>571 kr</td></tr>
-    <tr><td>Expected</td><td>0.9%</td><td>2.5%</td><td>281</td><td>356 kr</td></tr>
-    <tr><td>Optimistic</td><td>1.1%</td><td>3.0%</td><td>413</td><td>242 kr</td></tr>
+    <tr><td>Conservative</td><td>0.7%</td><td>2.0%</td><td>175</td><td>€571</td></tr>
+    <tr><td>Expected</td><td>0.9%</td><td>2.5%</td><td>281</td><td>€356</td></tr>
+    <tr><td>Optimistic</td><td>1.1%</td><td>3.0%</td><td>413</td><td>€242</td></tr>
   </tbody>
 </table>
 </div>
@@ -47,7 +47,7 @@ export default {
 
 <div class="callout key">
   <p class="callout-title">Key idea: diminishing returns</p>
-  <p>Doubling a budget rarely doubles results. The first kronor reach the most interested people cheaply; later kronor reach less interested people at higher cost. Every channel has a point where extra spend brings less and less. Good planners spread budget to where the <strong>next</strong> kronor works hardest.</p>
+  <p>Doubling a budget rarely doubles results. The first euros reach the most interested people cheaply; later euros reach less interested people at higher cost. Every channel has a point where extra spend brings less and less. Good planners spread budget to where the <strong>next</strong> euros works hardest.</p>
 </div>
 
 <h2>Flighting and phasing: when to spend</h2>
@@ -90,7 +90,7 @@ export default {
       q: "What does diminishing returns mean in media?",
       options: [
         "Results always double when budget doubles",
-        "Each extra kronor tends to bring less result than the one before",
+        "Each extra euros tends to bring less result than the one before",
         "Ads stop working after one day",
         "Prices fall over time",
       ],

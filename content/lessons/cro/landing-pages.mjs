@@ -7,14 +7,14 @@ export default {
 <p class="lead">A <strong>landing page</strong> is the page someone arrives on after clicking an ad, email or link. Its only job is to get them to take one action. Great landing pages can convert several times better than sending people to a generic homepage. This lesson shows you the anatomy of a page that works.</p>
 
 <h2>Message match</h2>
-<p>The first rule: the landing page must continue the conversation the ad started. If the ad says "Winter bike service from 495 kr", the page headline should say the same thing, with the same offer and similar visuals. When people land on a page that does not match, they feel lost and leave. This is called <strong>message match</strong>, and it also improves Google Ads Quality Score.</p>
+<p>The first rule: the landing page must continue the conversation the ad started. If the ad says "Winter bike service from €495", the page headline should say the same thing, with the same offer and similar visuals. When people land on a page that does not match, they feel lost and leave. This is called <strong>message match</strong>, and it also improves Google Ads Quality Score.</p>
 
 <h2>The anatomy of a landing page</h2>
 <h3>1. Above the fold (the hero section)</h3>
 <p>The part visible without scrolling must answer three questions in about five seconds: <strong>What is this? What do I get? What should I do?</strong></p>
 <ul>
   <li><strong>Headline:</strong> the main benefit, clear and specific. "Get your bike back serviced the same day."</li>
-  <li><strong>Subheadline:</strong> adds detail. "Full service from 495 kr in central Uppsala. Book online in 60 seconds."</li>
+  <li><strong>Subheadline:</strong> adds detail. "Full service from €495 in central Uppsala. Book online in 60 seconds."</li>
   <li><strong>Hero image or video:</strong> shows the product or the result, ideally real photos.</li>
   <li><strong>Call to action (CTA) button:</strong> one clear action. "Book a service time".</li>
   <li><strong>Trust signal:</strong> star rating, customer count or a recognisable logo.</li>

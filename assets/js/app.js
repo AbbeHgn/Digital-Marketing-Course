@@ -240,11 +240,11 @@ function initWidgets() {
       <h3>🧮 Try it: campaign calculator</h3>
       <p class="muted small">Change the numbers and watch the metrics update.</p>
       <div class="widget-grid">
-        <label>Ad spend (kr)<input type="number" min="0" name="cost" value="5000"></label>
+        <label>Ad spend (€)<input type="number" min="0" name="cost" value="5000"></label>
         <label>Impressions<input type="number" min="0" name="imp" value="200000"></label>
         <label>Clicks<input type="number" min="0" name="clicks" value="2000"></label>
         <label>Conversions<input type="number" min="0" name="conv" value="50"></label>
-        <label>Avg. order value (kr)<input type="number" min="0" name="aov" value="400"></label>
+        <label>Avg. order value (€)<input type="number" min="0" name="aov" value="400"></label>
       </div>
       <div class="widget-out" aria-live="polite"></div>`;
     const out = $(".widget-out", el);
@@ -253,11 +253,11 @@ function initWidgets() {
       const v = Object.fromEntries($$("input", el).map((i) => [i.name, parseFloat(i.value) || 0]));
       const rows = [
         ["CTR", f((v.clicks / v.imp) * 100) + "%"],
-        ["CPC", f(v.cost / v.clicks) + " kr"],
-        ["CPM", f((v.cost / v.imp) * 1000) + " kr"],
+        ["CPC", "€" + f(v.cost / v.clicks)],
+        ["CPM", "€" + f((v.cost / v.imp) * 1000)],
         ["Conv. rate", f((v.conv / v.clicks) * 100) + "%"],
-        ["CPA", f(v.cost / v.conv) + " kr"],
-        ["Revenue", f(v.conv * v.aov, 0) + " kr"],
+        ["CPA", "€" + f(v.cost / v.conv)],
+        ["Revenue", "€" + f(v.conv * v.aov, 0)],
         ["ROAS", f((v.conv * v.aov) / v.cost) + "x"],
       ];
       out.innerHTML = rows.map(([k, val]) => `<div><strong>${val}</strong><span>${k}</span></div>`).join("");
@@ -304,8 +304,8 @@ function initWidgets() {
       <h3>🔎 Try it: Google result preview</h3>
       <p class="muted small">Write a title tag and meta description and see roughly how they would look in Google.</p>
       <div class="widget-grid widget-grid-wide">
-        <label>Title tag <span data-count="title"></span><input type="text" name="title" value="Bike Service in Uppsala from 495 kr | Cykelverkstan"></label>
-        <label>Meta description <span data-count="desc"></span><textarea name="desc" rows="3">Fast, friendly bike repairs in central Uppsala. Full service from 495 kr, most bikes ready the same day. Book online in under a minute.</textarea></label>
+        <label>Title tag <span data-count="title"></span><input type="text" name="title" value="Bike Service in Uppsala from €495 | Cykelverkstan"></label>
+        <label>Meta description <span data-count="desc"></span><textarea name="desc" rows="3">Fast, friendly bike repairs in central Uppsala. Full service from €495, most bikes ready the same day. Book online in under a minute.</textarea></label>
         <label>URL<input type="text" name="url" value="cykelverkstan.se › bike-service"></label>
       </div>
       <div class="serp-card"><span class="serp-url"></span><span class="serp-title"></span><span class="serp-desc"></span></div>`;
@@ -386,7 +386,7 @@ function initExpertWidgets() {
     const select = (i) => `<label>Touch ${i + 1}${i === 0 ? " (first)" : i === 3 ? " (last)" : ""}<select name="t${i}">${channels.map((c) => `<option${c === defaults[i] ? " selected" : ""}>${c}</option>`).join("")}</select></label>`;
     el.innerHTML = `
       <h3>🧭 Try it: attribution model comparison</h3>
-      <p class="muted small">A customer touched four channels before buying for 1,000 kr. Change the path and see how much credit each model gives each channel.</p>
+      <p class="muted small">A customer touched four channels before buying for €1,000. Change the path and see how much credit each model gives each channel.</p>
       <div class="widget-grid">${[0, 1, 2, 3].map(select).join("")}<label>Days between touches<input type="number" name="gap" min="1" max="30" value="3"></label></div>
       <div class="table-wrap"><table class="attr-table"><thead></thead><tbody></tbody></table></div>
       <p class="muted small">Time decay uses a 7-day half-life, like Google's old model. Data-driven attribution is not shown because it needs thousands of real paths to learn from.</p>`;
@@ -408,7 +408,7 @@ function initExpertWidgets() {
       const credit = (w) => Object.fromEntries(uniq.map((c) => [c, path.reduce((a, p, i) => a + (p === c ? w[i] : 0), 0)]));
       $("thead", el).innerHTML = `<tr><th>Channel</th>${Object.keys(models).map((m) => `<th>${m}</th>`).join("")}</tr>`;
       const cr = Object.fromEntries(Object.entries(models).map(([k, w]) => [k, credit(w)]));
-      $("tbody", el).innerHTML = uniq.map((c) => `<tr><td><strong>${c}</strong></td>${Object.keys(models).map((m) => `<td>${fmt(cr[m][c] * 1000, 0)} kr</td>`).join("")}</tr>`).join("");
+      $("tbody", el).innerHTML = uniq.map((c) => `<tr><td><strong>${c}</strong></td>${Object.keys(models).map((m) => `<td>€${fmt(cr[m][c] * 1000, 0)}</td>`).join("")}</tr>`).join("");
     };
     el.addEventListener("input", calc);
     el.addEventListener("change", calc);
@@ -424,8 +424,8 @@ function initExpertWidgets() {
       <div class="widget-grid">
         <label>Test group conversions<input type="number" min="0" name="test" value="1300"></label>
         <label>Control group conversions (scaled)<input type="number" min="0" name="ctrl" value="1000"></label>
-        <label>Ad spend in test (kr)<input type="number" min="0" name="spend" value="150000"></label>
-        <label>Avg. order value (kr)<input type="number" min="0" name="aov" value="800"></label>
+        <label>Ad spend in test (€)<input type="number" min="0" name="spend" value="150000"></label>
+        <label>Avg. order value (€)<input type="number" min="0" name="aov" value="800"></label>
         <label>Conversions the platform reported<input type="number" min="0" name="reported" value="700"></label>
       </div>
       <div class="widget-out" aria-live="polite"></div>
@@ -439,7 +439,7 @@ function initExpertWidgets() {
       $(".widget-out", el).innerHTML = tiles([
         ["Lift", fmt(lift * 100, 1) + "%"],
         ["Incremental conversions", fmt(inc, 0)],
-        ["Incremental CPA", inc > 0 ? fmt(v.spend / inc, 0) + " kr" : "–"],
+        ["Incremental CPA", inc > 0 ? "€" + fmt(v.spend / inc, 0) : "–"],
         ["iROAS", fmt(iroas) + "x"],
         ["Platform-reported ROAS", fmt(proas) + "x"],
         ["Incrementality factor", v.reported > 0 ? fmt(inc / v.reported) : "–"],
@@ -457,7 +457,7 @@ function initExpertWidgets() {
     el.className = "widget";
     el.innerHTML = `
       <h3>📈 Try it: diminishing returns</h3>
-      <p class="muted small">This channel's revenue follows an S-shaped saturation curve, like the curves a marketing mix model estimates. Drag the monthly spend and compare average ROAS with marginal ROAS (the return on the next 1,000 kr).</p>
+      <p class="muted small">This channel's revenue follows an S-shaped saturation curve, like the curves a marketing mix model estimates. Drag the monthly spend and compare average ROAS with marginal ROAS (the return on the next €1,000).</p>
       <label class="range-label">Monthly spend: <strong data-spend></strong><input type="range" name="spend" min="0" max="400000" step="5000" value="100000"></label>
       <svg class="curve" viewBox="0 0 400 180" aria-hidden="true"><path class="curve-line"/><line class="curve-x"/><circle class="curve-dot" r="5"/></svg>
       <div class="widget-out" aria-live="polite"></div>
@@ -472,21 +472,21 @@ function initExpertWidgets() {
       const s = vals(el).spend;
       const r = rev(s);
       const marginal = (rev(s + 1000) - r) / 1000;
-      $("[data-spend]", el).textContent = fmt(s, 0) + " kr";
+      $("[data-spend]", el).textContent = "€" + fmt(s, 0);
       const dot = $(".curve-dot", el);
       dot.setAttribute("cx", X(s)); dot.setAttribute("cy", Y(r));
       const line = $(".curve-x", el);
       line.setAttribute("x1", X(s)); line.setAttribute("x2", X(s)); line.setAttribute("y1", 0); line.setAttribute("y2", 180);
       $(".widget-out", el).innerHTML = tiles([
-        ["Revenue from channel", fmt(r, 0) + " kr"],
+        ["Revenue from channel", "€" + fmt(r, 0)],
         ["Average ROAS", s ? fmt(r / s) + "x" : "–"],
         ["Marginal ROAS", fmt(marginal) + "x"],
       ]);
       $(".ab-verdict", el).textContent = marginal < 1
-        ? "⚠️ The next 1,000 kr returns less than 1,000 kr in revenue. You are past the point where extra spend pays for itself, even though the average ROAS still looks fine."
+        ? "⚠️ The next €1,000 returns less than €1,000 in revenue. You are past the point where extra spend pays for itself, even though the average ROAS still looks fine."
         : marginal > r / Math.max(s, 1)
           ? "📈 Marginal ROAS is above average ROAS: the channel is still warming up, more spend is getting more efficient."
-          : "✅ Extra spend still returns more than it costs, but each extra krona works a little less hard than the last.";
+          : "✅ Extra spend still returns more than it costs, but each extra euro works a little less hard than the last.";
     };
     el.addEventListener("input", calc);
     calc();
@@ -504,9 +504,9 @@ function initExpertWidgets() {
     ];
     el.innerHTML = `
       <h3>🏷️ Try it: the ad auction</h3>
-      <p class="muted small">A simplified search auction for one keyword. Ad Rank = max bid × quality score. You pay just enough to beat the advertiser below you: (their Ad Rank ÷ your quality score) + 0.01 kr. Real auctions add more signals, thresholds and context, but the logic is the same.</p>
+      <p class="muted small">A simplified search auction for one keyword. Ad Rank = max bid × quality score. You pay just enough to beat the advertiser below you: (their Ad Rank ÷ your quality score) + €0.01. Real auctions add more signals, thresholds and context, but the logic is the same.</p>
       <div class="widget-grid">
-        <label>Your max CPC (kr)<input type="number" min="0" step="0.5" name="bid" value="14"></label>
+        <label>Your max CPC (€)<input type="number" min="0" step="0.5" name="bid" value="14"></label>
         <label>Your quality score (1–10)<input type="number" min="1" max="10" name="q" value="6"></label>
       </div>
       <div class="table-wrap"><table class="attr-table"><thead><tr><th>Position</th><th>Advertiser</th><th>Max CPC</th><th>Quality</th><th>Ad Rank</th><th>Actual CPC</th></tr></thead><tbody></tbody></table></div>
@@ -523,13 +523,13 @@ function initExpertWidgets() {
       });
       $("tbody", el).innerHTML = all.map((a) => {
         const pos = shown.indexOf(a);
-        return `<tr${a.you ? ' class="is-you"' : ""}><td>${pos >= 0 ? pos + 1 : "not shown"}</td><td><strong>${a.name}</strong></td><td>${fmt(a.bid)} kr</td><td>${a.q}</td><td>${fmt(a.rank, 1)}</td><td>${pos >= 0 ? fmt(a.cpc) + " kr" : "–"}</td></tr>`;
+        return `<tr${a.you ? ' class="is-you"' : ""}><td>${pos >= 0 ? pos + 1 : "not shown"}</td><td><strong>${a.name}</strong></td><td>€${fmt(a.bid)}</td><td>${a.q}</td><td>${fmt(a.rank, 1)}</td><td>${pos >= 0 ? "€" + fmt(a.cpc) : "–"}</td></tr>`;
       }).join("");
       const me = all.find((a) => a.you);
       const pos = shown.indexOf(me);
       $(".ab-verdict", el).textContent = pos < 0
         ? "Your ad does not show. Raise your bid or, often cheaper, raise quality (relevance, expected CTR, landing page)."
-        : `You are in position ${pos + 1} and pay ${fmt(me.cpc)} kr per click, ${me.bid > 0 ? fmt((1 - me.cpc / me.bid) * 100, 0) : 0}% below your max bid. Try raising quality score by 2 and watch the price fall.`;
+        : `You are in position ${pos + 1} and pay €${fmt(me.cpc)} per click, ${me.bid > 0 ? fmt((1 - me.cpc / me.bid) * 100, 0) : 0}% below your max bid. Try raising quality score by 2 and watch the price fall.`;
     };
     el.addEventListener("input", calc);
     calc();
@@ -540,7 +540,7 @@ function initExpertWidgets() {
     el.className = "widget";
     el.innerHTML = `
       <h3>⚖️ Try it: split a budget between two channels</h3>
-      <p class="muted small">You have 200,000 kr a month for Search and Social. Each has its own diminishing-returns curve. Move the slider to find the split that brings the most gross profit (revenue × 45% margin − ad spend).</p>
+      <p class="muted small">You have €200,000 a month for Search and Social. Each has its own diminishing-returns curve. Move the slider to find the split that brings the most gross profit (revenue × 45% margin − ad spend).</p>
       <label class="range-label">Share to Search: <strong data-share></strong><input type="range" name="share" min="0" max="100" step="5" value="80"></label>
       <div class="widget-out" aria-live="polite"></div>
       <p class="ab-verdict small"></p>`;
@@ -555,19 +555,19 @@ function initExpertWidgets() {
       const sh = vals(el).share / 100;
       const a = TOTAL * sh, b = TOTAL - a;
       const mS = (search(a + 1000) - search(a)) / 1000, mF = (social(b + 1000) - social(b)) / 1000;
-      $("[data-share]", el).textContent = `${Math.round(sh * 100)}% (${fmt(a, 0)} kr) · Social ${Math.round((1 - sh) * 100)}% (${fmt(b, 0)} kr)`;
+      $("[data-share]", el).textContent = `${Math.round(sh * 100)}% (€${fmt(a, 0)}) · Social ${Math.round((1 - sh) * 100)}% (€${fmt(b, 0)})`;
       $(".widget-out", el).innerHTML = tiles([
-        ["Search revenue", fmt(search(a), 0) + " kr"],
-        ["Social revenue", fmt(social(b), 0) + " kr"],
+        ["Search revenue", "€" + fmt(search(a), 0)],
+        ["Social revenue", "€" + fmt(social(b), 0)],
         ["Blended ROAS", fmt((search(a) + social(b)) / TOTAL) + "x"],
-        ["Gross profit after ads", fmt(profit(sh), 0) + " kr"],
+        ["Gross profit after ads", "€" + fmt(profit(sh), 0)],
         ["Marginal ROAS Search", fmt(mS) + "x"],
         ["Marginal ROAS Social", fmt(mF) + "x"],
       ]);
       const gap = bestP - profit(sh);
       $(".ab-verdict", el).textContent = gap < 1500
         ? "✅ Close to the best split. Notice the two marginal ROAS numbers are now roughly equal: that is the signal you are near the optimum."
-        : `Profit could be about ${fmt(gap, 0)} kr higher. Move budget toward the channel with the higher marginal ROAS.`;
+        : `Profit could be about €${fmt(gap, 0)} higher. Move budget toward the channel with the higher marginal ROAS.`;
     };
     el.addEventListener("input", calc);
     calc();
@@ -652,9 +652,9 @@ function initExpertWidgets() {
       <h3>🧾 Try it: unit economics of one order</h3>
       <p class="muted small">Prices include 25% VAT. Returned orders are refunded, 70% of returned items can be resold, and return shipping costs the same as outbound. See what one order really earns, and how much you can pay to get it.</p>
       <div class="widget-grid">
-        <label>Price incl. VAT (kr)<input type="number" min="0" name="price" value="899"></label>
-        <label>Product cost (kr)<input type="number" min="0" name="cogs" value="260"></label>
-        <label>Shipping + packaging (kr)<input type="number" min="0" name="ship" value="69"></label>
+        <label>Price incl. VAT (€)<input type="number" min="0" name="price" value="899"></label>
+        <label>Product cost (€)<input type="number" min="0" name="cogs" value="260"></label>
+        <label>Shipping + packaging (€)<input type="number" min="0" name="ship" value="69"></label>
         <label>Payment fee (%)<input type="number" min="0" step="0.1" name="fee" value="2.5"></label>
         <label>Return rate (%)<input type="number" min="0" max="90" name="ret" value="8"></label>
         <label>Average discount (%)<input type="number" min="0" max="90" name="disc" value="5"></label>
@@ -671,10 +671,10 @@ function initExpertWidgets() {
       const contribution = (1 - r) * net - fee - v.cogs + r * v.cogs * 0.7 - v.ship * (1 + r);
       const margin = contribution / net;
       $(".widget-out", el).innerHTML = tiles([
-        ["Revenue ex VAT", fmt(net, 0) + " kr"],
-        ["Contribution per order", fmt(contribution, 0) + " kr"],
+        ["Revenue ex VAT", "€" + fmt(net, 0)],
+        ["Contribution per order", "€" + fmt(contribution, 0)],
         ["Contribution margin", fmt(margin * 100, 1) + "%"],
-        ["Break-even CPA", fmt(contribution, 0) + " kr"],
+        ["Break-even CPA", "€" + fmt(contribution, 0)],
         ["Break-even ROAS (ex VAT)", margin > 0 ? fmt(1 / margin) + "x" : "never"],
         ["Break-even ROAS (incl VAT)", margin > 0 ? fmt(1.25 / margin) + "x" : "never"],
       ]);
@@ -695,11 +695,11 @@ function initExpertWidgets() {
       <h3>💎 Try it: lifetime value and payback</h3>
       <p class="muted small">How much is a new customer worth, and how long until they pay back what it cost to win them?</p>
       <div class="widget-grid">
-        <label>Avg. order value (kr)<input type="number" min="0" name="aov" value="600"></label>
+        <label>Avg. order value (€)<input type="number" min="0" name="aov" value="600"></label>
         <label>Gross margin (%)<input type="number" min="0" max="100" name="margin" value="45"></label>
         <label>Orders per year<input type="number" min="0" step="0.1" name="freq" value="3"></label>
         <label>Yearly retention (%)<input type="number" min="0" max="95" name="ret" value="55"></label>
-        <label>CAC: cost to acquire (kr)<input type="number" min="0" name="cac" value="450"></label>
+        <label>CAC: cost to acquire (€)<input type="number" min="0" name="cac" value="450"></label>
       </div>
       <div class="widget-out" aria-live="polite"></div>
       <p class="ab-verdict small"></p>`;
@@ -711,9 +711,9 @@ function initExpertWidgets() {
       const ratio = ltv / v.cac;
       const payback = yearProfit > 0 ? (v.cac / yearProfit) * 12 : Infinity;
       $(".widget-out", el).innerHTML = tiles([
-        ["Gross profit per year", fmt(yearProfit, 0) + " kr"],
+        ["Gross profit per year", "€" + fmt(yearProfit, 0)],
         ["Expected lifetime", fmt(1 / (1 - r), 1) + " yrs"],
-        ["LTV (gross profit)", fmt(ltv, 0) + " kr"],
+        ["LTV (gross profit)", "€" + fmt(ltv, 0)],
         ["LTV : CAC", fmt(ratio, 1) + " : 1"],
         ["CAC payback", isFinite(payback) ? fmt(payback, 1) + " months" : "never"],
       ]);

@@ -30,7 +30,7 @@ export default {
 <p>Google, Meta and most measurement vendors now describe this same loop, sometimes calling it a "measurement flywheel" or "triangulation".</p>
 
 <h2>A practical setup for a mid-sized company</h2>
-<p>You do not need a data science team to start. A realistic plan for a company spending, say, 500,000 to 2 million kr a month:</p>
+<p>You do not need a data science team to start. A realistic plan for a company spending, say, 500,000 to €2 million a month:</p>
 <ul>
   <li><strong>Foundation (month 1–2):</strong> clean conversion tracking, consent mode, enhanced conversions and server-side or CAPI for the main platforms. One "source of truth" for sales (the shop or CRM). A consistent UTM convention.</li>
   <li><strong>One north-star efficiency metric:</strong> for example <strong>MER</strong> (marketing efficiency ratio = total revenue ÷ total marketing spend) or blended CAC for new customers. It cannot be gamed by attribution settings because it uses totals.</li>
@@ -116,7 +116,7 @@ export default {
       explain: "The more money at stake and the less certain the impact, the more a test is worth.",
     },
     {
-      q: "Every platform reports stable ROAS, but total revenue per krona of marketing has dropped. What is a likely cause?",
+      q: "Every platform reports stable ROAS, but total revenue per euro of marketing has dropped. What is a likely cause?",
       options: [
         "The platforms are broken",
         "Platforms are claiming more sales that would have happened anyway, or base demand has fallen",

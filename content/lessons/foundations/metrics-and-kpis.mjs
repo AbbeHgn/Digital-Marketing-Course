@@ -37,15 +37,15 @@ export default {
 </div>
 
 <h2>A worked example</h2>
-<p>An online plant shop spends <strong>5,000 kr</strong> on a social ad campaign.</p>
+<p>An online plant shop spends <strong>€5,000</strong> on a social ad campaign.</p>
 <ul>
   <li>The ad got <strong>200,000 impressions</strong> and <strong>2,000 clicks</strong>. CTR = 2,000 / 200,000 × 100 = <strong>1%</strong>.</li>
-  <li>CPC = 5,000 / 2,000 = <strong>2.50 kr</strong> per click. CPM = 5,000 / 200,000 × 1,000 = <strong>25 kr</strong>.</li>
+  <li>CPC = 5,000 / 2,000 = <strong>€2.50</strong> per click. CPM = 5,000 / 200,000 × 1,000 = <strong>€25</strong>.</li>
   <li><strong>50 people bought</strong>. Conversion rate = 50 / 2,000 × 100 = <strong>2.5%</strong>.</li>
-  <li>CPA = 5,000 / 50 = <strong>100 kr</strong> per customer.</li>
-  <li>Each order was worth 400 kr on average, so revenue = 20,000 kr. ROAS = 20,000 / 5,000 = <strong>4</strong> (often written 4x or 400%).</li>
+  <li>CPA = 5,000 / 50 = <strong>€100</strong> per customer.</li>
+  <li>Each order was worth €400 on average, so revenue = €20,000. ROAS = 20,000 / 5,000 = <strong>4</strong> (often written 4x or 400%).</li>
 </ul>
-<p>Is that good? It depends on the profit margin. If each plant costs the shop 250 kr to buy and ship, each sale earns 150 kr before ads, but each customer cost 100 kr in ads. So the shop makes 50 kr per sale. Positive, but thin. That is why you never judge ROAS without knowing the margin.</p>
+<p>Is that good? It depends on the profit margin. If each plant costs the shop €250 to buy and ship, each sale earns €150 before ads, but each customer cost €100 in ads. So the shop makes €50 per sale. Positive, but thin. That is why you never judge ROAS without knowing the margin.</p>
 
 <div data-widget="metrics-calculator"></div>
 
@@ -54,7 +54,7 @@ export default {
 <ul>
   <li><strong>CAC</strong> (customer acquisition cost): total marketing and sales cost divided by new customers won. Like CPA, but for all marketing combined.</li>
   <li><strong>LTV or CLV</strong> (customer lifetime value): how much profit an average customer brings over the whole relationship, not just the first order.</li>
-  <li><strong>LTV:CAC ratio</strong>: if a customer is worth 3,000 kr over time and costs 1,000 kr to win, the ratio is 3:1. Many businesses aim for around 3:1, though the right number depends on the business.</li>
+  <li><strong>LTV:CAC ratio</strong>: if a customer is worth €3,000 over time and costs €1,000 to win, the ratio is 3:1. Many businesses aim for around 3:1, though the right number depends on the business.</li>
 </ul>
 <p>LTV is why a subscription company can happily lose money on the first month: they know customers stay for a long time.</p>
 
@@ -70,7 +70,7 @@ export default {
 <p>Good goals are <strong>SMART</strong>: Specific, Measurable, Achievable, Relevant and Time-bound.</p>
 <ul>
   <li>Weak: "Grow the business online."</li>
-  <li>SMART: "Get 120 online orders per month at a CPA under 150 kr by the end of June."</li>
+  <li>SMART: "Get 120 online orders per month at a CPA under €150 by the end of June."</li>
 </ul>
 
 <h2>Summary</h2>
@@ -89,13 +89,13 @@ export default {
       explain: "1,000 / 50,000 × 100 = 2%.",
     },
     {
-      q: "You spent 3,000 kr and got 30 sales. What is your CPA?",
-      options: ["10 kr", "30 kr", "100 kr", "300 kr"],
+      q: "You spent €3,000 and got 30 sales. What is your CPA?",
+      options: ["€10", "€30", "€100", "€300"],
       answer: 2,
-      explain: "CPA = cost / conversions = 3,000 / 30 = 100 kr.",
+      explain: "CPA = cost / conversions = 3,000 / 30 = €100.",
     },
     {
-      q: "You spent 2,000 kr on ads that brought in 10,000 kr in revenue. What is the ROAS?",
+      q: "You spent €2,000 on ads that brought in €10,000 in revenue. What is the ROAS?",
       options: ["0.2", "2", "5", "8,000"],
       answer: 2,
       explain: "ROAS = revenue / ad cost = 10,000 / 2,000 = 5 (or 500%).",
@@ -112,7 +112,7 @@ export default {
       options: [
         "Become famous on social media",
         "Improve our marketing",
-        "Get 80 demo bookings per month at under 400 kr each by September 30",
+        "Get 80 demo bookings per month at under €400 each by September 30",
         "Post more often",
       ],
       answer: 2,

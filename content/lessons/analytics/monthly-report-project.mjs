@@ -31,7 +31,7 @@ export default {
 </div>
 
 <h2>Example: an executive summary</h2>
-<p><em>"November brought 312 leads, 14% above target and 22% more than October, at a cost per lead of 186 kr (target 200 kr). Growth came mainly from Google Ads, where the new 'winter service' campaign delivered 96 leads at 142 kr each. Organic search fell 8% after a ranking drop on our most popular guide. Recommendation: move 5,000 kr from the weakest Meta campaign to the winter service campaign, and refresh the guide."</em></p>
+<p><em>"November brought 312 leads, 14% above target and 22% more than October, at a cost per lead of €186 (target €200). Growth came mainly from Google Ads, where the new 'winter service' campaign delivered 96 leads at €142 each. Organic search fell 8% after a ranking drop on our most popular guide. Recommendation: move €5,000 from the weakest Meta campaign to the winter service campaign, and refresh the guide."</em></p>
 
 <h2>Data sources you can use</h2>
 <ul>

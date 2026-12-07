@@ -19,7 +19,7 @@ export default {
 </ol>
 
 <h2>Step 1: Start with the goal</h2>
-<p>Use the SMART method from the metrics lesson. Example for a local bakery that wants to sell more birthday cakes: <em>"Get 40 online cake orders per month by the end of March, at a cost per order below 80 kr."</em></p>
+<p>Use the SMART method from the metrics lesson. Example for a local bakery that wants to sell more birthday cakes: <em>"Get 40 online cake orders per month by the end of March, at a cost per order below €80."</em></p>
 
 <h2>Step 2: Define the audience and a persona</h2>
 <p>"Everyone" is not an audience. Describe the people most likely to buy. Think about:</p>
@@ -57,7 +57,7 @@ export default {
 </div>
 
 <h2>Step 5: Budget and timeline</h2>
-<p>Beginners often ask "how much should we spend?" A practical approach: work backwards from the goal. If the target cost per order is 80 kr and the goal is 40 orders, the monthly ad budget is roughly <strong>40 × 80 = 3,200 kr</strong>. Start a bit lower to test, then scale what works. Put the plan on a simple timeline: setup in week 1, launch in week 2, review every Friday, bigger review at the end of the month.</p>
+<p>Beginners often ask "how much should we spend?" A practical approach: work backwards from the goal. If the target cost per order is €80 and the goal is 40 orders, the monthly ad budget is roughly <strong>40 × 80 = €3,200</strong>. Start a bit lower to test, then scale what works. Put the plan on a simple timeline: setup in week 1, launch in week 2, review every Friday, bigger review at the end of the month.</p>
 
 <h2>Step 6: Decide how you will measure it</h2>
 <ul>
@@ -108,10 +108,10 @@ export default {
       explain: "A persona helps you write messages and pick channels for real people.",
     },
     {
-      q: "Your goal is 50 sales per month and the target CPA is 120 kr. Roughly what monthly ad budget do you need?",
-      options: ["600 kr", "2,400 kr", "6,000 kr", "60,000 kr"],
+      q: "Your goal is 50 sales per month and the target CPA is €120. Roughly what monthly ad budget do you need?",
+      options: ["€600", "€2,400", "€6,000", "€60,000"],
       answer: 2,
-      explain: "Work backwards: 50 × 120 = 6,000 kr.",
+      explain: "Work backwards: 50 × 120 = €6,000.",
     },
     {
       q: "What does a value proposition explain?",

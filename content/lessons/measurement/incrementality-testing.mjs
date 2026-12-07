@@ -91,10 +91,10 @@ export default {
       explain: "(2,400 − 2,000) ÷ 2,000 = 0.20 = 20%.",
     },
     {
-      q: "You spent 100,000 kr. The test showed 250 incremental sales with an average order value of 600 kr. What is the iROAS?",
+      q: "You spent €100,000. The test showed 250 incremental sales with an average order value of €600. What is the iROAS?",
       options: ["0.6", "1.5", "2.5", "6.0"],
       answer: 1,
-      explain: "Incremental revenue 250 × 600 = 150,000 kr. 150,000 ÷ 100,000 = 1.5.",
+      explain: "Incremental revenue 250 × 600 = €150,000. 150,000 ÷ 100,000 = 1.5.",
     },
     {
       q: "What is the main strength of a geo experiment?",

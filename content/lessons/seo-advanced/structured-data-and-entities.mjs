@@ -18,7 +18,7 @@ export default {
   "offers": {
     "@type": "Offer",
     "price": "1499.00",
-    "priceCurrency": "SEK",
+    "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock"
   },
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "212" }

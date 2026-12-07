@@ -42,7 +42,7 @@ export default {
 <ul>
   <li><strong>Help a small business, club or non-profit</strong> for free in exchange for permission to share the work and results.</li>
   <li><strong>Run your own project:</strong> a blog, a TikTok account, a newsletter, a small webshop or an Etsy store. Even small numbers ("grew a newsletter from 0 to 340 subscribers in 3 months") are real results.</li>
-  <li><strong>Spend a little of your own money:</strong> 1,000 kr on ads for your own project teaches more than any course and gives you real data.</li>
+  <li><strong>Spend a little of your own money:</strong> €1,000 on ads for your own project teaches more than any course and gives you real data.</li>
 </ul>
 
 <h2>Write each case study with STAR</h2>
@@ -51,7 +51,7 @@ export default {
   <li><strong>Situation:</strong> the business and the problem. "A local bike shop with empty workshop slots every March."</li>
   <li><strong>Task:</strong> your goal and role. "Plan and run a Google Ads campaign to get 100 March bookings."</li>
   <li><strong>Action:</strong> what you did, with key decisions and why. Include screenshots, plans and creative.</li>
-  <li><strong>Result:</strong> numbers, even small ones, and what you learned. "84 bookings at 96 kr each; learned that call assets drove 40% of bookings."</li>
+  <li><strong>Result:</strong> numbers, even small ones, and what you learned. "84 bookings at €96 each; learned that call assets drove 40% of bookings."</li>
 </ul>
 <p>Keep each case study short: one page or one scrolling section, with visuals. Recruiters skim.</p>
 

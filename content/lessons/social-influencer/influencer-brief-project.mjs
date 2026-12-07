@@ -8,7 +8,7 @@ export default {
 <p class="lead">In this project you will plan a complete influencer campaign for a real brand: who to work with, what to ask for, how much to pay and how to measure it. Influencer marketing is one of the fastest-growing marketing jobs, and a strong campaign brief is exactly what agencies and brands ask candidates to produce.</p>
 
 <h2>Step 1: Choose the brand and goal</h2>
-<p>Pick a real small or medium-sized brand with a product that suits creators (food, beauty, fitness, outdoor, home, games, apps, local experiences). Write a SMART goal, for example: <em>"Get 400 first-time orders in May with a cost per order under 150 kr, through 6 to 8 micro creators on Instagram and TikTok."</em></p>
+<p>Pick a real small or medium-sized brand with a product that suits creators (food, beauty, fitness, outdoor, home, games, apps, local experiences). Write a SMART goal, for example: <em>"Get 400 first-time orders in May with a cost per order under €150, through 6 to 8 micro creators on Instagram and TikTok."</em></p>
 
 <h2>Step 2: Define the audience and platform</h2>
 <p>Describe the target audience and which platforms they use. Choose one or two main platforms and the formats (Reels, TikToks, Stories, YouTube integrations).</p>

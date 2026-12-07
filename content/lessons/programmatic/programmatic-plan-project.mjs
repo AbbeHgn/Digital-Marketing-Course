@@ -11,7 +11,7 @@ export default {
 <p>Use this example or adapt a real brand:</p>
 <div class="persona">
   <p class="persona-name">Brief: "Nordbank" savings app launch</p>
-  <p>A new digital savings app launching in Sweden. Target: 25 to 45-year-olds who want to start saving. Budget: 400,000 kr over 6 weeks for programmatic (search and social are planned separately). Goals: reach 50% of the target audience at least 3 times, drive 8,000 app installs, and lift brand awareness. Financial services are regulated, so brand safety and accurate claims are critical.</p>
+  <p>A new digital savings app launching in Sweden. Target: 25 to 45-year-olds who want to start saving. Budget: €400,000 over 6 weeks for programmatic (search and social are planned separately). Goals: reach 50% of the target audience at least 3 times, drive 8,000 app installs, and lift brand awareness. Financial services are regulated, so brand safety and accurate claims are critical.</p>
 </div>
 
 <h2>Step 1: Objectives and KPIs</h2>
@@ -49,12 +49,12 @@ export default {
 <table>
   <thead><tr><th>Channel / deal</th><th>Budget</th><th>Est. CPM</th><th>Impressions</th></tr></thead>
   <tbody>
-    <tr><td>CTV (PG/PMP with streamers)</td><td>140,000 kr</td><td>300 kr</td><td>~467,000</td></tr>
-    <tr><td>Online video (PMP + curated)</td><td>80,000 kr</td><td>110 kr</td><td>~727,000</td></tr>
-    <tr><td>Display and native (curated + open, filtered)</td><td>60,000 kr</td><td>40 kr</td><td>1,500,000</td></tr>
-    <tr><td>Mobile in-app (install-focused)</td><td>60,000 kr</td><td>50 kr</td><td>1,200,000</td></tr>
-    <tr><td>Audio</td><td>30,000 kr</td><td>120 kr</td><td>250,000</td></tr>
-    <tr><td>DOOH</td><td>30,000 kr</td><td>100 kr</td><td>300,000 (est. audience)</td></tr>
+    <tr><td>CTV (PG/PMP with streamers)</td><td>€140,000</td><td>€300</td><td>~467,000</td></tr>
+    <tr><td>Online video (PMP + curated)</td><td>€80,000</td><td>€110</td><td>~727,000</td></tr>
+    <tr><td>Display and native (curated + open, filtered)</td><td>€60,000</td><td>€40</td><td>1,500,000</td></tr>
+    <tr><td>Mobile in-app (install-focused)</td><td>€60,000</td><td>€50</td><td>1,200,000</td></tr>
+    <tr><td>Audio</td><td>€30,000</td><td>€120</td><td>250,000</td></tr>
+    <tr><td>DOOH</td><td>€30,000</td><td>€100</td><td>300,000 (est. audience)</td></tr>
   </tbody>
 </table>
 </div>
@@ -98,7 +98,7 @@ export default {
       explain: "Regulated categories need safety and approvals built in from day one.",
     },
     {
-      q: "A budget of 140,000 kr at a 300 kr CPM buys roughly how many impressions?",
+      q: "A budget of €140,000 at a €300 CPM buys roughly how many impressions?",
       options: ["42,000", "466,667", "4.2 million", "140,000"],
       answer: 1,
       explain: "140,000 / 300 × 1,000 ≈ 466,667 impressions.",

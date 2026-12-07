@@ -60,7 +60,7 @@ export default {
 
 <div class="callout key">
   <p class="callout-title">Key idea</p>
-  <p>Brand and performance are not rivals. Brand building makes every performance krona work harder by increasing the number of people who know, trust and search for you. The question is the balance, not the choice.</p>
+  <p>Brand and performance are not rivals. Brand building makes every performance euro work harder by increasing the number of people who know, trust and search for you. The question is the balance, not the choice.</p>
 </div>
 
 <div class="scenario">

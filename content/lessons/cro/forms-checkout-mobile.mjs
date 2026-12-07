@@ -22,7 +22,7 @@ export default {
 
 <h2>Checkout best practices</h2>
 <ol>
-  <li><strong>Show total costs early</strong>, ideally on the product page or in the cart ("Free delivery over 499 kr").</li>
+  <li><strong>Show total costs early</strong>, ideally on the product page or in the cart ("Free delivery over €499").</li>
   <li><strong>Offer guest checkout.</strong> Offer account creation after the purchase ("Save your details for next time?").</li>
   <li><strong>Offer the payment methods people expect</strong> in that market: cards, Apple Pay and Google Pay everywhere; Klarna and Swish in Sweden; PayPal widely; express checkouts like Shop Pay.</li>
   <li><strong>Keep the steps few and visible</strong> with a progress indicator.</li>

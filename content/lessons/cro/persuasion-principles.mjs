@@ -70,7 +70,7 @@ export default {
 <ul>
   <li><strong>Anchoring:</strong> showing a higher-priced option first makes the middle option feel reasonable.</li>
   <li><strong>Decoy and "most popular":</strong> highlighting a recommended plan helps people choose.</li>
-  <li><strong>Framing:</strong> "Less than 10 kr a day" can feel easier than "299 kr a month". Use carefully and honestly.</li>
+  <li><strong>Framing:</strong> "Less than €10 a day" can feel easier than "€299 a month". Use carefully and honestly.</li>
   <li><strong>Free shipping thresholds</strong> raise average order value.</li>
 </ul>
 

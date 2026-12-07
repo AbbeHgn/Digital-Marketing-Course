@@ -148,8 +148,8 @@ write("/", page({
 impressions   <span class="c-num">184,320</span>
 clicks        <span class="c-num">3,912</span>    CTR  <span class="c-ok">2.1%</span>
 conversions   <span class="c-num">147</span>      CVR  <span class="c-ok">3.8%</span>
-cost          <span class="c-num">9,860 kr</span>
-CPA           <span class="c-num">67 kr</span>    <span class="c-ok">▼ 18%</span>
+cost          <span class="c-num">€9,860</span>
+CPA           <span class="c-num">€67</span>    <span class="c-ok">▼ 18%</span>
 ROAS          <span class="c-acc">5.2x</span>     <span class="c-ok">▲ 0.9</span>
 
 <span class="c-muted">&gt;</span> next_step: <span class="c-acc">scale_best_ad_set()</span><span class="cursor">▍</span></pre>
@@ -472,7 +472,7 @@ write("/career/", page({
     <ul>
       <li>Mirror the words in the job ad (tools, channels, KPIs) in your CV, where they are true.</li>
       <li>Put numbers on everything: "Grew Instagram followers from 200 to 1,400 in three months" beats "managed social media".</li>
-      <li>Expect a case task: "How would you spend 50,000 kr to launch this product?" Use the one-page plan from Module 1.</li>
+      <li>Expect a case task: "How would you spend €50,000 to launch this product?" Use the one-page plan from Module 1.</li>
       <li>Keep learning in public: share what you are learning on LinkedIn. Recruiters notice.</li>
     </ul>
   </div>

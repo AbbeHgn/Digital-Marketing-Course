@@ -57,13 +57,13 @@ export default {
 
 <h2>An example account</h2>
 <pre><code>Account: Cykelverkstan Uppsala
-├── Campaign: Brand  (budget 50 kr/day)
+├── Campaign: Brand  (budget €50/day)
 │   └── Ad group: Brand name
-├── Campaign: Repairs – Search  (budget 300 kr/day)
+├── Campaign: Repairs – Search  (budget €300/day)
 │   ├── Ad group: Bike service      → bike service uppsala, cykelservice uppsala
 │   ├── Ad group: Puncture repair   → bike puncture repair, flat tyre fix bike
 │   └── Ad group: E-bike service    → e-bike service uppsala, elcykel service
-└── Campaign: Bikes for sale – Shopping  (budget 200 kr/day)</code></pre>
+└── Campaign: Bikes for sale – Shopping  (budget €200/day)</code></pre>
 
 <div class="callout tip">
   <p class="callout-title">Pro tip</p>

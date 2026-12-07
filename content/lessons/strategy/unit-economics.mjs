@@ -10,7 +10,7 @@ export default {
 <p>A simplified profit and loss (P&L) for an online shop:</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Line</th><th>Monthly (kr)</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Line</th><th>Monthly (€)</th><th>Notes</th></tr></thead>
   <tbody>
     <tr><td>Revenue (ex VAT, after returns)</td><td>2,000,000</td><td></td></tr>
     <tr><td>− Cost of goods sold</td><td>−800,000</td><td>Variable</td></tr>
@@ -81,7 +81,7 @@ export default {
 `,
   quiz: [
     {
-      q: "Revenue is 3,000,000 kr and total marketing spend is 600,000 kr. What is the MER?",
+      q: "Revenue is €3,000,000 and total marketing spend is €600,000. What is the MER?",
       options: ["0.2", "2.0", "5.0", "6.0"],
       answer: 2,
       explain: "MER = 3,000,000 ÷ 600,000 = 5.0.",

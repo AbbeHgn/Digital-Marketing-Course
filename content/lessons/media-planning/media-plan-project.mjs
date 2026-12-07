@@ -11,7 +11,7 @@ export default {
 <p>Use a real brand, or this example:</p>
 <div class="persona">
   <p class="persona-name">Brief: "Fjällvind" outdoor jackets, autumn campaign</p>
-  <p>A Swedish brand selling outdoor jackets online and through 40 sports stores. Autumn is the main season. Budget: 1.2 million kr for September to November. Goals: grow online sales by 25% vs last autumn, increase brand awareness among 25 to 50-year-old outdoor enthusiasts in Sweden from 18% to 28%, and support store sales. Last year's online conversion rate was 2.2% and the average order value 1,900 kr.</p>
+  <p>A Swedish brand selling outdoor jackets online and through 40 sports stores. Autumn is the main season. Budget: €1.2 million for September to November. Goals: grow online sales by 25% vs last autumn, increase brand awareness among 25 to 50-year-old outdoor enthusiasts in Sweden from 18% to 28%, and support store sales. Last year's online conversion rate was 2.2% and the average order value €1,900.</p>
 </div>
 
 <h2>The sections of your plan</h2>
@@ -32,12 +32,12 @@ export default {
 <table>
   <thead><tr><th>Channel</th><th>Role</th><th>Budget</th><th>Share</th><th>Main KPI</th></tr></thead>
   <tbody>
-    <tr><td>Online video + CTV</td><td>Brand building, reach</td><td>360,000 kr</td><td>30%</td><td>Reach, completion rate</td></tr>
-    <tr><td>Meta + TikTok</td><td>Reach, consideration, conversion</td><td>300,000 kr</td><td>25%</td><td>CPM, CPA</td></tr>
-    <tr><td>Google Search + Shopping/PMax</td><td>Capture demand</td><td>240,000 kr</td><td>20%</td><td>ROAS</td></tr>
-    <tr><td>Digital out-of-home near stores</td><td>Local fame, store support</td><td>120,000 kr</td><td>10%</td><td>Reach, store sales lift</td></tr>
-    <tr><td>Creators</td><td>Trust, content for ads</td><td>60,000 kr</td><td>5%</td><td>CPA, content performance</td></tr>
-    <tr><td>Testing reserve</td><td>Scale winners</td><td>120,000 kr</td><td>10%</td><td>–</td></tr>
+    <tr><td>Online video + CTV</td><td>Brand building, reach</td><td>€360,000</td><td>30%</td><td>Reach, completion rate</td></tr>
+    <tr><td>Meta + TikTok</td><td>Reach, consideration, conversion</td><td>€300,000</td><td>25%</td><td>CPM, CPA</td></tr>
+    <tr><td>Google Search + Shopping/PMax</td><td>Capture demand</td><td>€240,000</td><td>20%</td><td>ROAS</td></tr>
+    <tr><td>Digital out-of-home near stores</td><td>Local fame, store support</td><td>€120,000</td><td>10%</td><td>Reach, store sales lift</td></tr>
+    <tr><td>Creators</td><td>Trust, content for ads</td><td>€60,000</td><td>5%</td><td>CPA, content performance</td></tr>
+    <tr><td>Testing reserve</td><td>Scale winners</td><td>€120,000</td><td>10%</td><td>–</td></tr>
   </tbody>
 </table>
 </div>

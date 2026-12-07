@@ -382,8 +382,8 @@ export default [
 <tr><td>Contribution margin</td><td>(Price − variable costs) ÷ Price</td><td>(1,000 − 720) ÷ 1,000 = 28%</td></tr>
 <tr><td>Break-even ROAS</td><td>1 ÷ margin</td><td>1 ÷ 0.28 = 3.57</td></tr>
 <tr><td>Target ROAS for a profit goal</td><td>1 ÷ (margin − desired profit share)</td><td>1 ÷ (0.28 − 0.08) = 5.0</td></tr>
-<tr><td>Max CPA (one-off purchase)</td><td>Margin per order × share you will give to ads</td><td>280 kr × 70% = 196 kr</td></tr>
-<tr><td>Max CPA (repeat customers)</td><td>LTV margin × share, within your payback limit</td><td>900 kr LTV margin, 6-month payback → ~450 kr</td></tr>
+<tr><td>Max CPA (one-off purchase)</td><td>Margin per order × share you will give to ads</td><td>€280 × 70% = €196</td></tr>
+<tr><td>Max CPA (repeat customers)</td><td>LTV margin × share, within your payback limit</td><td>€900 LTV margin, 6-month payback → ~€450</td></tr>
 </table>
 <h2>Choose a bid strategy</h2>
 <table class="sheet-table">
@@ -396,10 +396,10 @@ export default [
 </table>
 <h2>Marginal thinking</h2>
 <ul class="checklist">
-<li>Average ROAS tells you the past; marginal ROAS tells you what the next krona earns.</li>
+<li>Average ROAS tells you the past; marginal ROAS tells you what the next euro earns.</li>
 <li>Estimate it by comparing two periods or two budget levels: (Revenue₂ − Revenue₁) ÷ (Spend₂ − Spend₁).</li>
 <li>Spend more where marginal return is highest until it falls to your break-even across channels.</li>
-<li>Response curves flatten: the first 10,000 kr in a channel is rarely as good as the fifth.</li>
+<li>Response curves flatten: the first €10,000 in a channel is rarely as good as the fifth.</li>
 </ul>
 <h2>Pacing rules worth memorising</h2>
 <ul class="checklist">
@@ -540,7 +540,7 @@ export default [
 </ol>
 <h2>Channels</h2>
 <ol class="qa" start="11">
-<li><strong>You have 20,000 kr a month for a new webshop. How would you spend it?</strong> Diagnose first (margin, AOV, existing demand). Likely split: capture existing intent (Search or Shopping, brand), one social prospecting channel with 3 to 5 creative concepts, email flows from day one. Reserve 10 to 20% for tests. Define the KPI and when you will review.</li>
+<li><strong>You have €20,000 a month for a new webshop. How would you spend it?</strong> Diagnose first (margin, AOV, existing demand). Likely split: capture existing intent (Search or Shopping, brand), one social prospecting channel with 3 to 5 creative concepts, email flows from day one. Reserve 10 to 20% for tests. Define the KPI and when you will review.</li>
 <li><strong>Performance Max is reporting ROAS 8. Is that good?</strong> Ask what it includes: brand searches, existing customers, view-through. Check incremental lift with brand exclusions and a holdout or geo test, and compare MER.</li>
 <li><strong>Our Meta CPA doubled last week. What do you check?</strong> Tracking and consent changes, learning resets in change history, frequency and creative fatigue, audience saturation, competition (CPM), landing page and stock issues, seasonality.</li>
 <li><strong>How do you choose between broad, phrase and exact match?</strong> Broad with Smart Bidding and strong negatives to discover; exact and phrase for control where economics are tight.</li>

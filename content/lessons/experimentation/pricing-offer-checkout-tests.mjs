@@ -17,13 +17,13 @@ export default {
 </ul>
 
 <h2>Free-shipping thresholds: a worked example</h2>
-<p>A shop with an average order value of 520 kr tests "free shipping over 599 kr" versus the current flat 49 kr shipping. Results after four weeks:</p>
+<p>A shop with an average order value of €520 tests "free shipping over €599" versus the current flat €49 shipping. Results after four weeks:</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th></th><th>Conv. rate</th><th>Avg. order value</th><th>Revenue per visitor</th><th>Shipping income per order</th></tr></thead>
   <tbody>
-    <tr><td>A: 49 kr shipping</td><td>2.80%</td><td>520 kr</td><td>14.56 kr</td><td>49 kr</td></tr>
-    <tr><td>B: free over 599 kr</td><td>2.70%</td><td>610 kr</td><td>16.47 kr</td><td>about 20 kr (fewer pay)</td></tr>
+    <tr><td>A: €49 shipping</td><td>2.80%</td><td>€520</td><td>€14.56</td><td>€49</td></tr>
+    <tr><td>B: free over €599</td><td>2.70%</td><td>€610</td><td>€16.47</td><td>about €20 (fewer pay)</td></tr>
   </tbody>
 </table>
 </div>
@@ -32,8 +32,8 @@ export default {
 <h2>Price presentation and psychology</h2>
 <ul>
   <li><strong>Anchoring:</strong> showing a premium option first makes the middle option feel reasonable.</li>
-  <li><strong>Decoy effect:</strong> a third option designed to make one choice look obviously better (the classic "medium popcorn only 5 kr less than large").</li>
-  <li><strong>Price framing:</strong> "12 kr per day" versus "4,380 kr per year", or "per meal" for food subscriptions.</li>
+  <li><strong>Decoy effect:</strong> a third option designed to make one choice look obviously better (the classic "medium popcorn only €5 less than large").</li>
+  <li><strong>Price framing:</strong> "€12 per day" versus "€4,380 per year", or "per meal" for food subscriptions.</li>
   <li><strong>Charm prices</strong> (499 vs 500) and rounded prices for premium brands.</li>
   <li><strong>Plans (SaaS):</strong> number of tiers, which is highlighted as "most popular", monthly vs annual default, free trial vs freemium.</li>
 </ul>
@@ -65,7 +65,7 @@ export default {
 
 <div class="scenario">
   <p class="scenario-title">Practice scenario</p>
-  <p>A SaaS company offers three plans: Basic 99 kr/month, Pro 249 kr/month, Business 699 kr/month. 70% of customers choose Basic. The CEO wants to raise Basic to 149 kr. How would you approach this with experimentation?</p>
+  <p>A SaaS company offers three plans: Basic €99/month, Pro €249/month, Business €699/month. 70% of customers choose Basic. The CEO wants to raise Basic to €149. How would you approach this with experimentation?</p>
   <details><summary>Show an expert answer</summary>
   <p>Avoid showing two prices for the same plan to similar visitors at the same time. Instead, test the presentation first: highlight Pro as "most popular", show annual pricing by default with a discount, move a key feature from Basic to Pro, or reorder plans. Measure revenue per visitor and paid conversions, with churn and upgrade rates as guardrails over several months. For the actual price change, consider a time-based or market-based rollout for new customers only, with the old price kept for existing customers, and model the trade-off between fewer signups and higher revenue per customer using LTV, not just first-month revenue.</p>
   </details>

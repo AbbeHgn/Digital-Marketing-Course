@@ -51,7 +51,7 @@ export default {
 <p>The <strong>data layer</strong> is a list where the website writes information for GTM to read, like the order value, the product names or whether the user is logged in. It looks like this in the website code:</p>
 <pre><code>dataLayer.push({
   event: "purchase",
-  ecommerce: { transaction_id: "A1001", value: 799, currency: "SEK" }
+  ecommerce: { transaction_id: "A1001", value: 799, currency: "EUR" }
 });</code></pre>
 <p>As a marketer you usually do not write this, but you must be able to tell a developer what you need in it. Many shop platforms and plugins push e-commerce data to the data layer for you.</p>
 

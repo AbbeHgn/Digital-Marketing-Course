@@ -58,7 +58,7 @@ export default {
 
 <div class="callout try">
   <p class="callout-title">Try it</p>
-  <p>A premium Swedish news site offers you a PMP with a 120 kr floor CPM, while open auction display costs about 25 kr CPM. List three questions you would ask to decide whether the PMP is worth it (think viewability, audience, attention, brand safety and results).</p>
+  <p>A premium Swedish news site offers you a PMP with a €120 floor CPM, while open auction display costs about €25 CPM. List three questions you would ask to decide whether the PMP is worth it (think viewability, audience, attention, brand safety and results).</p>
 </div>
 
 <h2>Summary</h2>

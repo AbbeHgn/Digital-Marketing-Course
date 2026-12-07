@@ -10,9 +10,9 @@ export default {
 <h2>Choose your business</h2>
 <p>Pick one of these mock briefs, or use a real business you know well (with permission if you plan to publish the work):</p>
 <div class="grid-cards">
-  <div class="mini-card"><strong>Option A: Nordvik Outdoor</strong><span>The outdoor-clothing webshop from Module 12. 3 million kr a month, 450,000 kr marketing, strong seasonality, 55% returning customers. Goal: grow to 4.5 million kr a month in 18 months at a stable contribution margin.</span></div>
-  <div class="mini-card"><strong>Option B: Planera (B2B SaaS)</strong><span>Project-planning software for construction firms in the Nordics. 1,200 paying companies, 2,900 kr per month per company, 1.1% monthly churn, 18-month payback today. Goal: double new customers per month within 12 months without payback exceeding 15 months.</span></div>
-  <div class="mini-card"><strong>Option C: Lundgrens Kaffe</strong><span>A regional roastery with two cafés and a new subscription. 8% of revenue online. Goal: reach 2,000 active subscribers (from 300) in 12 months with a marketing budget of 600,000 kr.</span></div>
+  <div class="mini-card"><strong>Option A: Nordvik Outdoor</strong><span>The outdoor-clothing webshop from Module 12. €3 million a month, €450,000 marketing, strong seasonality, 55% returning customers. Goal: grow to €4.5 million a month in 18 months at a stable contribution margin.</span></div>
+  <div class="mini-card"><strong>Option B: Planera (B2B SaaS)</strong><span>Project-planning software for construction firms in the Nordics. 1,200 paying companies, €2,900 per month per company, 1.1% monthly churn, 18-month payback today. Goal: double new customers per month within 12 months without payback exceeding 15 months.</span></div>
+  <div class="mini-card"><strong>Option C: Lundgrens Kaffe</strong><span>A regional roastery with two cafés and a new subscription. 8% of revenue online. Goal: reach 2,000 active subscribers (from 300) in 12 months with a marketing budget of €600,000.</span></div>
 </div>
 <p>Whichever you pick, invent the missing details sensibly and write your assumptions down. Interviewers care more about how you reason with incomplete information than about the numbers themselves.</p>
 

@@ -43,7 +43,7 @@ export default {
   <tbody>
     <tr><td><strong>Top (TOFU)</strong> – awareness</td><td>"I have a problem or interest"</td><td>How-to guides, short videos, social posts, entertaining content</td><td>"How to fix a flat tyre in 10 minutes"</td></tr>
     <tr><td><strong>Middle (MOFU)</strong> – consideration</td><td>"What are my options?"</td><td>Comparisons, buyer's guides, case studies, webinars, newsletters</td><td>"E-bike vs regular bike for commuting: the real costs"</td></tr>
-    <tr><td><strong>Bottom (BOFU)</strong> – decision</td><td>"Why should I choose you?"</td><td>Product pages, demos, testimonials, pricing pages, FAQs</td><td>"What's included in our 495 kr service"</td></tr>
+    <tr><td><strong>Bottom (BOFU)</strong> – decision</td><td>"Why should I choose you?"</td><td>Product pages, demos, testimonials, pricing pages, FAQs</td><td>"What's included in our €495 service"</td></tr>
     <tr><td><strong>After purchase</strong> – loyalty</td><td>"How do I get the most out of it?"</td><td>Onboarding, help guides, community, exclusive tips</td><td>"Your 5-minute monthly bike check"</td></tr>
   </tbody>
 </table>
